@@ -178,6 +178,7 @@ body.cmdr #cmdBar ~ * { cursor: default; }
 .bd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
 .bd-grid b { display: block; font: 400 22px/1.1 var(--display); margin: 4px 0 2px; }
 .bd-grid .note { margin: 0; }
+.fob-pick { margin-top: 8px; }
 @media (max-width: 640px) { .bd-grid { grid-template-columns: 1fr; } }
 .adv { border-top: 1px solid var(--line); padding-top: 6px; }
 .adv summary { cursor: pointer; font: 600 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); list-style: none; }
@@ -1324,7 +1325,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <div><span class="label">Operation</span><b id="bdOp"></b><p class="note" id="bdObj"></p></div>
       <div><span class="label">Conditions</span><b id="bdTime"></b><p class="note" id="bdIntel"></p></div>
       <div><span class="label">Your kit</span><p class="note" id="bdKit"></p></div>
-      <div><span class="label">Your FOB</span><p class="note" id="bdFob"></p></div>
+      <div><span class="label">Your FOB</span><p class="note" id="bdFob"></p><div class="seg fob-pick" id="bdFobPick" hidden></div></div>
     </div>
     <div class="tact-row"><span class="label">Tactical grenade (T)</span><div class="seg tact-pick"></div></div>
     <p class="note" id="bdWait" hidden>The host deploys the team when they're ready.</p>
@@ -1333,7 +1334,7 @@ details.party[open] summary { margin-bottom: 10px; }
 </section>
 <div id="reveal" hidden role="dialog" aria-label="Opened"><canvas id="revealGL"></canvas><img class="rv-pic" alt="" hidden><canvas id="revealFx"></canvas><div class="rv-cap" aria-live="polite"><span class="rv-tier"></span><b class="rv-name"></b><span class="rv-sub"></span></div><p class="rv-go">Click to carry on</p></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=07e9118bb0"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=1e4538e920"></script>
 
 </body>
 </html>
