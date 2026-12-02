@@ -348,6 +348,11 @@ body.touch .corner .small.obj { max-width: none; }
   body.touch .bl .bar { width: 110px; }
   body.touch .br { bottom: calc(236px + env(safe-area-inset-bottom, 0px)); transform: scale(.85); transform-origin: bottom right; }
   body.touch #feed { top: calc(190px + env(safe-area-inset-top, 0px)); }
+  /* (the stats column is a third of the width: a long objective - "Hold the supply cache · 90 m · 0/25 s (stand in the
+     ring)" - ran to five lines and pushed it down into the health bar on a small phone. Three lines at most, and no
+     streak counter upright: the airstrike's own button says when one's ready) */
+  body.touch .corner .small.obj { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  body.touch #streakBox { display: none; }
 }
 @media (orientation: portrait) and (max-width: 360px) {
   body.touch .br { transform: scale(.72); }
@@ -804,6 +809,16 @@ body.touch .desk-only, body:not(.touch) .touch-only { display: none !important; 
 /* the way out of a match without Esc: P, or this pill at the bottom (a phone's is by the minimap) */
 #menuBtn { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border: 1px solid rgba(236,232,218,.22); border-radius: 999px; background: rgba(18,20,17,.55); color: var(--fg); font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; opacity: .7; }
 #menuBtn:hover { opacity: 1; border-color: var(--amber); }
+/* (on a computer the Menu pill sits at the very bottom and the kit bar, and all that stacks over it, one pill higher:
+   at the same height the pill sat on the medkit) */
+body:not(.touch) #items, body:not(.touch) #cmdBar { bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
+body:not(.touch) #prompt { bottom: calc(106px + env(safe-area-inset-bottom, 0px)); }
+body:not(.touch) #lockHint { bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+body:not(.touch) #buildBar { bottom: calc(138px + env(safe-area-inset-bottom, 0px)); }
+body:not(.touch) #keysHint { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
+#menuBtn { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+/* (the mouse turning the view without a lock: no arrow wandering over the game) */
+body.freelook canvas { cursor: none; }
 #menuBtn kbd { font: inherit; padding: 3px 6px; border-radius: 4px; background: rgba(236,232,218,.14); }
 body.touch #menuBtn { display: none; }
 #tMenu { position: absolute; top: calc(14px + 86px + 10px + env(safe-area-inset-top, 0px)); right: calc(16px + 24px + env(safe-area-inset-right, 0px)); width: 38px; height: 38px; min-width: 0; padding: 0; display: flex; gap: 5px; align-items: center; justify-content: center; }
@@ -924,7 +939,7 @@ details.party[open] summary { margin-bottom: 10px; }
   <div id="items"></div>
   <div id="useBar" hidden><div class="bar"><div id="useFill"></div></div><div id="useLbl"></div></div>
   <div class="corner br"><div id="slots"></div><div id="gunName">K7 Carbine</div><div><span class="big" id="mag">30</span> <span id="reserve">120</span></div><div class="small" id="ammoHint">&nbsp;</div></div>
-  <div class="small" id="lockHint" hidden>Click to lock the mouse, or drag to aim</div>
+  <div class="small" id="lockHint" hidden>Move the mouse to aim · click to lock it</div>
   <div id="cross"><i></i><i></i><i></i><i></i><b></b></div>
   <div id="hitmark"></div>
   <div id="cmdBar" hidden><div class="bb-top"><b>Robot Commander</b><span id="cmdTime"></span><span id="cmdCp"></span></div><div class="cmd-meter"><i id="cmdFill"></i></div><div class="bb-row" id="cmdRow"></div><div class="bb-help">WASD to look round the base · pick an order (1-6), then click the map</div></div>
@@ -1334,7 +1349,7 @@ details.party[open] summary { margin-bottom: 10px; }
 </section>
 <div id="reveal" hidden role="dialog" aria-label="Opened"><canvas id="revealGL"></canvas><img class="rv-pic" alt="" hidden><canvas id="revealFx"></canvas><div class="rv-cap" aria-live="polite"><span class="rv-tier"></span><b class="rv-name"></b><span class="rv-sub"></span></div><p class="rv-go">Click to carry on</p></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=1e4538e920"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=43e0ca9e17"></script>
 
 </body>
 </html>
