@@ -429,6 +429,8 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .topic p { padding: 0 2px 14px; font-size: 14px; }
 /* the first time: one question, and the answer starts the game */
 #gfxAsk { z-index: 12; }
+/* Auto graphics raising the level after a smooth game: a note over whatever's showing, gone after a few seconds */
+#gfxToast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 40; max-width: min(560px, calc(100vw - 32px)); padding: 9px 16px; background: rgba(12, 15, 14, .88); border: 1px solid var(--hull); border-left: 3px solid var(--amber); color: #e8e4d8; font: 600 12px/1.45 var(--mono); letter-spacing: .04em; pointer-events: none; animation: feedIn .3s ease-out; }
 #qmBox { z-index: 11; }
 .quick { display: grid; gap: 12px; }
 .o-pane > .friends { border-top: 0; padding-top: 0; }
@@ -1259,6 +1261,7 @@ details.party[open] summary { margin-bottom: 10px; }
     <div id="menuOpts"><div class="opts" id="opts">
       <h3 class="grp">Graphics</h3>
       <label class="sens" for="quality">Graphics <select id="quality"><option value="ultra">Extra high</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="vlow">Very low</option></select></label><span id="gfxNote" class="gfxNote" role="status" hidden>Applying graphics…</span>
+      <label class="sens" for="autoGfx" title="Lowers the graphics a step when the game lags, and raises them a step after a game that ran smoothly (on a computer up to one over your pick)">Auto graphics <select id="autoGfx"><option value="on">On</option><option value="off">Off</option></select></label>
       <label class="sens" for="resSet" title="Auto lowers the resolution when the frame rate drops and raises it again when there's room">Resolution <select id="resSet"><option value="auto">Auto</option><option value="1">100%</option><option value="0.85">85%</option><option value="0.7">70%</option><option value="0.5">50%</option></select></label>
       <label class="sens" for="shadowSet">Shadows <select id="shadowSet"><option value="auto">By graphics</option><option value="high">High</option><option value="low">Low</option><option value="off">Players only</option></select></label>
       <label class="sens" for="fxSet" title="Ambient occlusion, bloom and anti-aliasing">Effects <select id="fxSet"><option value="auto">By graphics</option><option value="off">Off</option></select></label>
@@ -1487,8 +1490,9 @@ details.party[open] summary { margin-bottom: 10px; }
   </div></div>
 </section>
 <div id="reveal" hidden role="dialog" aria-label="Opened"><canvas id="revealGL"></canvas><img class="rv-pic" alt="" hidden><canvas id="revealFx"></canvas><div class="rv-cap" aria-live="polite"><span class="rv-tier"></span><b class="rv-name"></b><span class="rv-sub"></span></div><p class="rv-go">Click to carry on</p></div>
+<div id="gfxToast" role="status" hidden></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=f68aa2f2cf"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=e1afb03e59"></script>
 
 </body>
 </html>
