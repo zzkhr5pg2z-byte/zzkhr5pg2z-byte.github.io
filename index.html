@@ -122,6 +122,33 @@ input[type=text], input:not([type]), textarea { -webkit-user-select: text; user-
 .feed-item.pick { border-color: var(--hull); }
 .feed-item.warn { border-color: var(--danger); color: #ffb3a8; }
 @keyframes feedIn { from { opacity: 0; transform: translateX(10px); } }
+/* lines in the feed fade and slide out at the end rather than vanishing */
+.feed-item { transition: opacity .35s, transform .35s; }
+.feed-item.out { opacity: 0; transform: translateX(14px); }
+/* pick-ups and kit used: a card in the thing's colour (--kc, r,g,b), its icon, what it was, a big figure, and for
+   health and armour a bar from where you were to where you are now that fills as it lands, a shine run over it */
+.feed-item.fcard { position: relative; display: grid; grid-template-columns: 38px auto; column-gap: 11px; align-items: center; min-width: 210px; padding: 8px 20px 9px 10px; border-left: 0; border-bottom: 2px solid rgb(var(--kc)); background: linear-gradient(100deg, rgba(var(--kc), .3), rgba(var(--kc), .08) 38%, rgba(12, 14, 11, .88) 70%); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); overflow: hidden; animation: cardIn .42s cubic-bezier(.2, 1.35, .4, 1) both; }
+.feed-item.fcard::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 48%, transparent 60%); transform: translateX(-110%); animation: cardShine .9s .18s ease-out both; pointer-events: none; }
+.fc-ico { width: 38px; height: 38px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(var(--kc), .38), rgba(var(--kc), .1) 70%); box-shadow: inset 0 0 0 1px rgba(var(--kc), .65), 0 0 14px rgba(var(--kc), .35); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); animation: cardPop .5s .08s cubic-bezier(.2, 1.6, .4, 1) both; }
+.fc-ico svg { width: 23px; height: 23px; color: rgb(var(--kc)); fill: currentColor; stroke: currentColor; filter: drop-shadow(0 0 5px rgba(var(--kc), .8)) drop-shadow(0 1px 1px rgba(0, 0, 0, .8)); }
+.fc-body { display: grid; gap: 3px; min-width: 0; }
+.fc-title { font: 600 9px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(var(--kc), 1); filter: brightness(1.25); }
+.fc-val { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.fc-val em { font: 400 24px/.95 var(--display); font-style: normal; color: #fff; text-shadow: 0 0 12px rgba(var(--kc), .55), 0 1px 2px rgba(0, 0, 0, .8); }
+.fc-val small { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); opacity: .8; }
+.fc-bar { position: relative; display: block; width: 150px; height: 6px; background: rgba(0, 0, 0, .55); box-shadow: 0 0 0 1px rgba(var(--kc), .25); clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%); }
+.fc-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(0, 0, 0, .55) calc(10% - 1px) 10%); }
+.fc-was { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(var(--kc), .45); }
+.fc-now { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(var(--kc), .9), #fff); box-shadow: 0 0 10px rgba(var(--kc), .8); transition: width .7s .25s cubic-bezier(.2, .9, .3, 1); }
+.fc-row { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
+.fc-n { font: 600 10px/1 var(--mono); color: rgb(var(--kc)); filter: brightness(1.2); min-width: 20px; }
+body.touch .feed-item.fcard { min-width: 0; padding: 6px 16px 7px 8px; grid-template-columns: 32px auto; column-gap: 8px; }
+body.touch .fc-ico { width: 32px; height: 32px; } body.touch .fc-ico svg { width: 19px; height: 19px; }
+body.touch .fc-val em { font-size: 19px; } body.touch .fc-bar { width: 110px; }
+@keyframes cardIn { 0% { opacity: 0; transform: translateX(34px) scale(.92); } 60% { opacity: 1; } 100% { transform: none; } }
+@keyframes cardShine { to { transform: translateX(110%); } }
+@keyframes cardPop { 0% { transform: scale(.3) rotate(-30deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .feed-item.fcard, .feed-item.fcard::after, .fc-ico { animation: none; } .fc-now { transition: none; } }
 #lockHint { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 
 #cross { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --gap: 6px; }
@@ -1492,7 +1519,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="reveal" hidden role="dialog" aria-label="Opened"><canvas id="revealGL"></canvas><img class="rv-pic" alt="" hidden><canvas id="revealFx"></canvas><div class="rv-cap" aria-live="polite"><span class="rv-tier"></span><b class="rv-name"></b><span class="rv-sub"></span></div><p class="rv-go">Click to carry on</p></div>
 <div id="gfxToast" role="status" hidden></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=e1afb03e59"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=014c240a1a"></script>
 
 </body>
 </html>
