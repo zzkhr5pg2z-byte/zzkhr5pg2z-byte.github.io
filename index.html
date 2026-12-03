@@ -458,6 +458,13 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 #gfxAsk { z-index: 12; }
 /* Auto graphics raising the level after a smooth game: a note over whatever's showing, gone after a few seconds */
 #gfxToast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 40; max-width: min(560px, calc(100vw - 32px)); padding: 9px 16px; background: rgba(12, 15, 14, .88); border: 1px solid var(--hull); border-left: 3px solid var(--amber); color: #e8e4d8; font: 600 12px/1.45 var(--mono); letter-spacing: .04em; pointer-events: none; animation: feedIn .3s ease-out; }
+#gfxQ { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 41; width: min(520px, calc(100vw - 32px)); padding: 14px 16px; background: rgba(12, 15, 14, .94); border: 1px solid var(--hull); border-left: 3px solid var(--amber); color: #e8e4d8; font: 600 13px/1.45 var(--mono); letter-spacing: .03em; box-shadow: 0 12px 40px rgba(0,0,0,.5); animation: feedIn .3s ease-out; }
+#gfxQ[hidden] { display: none; }
+#gfxQ p { margin: 0 0 12px; }
+#gfxQ div { display: flex; gap: 10px; flex-wrap: wrap; }
+#gfxQ .btn { font-size: 17px; padding: 9px 18px; }
+#gfxQ .btn.keep { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--hull); }
+#gfxQ .btn.keep:hover { background: rgba(255,255,255,.08); }
 #qmBox { z-index: 11; }
 .quick { display: grid; gap: 12px; }
 .o-pane > .friends { border-top: 0; padding-top: 0; }
@@ -1518,8 +1525,9 @@ details.party[open] summary { margin-bottom: 10px; }
 </section>
 <div id="reveal" hidden role="dialog" aria-label="Opened"><canvas id="revealGL"></canvas><img class="rv-pic" alt="" hidden><canvas id="revealFx"></canvas><div class="rv-cap" aria-live="polite"><span class="rv-tier"></span><b class="rv-name"></b><span class="rv-sub"></span></div><p class="rv-go">Click to carry on</p></div>
 <div id="gfxToast" role="status" hidden></div>
+<div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=014c240a1a"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=b84f47f2ea"></script>
 
 </body>
 </html>
