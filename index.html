@@ -428,6 +428,9 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .gun span { color: var(--muted); font-size: 12px; line-height: 1.35; }
 .tip { margin: 0; font-size: 14px; color: var(--amber); }
 .actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.quitAsk { display: grid; gap: 12px; padding: 12px 14px; border: 1px solid rgba(240,168,48,.55); border-left: 3px solid var(--amber); background: rgba(240,168,48,.08); }
+.quitAsk p { margin: 0; line-height: 1.45; max-width: 58ch; }
+.quitAsk strong { color: var(--amber); }
 /* the menu's Deploy row stays on screen while the briefing scrolls behind it (one click into the game) */
 /* (stuck to the very bottom of the screen, below the overlay's own padding, so nothing scrolls past underneath it;
    on an iPhone its padding keeps the buttons above the home bar) */
@@ -1479,6 +1482,7 @@ details.party[open] summary { margin-bottom: 10px; }
     <h2>Paused</h2>
     <p class="lede">The robots will wait.</p>
     <div class="actions"><button class="btn" id="resumeBtn" type="button">Click to resume</button><button class="btn2" id="leaveBtn" type="button" hidden>Leave match</button><button class="btn2" id="inviteBtn" type="button" hidden>Copy invite link</button><span class="note">M toggles sound</span></div>
+    <div class="quitAsk" id="quitAsk" role="alertdialog" aria-labelledby="quitAskT" aria-describedby="quitAskSub" hidden><p><strong id="quitAskT">Quit this run?</strong> <span id="quitAskSub"></span></p><div class="actions"><button class="btn" id="quitNo" type="button">Keep playing</button><button class="btn2" id="quitYes" type="button">Quit anyway</button></div></div>
     <div class="rw" id="rwBox" hidden><button class="btn2" id="rwBtn" type="button"><span aria-hidden="true">&#9654;</span> Watch an ad: +1 medkit</button><span class="note" id="rwNote"></span></div>
     <div class="pfriends" id="pauseFriends" hidden></div>
     <div id="pauseOpts"></div>
@@ -1527,7 +1531,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=426ec5a0e6"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=6b70f89f24"></script>
 
 </body>
 </html>
