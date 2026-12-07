@@ -560,6 +560,18 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .gfx button.rec { border-color: var(--amber); background: rgba(240,168,48,.12); }
 .gfx button.rec::after { content: "Recommended"; position: absolute; top: -9px; right: 8px; padding: 1px 6px; border-radius: 2px; background: var(--amber); color: #1a1406; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 560px) { .gfx { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* the first visit's card: one big Play on the level picked for the device, the levels smaller underneath */
+.gfxPlay { display: grid; justify-items: center; gap: 4px; width: 100%; margin-top: 8px; padding: 16px 14px 13px; background: var(--amber); color: #1a1406; border: 0; border-radius: 3px; cursor: pointer; box-shadow: 0 0 0 0 rgba(240,168,48,.5); animation: playPulse 1.8s ease-out infinite; }
+.gfxPlay b { font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+.gfxPlay span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; opacity: .8; }
+.gfxPlay i { font-style: normal; font-weight: 700; }
+.gfxPlay:hover, .gfxPlay:focus-visible { outline: 2px solid #fff3d6; outline-offset: 2px; }
+@keyframes playPulse { 70% { box-shadow: 0 0 0 12px rgba(240,168,48,0); } 100% { box-shadow: 0 0 0 0 rgba(240,168,48,0); } }
+@media (prefers-reduced-motion: reduce) { .gfxPlay { animation: none; } }
+.gfxOr { margin: 14px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#gfxAsk .gfx button { padding: 10px 10px 9px; gap: 3px; }
+#gfxAsk .gfx button b { font-size: 18px; }
+#gfxAsk .gfx button.rec::after { content: none; }
 .linkbtn { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 /* the keys, shown in play for the first few runs */
 #keysHint { position: fixed; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5; max-width: min(94vw, 780px); padding: 8px 14px; background: rgba(18,20,17,.72); border: 1px solid var(--line); border-radius: 3px; pointer-events: none; transition: opacity .6s; }
@@ -761,6 +773,8 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 #over.db-in .db-chip { animation: dbUp .4s ease-out both; animation-delay: calc(1.5s + var(--i, 0) * .12s); }
 #over .db-xpbar { width: min(520px, 100%); height: 6px; }
 .db-best { margin: 0; text-align: center; }
+.db-tmrw { margin: 2px auto 0; max-width: min(600px, 100%); white-space: normal; text-align: center; color: var(--amber); }
+.db-tmrw .linkbtn { color: #1a1406; background: var(--amber); padding: 2px 10px; border-radius: 2px; text-decoration: none; font-weight: 700; }
 .db-hist { width: min(780px, 100%); }
 .db-hist summary { cursor: pointer; font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); list-style: none; text-align: center; padding: 6px; }
 /* the buttons stay on screen however tall the rest is (short landscape phones): stuck to the bottom of the scroll */
@@ -1447,14 +1461,16 @@ details.party[open] summary { margin-bottom: 10px; }
 <section class="overlay" id="gfxAsk" hidden>
   <div class="card ask"><div class="card-in">
     <p class="eyebrow">Machine Front</p>
-    <h2>Pick your <em>graphics</em></h2>
+    <h2>Ready, <em>soldier</em></h2>
+    <button type="button" class="gfxPlay" id="gfxPlay"><b>Play</b><span>Graphics: <i id="gfxPlayLvl">High</i>, picked for this device</span></button>
+    <p class="gfxOr">Or play on</p>
     <div class="gfx" role="group" aria-label="Graphics">
       <button type="button" data-q="low"><b>Low</b><span>Phones and older laptops</span></button>
       <button type="button" data-q="medium"><b>Medium</b><span>Most laptops</span></button>
       <button type="button" data-q="high"><b>High</b><span>Gaming laptops and desktops</span></button>
       <button type="button" data-q="ultra"><b>Extra high</b><span>Fast graphics cards</span></button>
     </div>
-    <p class="note">You can change it any time in Settings. <button type="button" class="linkbtn" id="gfxMenu">Skip</button></p>
+    <p class="note">You can change it any time in Settings. <button type="button" class="linkbtn" id="gfxMenu">Menu</button></p>
   </div></div>
 </section>
 
@@ -1507,6 +1523,7 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="xpbar db-xpbar" id="oXpBar" hidden aria-hidden="true"><i id="oXpFill"></i></div>
     <p class="note db-best" id="oBest"></p>
     <p class="note db-src" id="oXp"></p>
+    <p class="note db-tmrw" id="oTmrw"><span id="oTmrwTxt"></span> <button type="button" class="linkbtn" id="oTmrwBtn" hidden>Claim</button></p>
     <details class="db-hist"><summary>Recent games</summary><div class="history" id="historyOver"></div></details>
     <div class="actions db-actions"><button class="btn" id="againBtn" type="button">Redeploy</button><button class="btn2" id="leaveBtn2" type="button" hidden>Leave match</button></div>
   </div>
@@ -1531,7 +1548,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=26d7da2961"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=a86af338c8"></script>
 
 </body>
 </html>
