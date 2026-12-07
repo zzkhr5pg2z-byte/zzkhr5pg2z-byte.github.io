@@ -827,6 +827,13 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .chal li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-family: var(--mono); font-size: 12px; color: var(--fg); border: 1px solid var(--line); padding: 6px 8px; }
 .chal li span { color: var(--muted); text-align: right; }
 .chal li .xpbar { grid-column: 1 / -1; height: 4px; }
+/* daily orders: done ones ticked and dimmed */
+.chal li.done b { color: var(--muted); }
+.chal li.done b::before { content: '\2713  '; color: var(--amber); }
+.chal li.done span { color: var(--amber); }
+.mm-ordnote { color: var(--muted); }
+.bd-orders { margin-top: 10px; }
+.bd-orders .note { margin: 4px 0 0; }
 #historyOver table tr:nth-child(n + 7) { display: none; }
 /* online */
 .online { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -1201,7 +1208,10 @@ details.party[open] summary { margin-bottom: 10px; }
   </aside>
   <div class="mm-home" id="mmHome">
     <div class="mm-card" id="rankCard">
-      <p class="mm-h"><span class="ld-blink"></span>Orders</p>
+      <p class="mm-h"><span class="ld-blink"></span>Daily orders</p>
+      <ul class="chal orders" id="rcOrders"></ul>
+      <p class="small mm-ordnote" id="rcOrdNote"></p>
+      <p class="mm-h">Challenges</p>
       <ul class="chal" id="rcChal"></ul>
       <p class="small" id="rcNext"></p>
       <p class="small" id="rcMile"></p>
@@ -1389,6 +1399,8 @@ details.party[open] summary { margin-bottom: 10px; }
          last games as cards, and your look -->
     <div class="rec-hero"><div class="rec-badge" id="recBadge"><span class="vh">PVT</span></div><div class="rec-id"><p class="rec-rank" id="recRank">Private</p><p class="small" id="rankLine"></p><div class="xpbar rec-xp" aria-hidden="true"><i id="xpFill"></i></div></div></div>
     <div class="rec-tiles" id="recTiles"></div>
+    <h3 class="rec-h">Daily orders <small id="recOrdNote"></small></h3>
+    <ul class="chal rec-chal orders" id="recOrders"></ul>
     <h3 class="rec-h">Challenges <small>on your own or in co-op · a new one comes up as each is done</small></h3>
     <ul class="chal rec-chal" id="chalList"></ul>
     <h3 class="rec-h">Last games</h3>
@@ -1497,6 +1509,7 @@ details.party[open] summary { margin-bottom: 10px; }
   <div class="card"><div class="card-in">
     <h2>Paused</h2>
     <p class="lede">The robots will wait.</p>
+    <p class="note fs-note" id="fsNote" hidden>This browser won't lock the mouse in full screen, so aiming there is loose and the pointer can run off the edge. Leave full screen (Esc) and the mouse locks as normal.</p>
     <div class="actions"><button class="btn" id="resumeBtn" type="button">Click to resume</button><button class="btn2" id="leaveBtn" type="button" hidden>Leave match</button><button class="btn2" id="inviteBtn" type="button" hidden>Copy invite link</button><span class="note">M toggles sound</span></div>
     <div class="quitAsk" id="quitAsk" role="alertdialog" aria-labelledby="quitAskT" aria-describedby="quitAskSub" hidden><p><strong id="quitAskT">Quit this run?</strong> <span id="quitAskSub"></span></p><div class="actions"><button class="btn" id="quitNo" type="button">Keep playing</button><button class="btn2" id="quitYes" type="button">Quit anyway</button></div></div>
     <div class="rw" id="rwBox" hidden><button class="btn2" id="rwBtn" type="button"><span aria-hidden="true">&#9654;</span> Watch an ad: +1 medkit</button><span class="note" id="rwNote"></span></div>
@@ -1539,6 +1552,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <div><span class="label">Your kit</span><p class="note" id="bdKit"></p></div>
       <div><span class="label">Your FOB</span><p class="note" id="bdFob"></p><div class="seg fob-pick" id="bdFobPick" hidden></div></div>
     </div>
+    <div class="bd-orders"><span class="label">Daily orders</span><p class="note" id="bdOrders"></p></div>
     <div class="tact-row"><span class="label">Tactical grenade (T)</span><div class="seg tact-pick"></div></div>
     <p class="note" id="bdWait" hidden>The host deploys the team when they're ready.</p>
     <div class="actions"><button class="btn" id="bdDeploy" type="button">Deploy</button><button class="btn2" id="bdClose" type="button">Close</button></div>
@@ -1548,7 +1562,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=82cabf822a"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=d18d7513cf"></script>
 
 </body>
 </html>
