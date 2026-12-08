@@ -180,6 +180,10 @@ body.touch #supBox { display: none !important; } /* (a phone's corner has no roo
 .bb-top { display: flex; align-items: baseline; gap: 10px; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .bb-top b { color: var(--amber); font-weight: 600; }
 .bb-top span { color: var(--fg); letter-spacing: .04em; text-transform: none; flex: 1; }
+#bbGo { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #14160f; background: var(--amber); border: 0; padding: 5px 8px; cursor: pointer; white-space: nowrap; }
+.bb-intel { font: 500 11px/1.25 var(--mono); color: #ffd27a; }
+/* (on a phone the bar comes up in the break where the feed is: the feed waits under it) */
+body.touch.bb-up #feed { display: none; }
 #bbClose { background: none; border: 0; color: var(--muted); font-size: 14px; cursor: pointer; padding: 0 2px; }
 .bb-row { display: flex; gap: 6px; }
 .bb-card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 1px 6px; align-items: baseline; min-width: 112px; padding: 6px 8px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--fg); text-align: left; cursor: pointer; font: inherit; }
@@ -1305,7 +1309,7 @@ details.party[open] summary { margin-bottom: 10px; }
   <div id="hitmark"></div>
   <div id="cmdBar" hidden><div class="bb-top"><b>Robot Commander</b><span id="cmdTime"></span><span id="cmdCp"></span></div><div class="cmd-meter"><i id="cmdFill"></i></div><div class="bb-row" id="cmdRow"></div><div class="bb-help">WASD to look round the base · pick an order (1-6), then click the map</div></div>
   <div id="cmdClock" hidden></div>
-  <div id="buildBar" hidden><div class="bb-top"><b>Fortify</b><em id="bbSup"></em><span id="bbWhy"></span><button type="button" id="bbClose" aria-label="Stop building">✕</button></div><div class="bb-row" id="bbRow"></div><div class="bb-help" id="bbHelp"></div></div>
+  <div id="buildBar" hidden><div class="bb-top"><b>Fortify</b><em id="bbSup"></em><span id="bbWhy"></span><button type="button" id="bbGo" hidden></button><button type="button" id="bbClose" aria-label="Stop building">✕</button></div><div class="bb-intel" id="bbIntel" hidden></div><div class="bb-row" id="bbRow"></div><div class="bb-help" id="bbHelp"></div></div>
   <div id="medal" hidden><b id="medalT"></b><span id="medalS"></span></div>
   <div id="deathCard" hidden><span class="dc-k">Killed by</span><b id="dcName"></b><span class="dc-rank" id="dcRank"></span><span id="dcGun"></span><span id="dcInfo"></span><div class="dc-bar"><i id="dcFill"></i></div><span id="dcNext"></span><span class="dc-tact" id="dcTact"></span></div>
   <div id="dmgdir"></div>
@@ -1783,7 +1787,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=03b2ce5b97"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=93227f8bc9"></script>
 
 </body>
 </html>
