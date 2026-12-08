@@ -505,14 +505,14 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .mm-side { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; width: min(440px, 38vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: max(16px, env(safe-area-inset-top, 0px)) 24px max(16px, env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px)); background: linear-gradient(180deg, rgba(64,66,63,.93) 0%, rgba(44,47,48,.9) 55%, rgba(36,58,74,.88) 100%); border-right: 1px solid rgba(236,232,218,.32); overflow-y: auto; scrollbar-width: none; }
 .mm-side::-webkit-scrollbar { display: none; }
 .mm-title { align-self: flex-end; margin: 0; padding-bottom: 2px; font: italic 600 26px var(--body); letter-spacing: .02em; text-transform: uppercase; border-bottom: 2px solid var(--fg); }
-.mm-player { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; }
+.mm-player { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; }
 .mm-player .badge { width: 52px; height: 58px; display: grid; place-items: center; filter: drop-shadow(0 3px 8px rgba(0,0,0,.55)); }
 /* rank badges (src/badges.js): SVG shields; the short rank stays in the text for screen readers */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rank-badge { display: block; }
 .rb-in { display: inline-block; vertical-align: -0.32em; margin-right: 6px; line-height: 0; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
 .rb-in .rank-badge { display: inline-block; }
-.mm-who { display: grid; gap: 4px; min-width: 0; }
+.mm-who { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
 .mm-who b { font: italic 600 22px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mm-rank { display: flex; justify-content: space-between; gap: 8px; font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .mm-cr { display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--mono); color: var(--fg); }
@@ -784,6 +784,9 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 #over.db-in .db-chip { animation: dbUp .4s ease-out both; animation-delay: calc(1.5s + var(--i, 0) * .12s); }
 #over .db-xpbar { width: min(520px, 100%); height: 6px; }
 .db-best { margin: 0; text-align: center; }
+/* the lines under the numbers (best score, the boards, a friend passed, the season, tomorrow's drop) packed close */
+#over .db-lines { display: grid; justify-items: center; gap: 6px; width: 100%; }
+#over .db-lines > .note { margin: 0 auto; }
 .db-world { justify-content: center; margin: 2px auto 0; font-size: 13px; }
 .db-tmrw { margin: 2px auto 0; max-width: min(600px, 100%); white-space: normal; text-align: center; color: var(--amber); }
 .db-tmrw .linkbtn { color: #1a1406; background: var(--amber); padding: 2px 10px; border-radius: 2px; text-decoration: none; font-weight: 700; }
@@ -855,6 +858,56 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 @media (max-height: 520px) { .st-flame svg { width: 66px; height: 80px; } .st-days { margin: 4px 0 0; } }
 .mm-world, .rec-world { display: flex; align-items: center; gap: 6px; font: 600 12px var(--mono); color: #cfe6fb; margin: 4px 0 0; }
 .mm-world[hidden], .rec-world[hidden] { display: none; }
+/* friends on this week's board (main.js rivalLine): who's ahead, lit when one passed you since your last game */
+.mm-rival { display: inline-flex; align-items: center; gap: 6px; margin: 5px 0 0; padding: 3px 10px 3px 7px; max-width: 100%; font: 600 12px var(--mono); color: #cfe6fb; background: rgba(130,195,255,.08); border: 1px solid rgba(130,195,255,.3); border-radius: 999px; cursor: pointer; justify-self: start; text-align: left; }
+.mm-rival:hover, .mm-rival:focus-visible { background: rgba(130,195,255,.18); }
+.mm-rival > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mm-rival svg { flex: none; }
+.mm-rival.hot { color: #1d1203; background: linear-gradient(160deg, #ffd27a, #ffb347); border-color: transparent; }
+.mm-rival[hidden], .db-rival[hidden] { display: none; }
+/* the season pass (main.js drawSeason, seasonChip, seasonLine): --ss its glow's colour, --ss2 its skin's */
+.mm-season { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; align-items: center; padding: 6px 10px 7px 6px; margin: -2px 0 2px; text-align: left; color: var(--fg); background: linear-gradient(110deg, color-mix(in srgb, var(--ss, #5af) 22%, transparent), rgba(255,255,255,.03) 70%); border: 1px solid color-mix(in srgb, var(--ss, #5af) 45%, transparent); border-radius: 4px; cursor: pointer; }
+.mm-season:hover, .mm-season:focus-visible { background: linear-gradient(110deg, color-mix(in srgb, var(--ss, #5af) 34%, transparent), rgba(255,255,255,.05) 70%); outline: none; }
+.mm-season .ms-ico { grid-row: 1 / 3; display: grid; place-items: center; }
+.ms-txt { display: flex; justify-content: space-between; gap: 8px; min-width: 0; font: 600 12px var(--mono); }
+.ms-txt b { font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-txt span { color: var(--muted); white-space: nowrap; }
+.mm-season .ms-bar { height: 4px; margin: 0; }
+.xpbar.ms-bar i, .xpbar.ss-bar i, .ss-bar2 i { background: linear-gradient(90deg, var(--ss2, #9cf), var(--ss, #5af)); }
+.ss-hero { margin-right: 48px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--ss, #5af) 40%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--ss, #5af) 18%, transparent), rgba(236,232,218,.02) 65%); }
+.ss-emblem { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--ss, #5af) 55%, transparent)); }
+.ss-eye { margin: 0; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ss, #5af); }
+.ss-name { margin: 2px 0 4px; font: italic 700 clamp(26px, 3vw, 34px)/1 var(--body); text-transform: uppercase; letter-spacing: .03em; }
+.ss-id .small { margin: 0 0 8px; }
+.ss-bar { margin: 0; }
+.ss-prizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.ss-prize { display: grid; gap: 4px; padding: 8px 8px 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 4px; }
+.ss-prize.own { border-color: color-mix(in srgb, var(--ss, #5af) 60%, transparent); }
+.ss-sw { position: relative; height: 74px; border-radius: 3px; overflow: hidden; display: grid; place-items: center; }
+.ss-sw img { width: 100%; height: 100%; object-fit: contain; }
+.ss-prize b { font-weight: 600; }
+.ss-prize span { font: 500 12px var(--mono); color: var(--muted); }
+.ss-prize.own span { color: var(--ss, #5af); }
+.ss-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.ss-t { position: relative; display: grid; gap: 3px; padding: 6px 7px 7px; min-height: 52px; background: rgba(255,255,255,.035); border: 1px solid rgba(236,232,218,.1); border-radius: 3px; opacity: .72; }
+.ss-t.m5 { background: rgba(255,255,255,.06); border-color: rgba(236,232,218,.22); }
+.ss-t.ss-it { border-color: color-mix(in srgb, var(--ss, #5af) 55%, transparent); }
+.ss-t.got { opacity: 1; background: color-mix(in srgb, var(--ss, #5af) 16%, transparent); }
+.ss-t.got::after { content: '✓'; position: absolute; top: 4px; right: 7px; font: 700 12px var(--mono); color: var(--ss, #5af); }
+.ss-t.now { opacity: 1; outline: 2px solid var(--ss, #5af); outline-offset: -1px; }
+.ss-n { font: 700 15px var(--mono); color: #fff; }
+.ss-r { display: flex; align-items: center; gap: 5px; min-width: 0; font: 500 11px var(--mono); color: var(--fg); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ss-r i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.ss-r i.coin { width: 11px; height: 11px; }
+.ss-x { font: 500 10px var(--mono); color: var(--muted); }
+.ss-bar2 { height: 3px; background: rgba(255,255,255,.12); border-radius: 2px; overflow: hidden; }
+.ss-bar2 i { display: block; height: 100%; }
+.ss-note { margin: 12px 0 0; }
+.db-season { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px auto 0; font: 600 13px var(--mono); color: #d6e4ee; }
+.db-season[hidden] { display: none; }
+.db-season.hot #oSeasonTxt { color: color-mix(in srgb, var(--ss, #5af) 70%, #fff); }
+.db-rival { color: #cfe6fb; font: 600 13px var(--mono); text-align: center; }
+.db-rival.hot { color: #ffd27a; }
 .rec-h small { display: block; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--muted); }
 #panel-record .chal li { padding: 10px 12px; background: rgba(236,232,218,.035); font-size: 13px; }
 #panel-record .chal li span { color: var(--amber); }
@@ -1277,16 +1330,18 @@ details.party[open] summary { margin-bottom: 10px; }
       <div class="mm-who"><b id="mmName">Recruit</b><span class="mm-rank"><span id="rcRank">Recruit</span><span id="rcXp">0 XP</span></span>
         <div class="xpbar" aria-hidden="true"><i id="rcFill"></i></div>
         <span class="mm-world" id="rcWorld" hidden></span>
+        <button type="button" class="mm-rival" id="rcRival" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 3l7 7-2 2-7-7V3h2zm16 0h2v2l-7 7-2-2 7-7zM3 17l4-4 4 4-4 4-1.5-1.5L4 21l-1-1 1.5-1.5L3 17zm18 0l-1.5 1.5L21 20l-1 1-1.5-1.5L17 21l-4-4 4-4 4 4z" fill="currentColor"/></svg><span id="rcRivalTxt"></span></button>
         <span class="mm-cr"><i class="coin" aria-hidden="true"></i><span id="rcCr">0</span></span>
         <button type="button" class="mm-streak" id="rcStreak"><span class="st-ico" id="rcStreakIco" aria-hidden="true"></span><span id="rcStreakTxt">Daily drop</span></button></div>
     </div>
     <div class="mm-acts"><button class="mm-go" id="startBtn" type="button" disabled>Deploy</button><button class="mm-item" id="rangeBtn" type="button" disabled>Training range</button></div>
-    <nav class="tabs mm-nav" role="tablist" aria-label="Menu"><button type="button" role="tab" id="tab-play" data-tab="play" aria-controls="panel-play" aria-selected="false">Mission</button><button type="button" role="tab" id="tab-online" data-tab="online" aria-controls="panel-online" aria-selected="false">Online</button><button type="button" role="tab" id="tab-shop" data-tab="shop" aria-controls="panel-shop" aria-selected="false">Armoury</button><button type="button" role="tab" id="tab-record" data-tab="record" aria-controls="panel-record" aria-selected="false">Record</button><button type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false">How to play</button></nav>
+    <nav class="tabs mm-nav" role="tablist" aria-label="Menu"><button type="button" role="tab" id="tab-play" data-tab="play" aria-controls="panel-play" aria-selected="false">Mission</button><button type="button" role="tab" id="tab-online" data-tab="online" aria-controls="panel-online" aria-selected="false">Online</button><button type="button" role="tab" id="tab-shop" data-tab="shop" aria-controls="panel-shop" aria-selected="false">Armoury</button><button type="button" role="tab" id="tab-season" data-tab="season" aria-controls="panel-season" aria-selected="false">Season</button><button type="button" role="tab" id="tab-record" data-tab="record" aria-controls="panel-record" aria-selected="false">Record</button><button type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false">How to play</button></nav>
     <p class="note mm-best" id="bestMenu"></p>
     <div class="mm-logo" id="mmLogo">Machine <em>Front</em></div>
   </aside>
   <div class="mm-home" id="mmHome">
     <div class="mm-card" id="rankCard">
+      <button type="button" class="mm-season" id="rcSeason"><span class="ms-ico" id="rcSeasonIco" aria-hidden="true"></span><span class="ms-txt"><b id="rcSeasonName">Season</b><span id="rcSeasonTier"></span></span><span class="xpbar ms-bar" aria-hidden="true"><i id="rcSeasonFill"></i></span></button>
       <p class="mm-h"><span class="ld-blink"></span>Daily orders</p>
       <ul class="chal orders" id="rcOrders"></ul>
       <p class="small mm-ordnote" id="rcOrdNote"></p>
@@ -1517,6 +1572,16 @@ details.party[open] summary { margin-bottom: 10px; }
       <details class="topic"><summary>The Killhouse map</summary><p class="lede foes"><b>Killhouse</b> (pick it under Map): a walled training compound built for fighting at close quarters. A shoot house of plywood rooms open to the roof, with an instructors' gallery looking down into them and a bridge across to a door high in the outside wall; an office block and a barracks across a lane; a street of flat-roofed houses, two with stairs to the roof; a maze of stacked containers; and the courtyard inside the gate, where the chopper comes in for extraction. Rounds go through the plywood and the plaster. Online, you both play the host's map.</p></details>
     </div>
     </div>
+    <div class="tab" id="panel-season" role="tabpanel" aria-labelledby="tab-season" hidden>
+    <!-- the season pass (main.js drawSeason): this month's 30 tiers, free for everyone, climbed by XP; its gun glow at
+         tier 15 and its gun skin at 30 -->
+    <div class="ss-hero"><div class="ss-emblem" id="ssEmblem"></div><div class="ss-id"><p class="ss-eye" id="ssEye"></p><p class="ss-name" id="ssName"></p><p class="small" id="ssLine"></p><div class="xpbar ss-bar" aria-hidden="true"><i id="ssFill"></i></div></div></div>
+    <h3 class="rec-h">This season's prizes <small>never sold: only the season pass gives them <button type="button" class="linkbtn" id="ssArmoury">See them in the armoury</button></small></h3>
+    <div class="ss-prizes" id="ssPrizes"></div>
+    <h3 class="rec-h">The tiers <small id="ssTrackNote"></small></h3>
+    <ol class="ss-track" id="ssTrack"></ol>
+    <p class="small ss-note">Every XP you earn counts: games, challenges and daily orders. Each tier pays as you reach it. A new season starts on the 1st of every month with a new glow and gun skin, and whatever you win is yours for good.</p>
+    </div>
     <div class="tab" id="panel-record" role="tabpanel" aria-labelledby="tab-record" hidden>
     <!-- your service record: who you are (rank, XP), what you've done (career tiles), what's next (challenges), your
          last games as cards, and your look -->
@@ -1524,9 +1589,10 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="rec-tiles" id="recTiles"></div>
     <!-- the world ranking (main.js drawBoard): every player's experience, best first; medals for the top ten -->
     <h3 class="rec-h">World ranking <small id="lbNote"></small></h3>
-    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Which board"><button type="button" role="tab" data-lb="week" class="on" aria-selected="true">This week</button><button type="button" role="tab" data-lb="all" aria-selected="false">All time</button></div>
+    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Which board"><button type="button" role="tab" data-lb="week" class="on" aria-selected="true">This week</button><button type="button" role="tab" data-lb="all" aria-selected="false">All time</button><button type="button" role="tab" data-lb="friends" aria-selected="false">Friends</button></div>
     <p class="small lb-prizes" id="lbPrizeWeek">The XP everyone gains from Monday to Sunday (UTC). When the week ends its top ten win credits: <b>25,000</b> for first, <b>15,000</b> second, <b>10,000</b> third and <b>5,000</b> for fourth to tenth (with 2,000 XP or more that week). Then it starts again from nothing.</p>
     <p class="small lb-prizes" id="lbPrizeAll" hidden>Everyone's XP since they started. The top ten win the <b>Top Ten</b> gun glow and 15,000 credits. The top three get a gold, silver or bronze medal by their name, the <b>Champion</b> glow and 50,000 credits. Prizes from Corporal up; your medal shows while you hold the place.</p>
+    <p class="small lb-prizes" id="lbPrizeFr" hidden>You against your friends this week: everyone you've added as a friend or played a private match or a party with. It starts again every Monday, so a good week puts anyone on top.</p>
     <ol class="lb" id="lbList"></ol>
     <button class="btn2 lb-more" id="lbMore" type="button" hidden>Show the top 50</button>
     <p class="small lb-last" id="lbLast" hidden><b>Last week</b><span id="lbLastList"></span></p>
@@ -1630,10 +1696,14 @@ details.party[open] summary { margin-bottom: 10px; }
     </div>
     <div class="db-chips" id="oChips"></div>
     <div class="xpbar db-xpbar" id="oXpBar" hidden aria-hidden="true"><i id="oXpFill"></i></div>
-    <p class="note db-best" id="oBest"></p>
-    <p class="note db-src" id="oXp"></p>
-    <p class="note db-world mm-world" id="oWorld" hidden></p>
-    <p class="note db-tmrw" id="oTmrw"><span id="oTmrwTxt"></span> <button type="button" class="linkbtn" id="oTmrwBtn" hidden>Claim</button></p>
+    <div class="db-lines">
+      <p class="note db-best" id="oBest"></p>
+      <p class="note db-src" id="oXp"></p>
+      <p class="note db-world mm-world" id="oWorld" hidden></p>
+      <p class="note db-world db-rival" id="oRival" hidden></p>
+      <p class="note db-season" id="oSeason" hidden><span class="ms-ico" id="oSeasonIco" aria-hidden="true"></span><span id="oSeasonTxt"></span></p>
+      <p class="note db-tmrw" id="oTmrw"><span id="oTmrwTxt"></span> <button type="button" class="linkbtn" id="oTmrwBtn" hidden>Claim</button></p>
+    </div>
     <details class="db-hist"><summary>Recent games</summary><div class="history" id="historyOver"></div></details>
     <div class="actions db-actions"><button class="btn" id="againBtn" type="button">Redeploy</button><button class="btn2" id="leaveBtn2" type="button" hidden>Leave match</button></div>
   </div>
@@ -1659,7 +1729,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=70a923fe1d"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=7ec4c6711b"></script>
 
 </body>
 </html>
