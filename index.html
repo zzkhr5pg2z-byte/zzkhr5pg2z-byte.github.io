@@ -376,6 +376,19 @@ body.touch .corner .small.obj { max-width: none; }
   body.touch .big { font-size: 22px; }
   body.touch .tl .label { font-size: 9px; }
   body.touch #minimap { width: 86px; height: 86px; }
+  body.touch #tMenu { top: calc(14px + 86px + 4px + env(safe-area-inset-top, 0px)); } /* (clear of JUMP under it) */
+  /* (the feed under the health, up the middle, the newest three, and the wave's banner below it mid-screen: on the
+     right, 342 px high, the feed ran down over JUMP, SWAP, AIM and FIRE and the banner over the feed - the audit) */
+  /* (the middle column, between the numbers and the lean pair: the prompt, then the feed - under the prompt when
+     there is one) */
+  body.touch #prompt { top: calc(116px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); transform: none; white-space: normal; text-align: center; font-size: 11px; padding: 3px 8px; }
+  body.touch #feed { top: calc(116px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); justify-items: center; }
+  body.touch #hud:has(#prompt:not([hidden])) #feed { top: calc(146px + env(safe-area-inset-top, 0px)); }
+  body.touch #feed > :nth-child(n+3), body.touch #hud:has(#prompt:not([hidden])) #feed > :nth-child(n+2) { display: none; } /* (kept above the crosshair) */
+  body.touch .feed-item { font-size: 11px; padding: 2px 7px; text-align: center; }
+  body.touch #banner { top: calc(30px + env(safe-area-inset-top, 0px)); padding-block: 8px; background: linear-gradient(180deg, rgba(10,11,9,0), rgba(10,11,9,.72) 18%, rgba(10,11,9,.72) 82%, rgba(10,11,9,0)); }
+  body.touch #banner b { font-size: clamp(26px, 5vw, 40px); }
+  body.touch #banner span { font-size: 11px; }
   body.touch #compass { width: min(260px, 34vw); }
   body.touch .bl { top: calc(36px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); }
   body.touch .bl .bar { width: min(170px, 24vw); }
@@ -395,19 +408,49 @@ body.touch .corner .small.obj { max-width: none; }
   body.touch .bl .bar { width: 110px; }
   body.touch .br { bottom: calc(236px + env(safe-area-inset-bottom, 0px)); transform: scale(.85); transform-origin: bottom right; }
   body.touch #feed { top: calc(190px + env(safe-area-inset-top, 0px)); }
+  /* (the prompt in the gap under the numbers and the pause button - at 128 px it ran under the pause button - and the
+     feed below it while it's up) */
+  body.touch #prompt { top: calc(160px + env(safe-area-inset-top, 0px)); white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; }
+  body.touch #hud:has(#prompt:not([hidden])) #feed { top: calc(214px + env(safe-area-inset-top, 0px)); }
   /* (the stats column is a third of the width: a long objective - "Hold the supply cache · 90 m · 0/25 s (stand in the
      ring)" - ran to five lines and pushed it down into the health bar on a small phone. Three lines at most, and no
      streak counter upright: the airstrike's own button says when one's ready) */
   body.touch .corner .small.obj { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
   body.touch #streakBox { display: none; }
+  /* (the wave's banner above the feed: at 22% down its two lines ran into the objective line the feed puts up as the
+     wave starts) */
+  body.touch #banner { top: calc(84px + env(safe-area-inset-top, 0px)); padding-block: 10px; background: linear-gradient(180deg, rgba(10,11,9,0), rgba(10,11,9,.72) 18%, rgba(10,11,9,.72) 82%, rgba(10,11,9,0)); } /* (on a band: it's over the stats for its 3 s) */
+  body.touch #banner b { font-size: clamp(28px, 8.6vw, 44px); }
+  body.touch #banner span { font-size: 11px; }
+  body.touch:has(#banner.show) #prompt { opacity: 0; } /* (the wave name's band sits on the prompt for its 3 s) */
+  /* (the buttons upright: all right of the stick, a size down. Laid out for the phone on its side they reached right
+     across, and SMOKE, NADE and HEAL sat on the stick's ring - a thumb put down there to move threw a grenade.
+     tests/phone.js checks the stick against every button) */
+  #stick { width: 108px; height: 108px; margin: -54px 0 0 -54px; left: calc(78px + env(safe-area-inset-left, 0px)); top: calc(100% - 104px - env(safe-area-inset-bottom, 0px)); }
+  #knob { left: 27px; top: 27px; }
+  .tbtn { width: 52px; height: 52px; }
+  #tFire { width: 86px; height: 86px; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  #tAim { right: calc(108px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  #tReload { right: calc(168px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  #tJump { right: calc(22px + env(safe-area-inset-right, 0px)); bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+  #tSwap { right: calc(82px + env(safe-area-inset-right, 0px)); bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+  #tCrouch { right: calc(142px + env(safe-area-inset-right, 0px)); bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  #tNade { right: calc(170px + env(safe-area-inset-right, 0px)); bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+  #tHeal { right: calc(112px + env(safe-area-inset-right, 0px)); bottom: calc(178px + env(safe-area-inset-bottom, 0px)); }
+  #tTact { right: calc(52px + env(safe-area-inset-right, 0px)); bottom: calc(182px + env(safe-area-inset-bottom, 0px)); }
+  #tLeanL, #tLeanR { width: 44px; height: 44px; bottom: calc(186px + env(safe-area-inset-bottom, 0px)); }
+  #tLeanR { right: calc(226px + env(safe-area-inset-right, 0px)); }
+  #tLeanL { right: calc(276px + env(safe-area-inset-right, 0px)); }
+  #tUse { right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(244px + env(safe-area-inset-bottom, 0px)); }
+  #tStrike { right: calc(86px + env(safe-area-inset-right, 0px)); bottom: calc(244px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (orientation: portrait) and (max-width: 360px) {
   body.touch .br { transform: scale(.72); }
-  /* (a small phone upright: the tactical's button doesn't fit left of NADE - it goes over it, at the edge, a size
-     down, with the lean pair and health moved up a little to make the room) */
-  #tTact { right: auto; left: calc(4px + env(safe-area-inset-left, 0px)); bottom: calc(146px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; font-size: 9px; }
-  #tLeanL, #tLeanR { bottom: calc(198px + env(safe-area-inset-bottom, 0px)); }
-  body.touch .bl { bottom: calc(256px + env(safe-area-inset-bottom, 0px)); }
+}
+/* (narrower still: the stick a size down, to clear RELOAD) */
+@media (orientation: portrait) and (max-width: 340px) {
+  #stick { width: 92px; height: 92px; margin: -46px 0 0 -46px; left: calc(52px + env(safe-area-inset-left, 0px)); }
+  #knob { left: 19px; top: 19px; }
 }
 
 /* menus */
@@ -557,8 +600,11 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
   .tabs.mm-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
   .mm-go, .mm-item, .tabs.mm-nav button { text-align: left; font-size: 19px; }
   .mm-go { font-size: 26px; }
-  .mm-panel { left: 0; }
+  .mm-panel { left: 0; background: rgba(16,18,17,.97); } /* (full width over the menu: at .8 the Deploy button and the items read through the Mission settings) */
 }
+/* (a laptop's 768 or 720 lines: after a game the best line and the streak button pushed the logo half off the bottom -
+   the items and the logo go by the height as well as the width) */
+@media (max-height: 880px) and (min-width: 761px) { .mm-side { gap: 8px; } .mm-go, .mm-item, .tabs.mm-nav button { font-size: clamp(18px, min(2.3vw, 3.15vh), 27px); padding-block: 3px; } .mm-go { font-size: clamp(24px, min(3.2vw, 4.4vh), 38px); } .mm-acts { margin-top: 4px; } .mm-logo { font-size: clamp(26px, min(3.4vw, 4.3vh), 44px); padding-top: 10px; } }
 @media (max-height: 520px) and (min-width: 761px) { .mm-side { gap: 6px; } .mm-player { display: none; } .mm-go, .mm-item, .tabs.mm-nav button { font-size: 17px; padding-block: 2px; } .mm-go { font-size: 24px; } .mm-logo { display: none; } .mm-home { display: none; } }
 .gfx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
 .gfx button { position: relative; display: grid; gap: 6px; align-content: start; text-align: left; padding: 16px 12px 14px; background: var(--night); color: var(--fg); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
@@ -645,7 +691,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 @keyframes prUp { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .pr-rays, .pr-flash, .pr-old, .pr-new, #prRank, #stTitle, .st-flame, .mm-streak.ready, .pr-sub, .pr-gets li, #prOk, .pr-hint, .pr-eyebrow { animation: none; } .pr-old { opacity: 0; } }
 @media (max-height: 520px) { .pr-badges { width: 104px; height: 116px; } .pr-card { gap: 4px; padding: 8px; } }
-body.intro #hud, body.intro #touch .tbtn, body.intro #stick { opacity: 0; transition: opacity .3s; }
+body.intro #hud, body.intro #touch .tbtn, body.intro #stick, body.intro #keysHint, body.intro #touchHint { opacity: 0; transition: opacity .3s; }
 @keyframes inBar { to { transform: scaleY(1); } }
 @keyframes inCard { from { opacity: 0; transform: translateX(-24px); } }
 @keyframes inTitle { from { letter-spacing: .3em; opacity: 0; } }
@@ -783,6 +829,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .db-chip.hot { color: var(--amber); border-color: var(--amber); }
 #over.db-in .db-chip { animation: dbUp .4s ease-out both; animation-delay: calc(1.5s + var(--i, 0) * .12s); }
 #over .db-xpbar { width: min(520px, 100%); height: 6px; }
+#over .db-xpcap { margin: -4px 0 0; font: 600 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; } /* (the bar's words: after a promotion it starts again from empty) */
 .db-best { margin: 0; text-align: center; }
 /* the lines under the numbers (best score, the boards, a friend passed, the season, tomorrow's drop) packed close */
 #over .db-lines { display: grid; justify-items: center; gap: 6px; width: 100%; }
@@ -792,6 +839,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .db-tmrw .linkbtn { color: #1a1406; background: var(--amber); padding: 2px 10px; border-radius: 2px; text-decoration: none; font-weight: 700; }
 .db-hist { width: min(780px, 100%); }
 .db-hist summary { cursor: pointer; font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); list-style: none; text-align: center; padding: 6px; }
+.db-hist summary::after { content: ' \25B8'; } .db-hist[open] summary::after { content: ' \25BE'; } /* (a heading that opens: shut, it read as an empty list) */
 /* the buttons stay on screen however tall the rest is (short landscape phones): stuck to the bottom of the scroll */
 .db-actions { justify-content: center; gap: 12px; margin-top: 4px; position: sticky; bottom: 0; z-index: 3; width: calc(100% + 2 * clamp(14px, 4vw, 34px)); margin-bottom: calc(-18px - env(safe-area-inset-bottom, 0px));
   padding: 14px clamp(14px, 4vw, 34px) calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, transparent, rgba(5,6,5,.9) 38%); }
@@ -806,7 +854,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .rec-xp { height: 6px; }
 .rec-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin: 12px 0 4px; }
 .rec-tile { padding: 9px 11px; border: 1px solid var(--line); border-left: 3px solid var(--amber); background: rgba(236,232,218,.035); }
-.rec-tile b { display: block; font: 400 clamp(18px, 2.2vw, 26px)/1.05 var(--display); overflow-wrap: anywhere; color: var(--fg); font-variant-numeric: tabular-nums; }
+.rec-tile b { display: block; font: 400 min(clamp(18px, 2.2vw, 26px), calc(140px / var(--n, 1)))/1.05 var(--display); white-space: nowrap; color: var(--fg); font-variant-numeric: tabular-nums; } /* (one line, smaller the longer it is: "71,000" broke as 71,00 / 0) */
 .rec-tile span { font: 600 10px/1.25 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .rec-h { font: 600 11px/1.3 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--amber); margin: 18px 0 8px; }
 /* the world ranking: medals for the top ten, your own row lit */
@@ -1028,7 +1076,10 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .shade-row[hidden] { display: none; }
 .shade-row > span { font: 600 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .skin.outfit .sw { height: 64px; }
-@media (max-width: 760px) { .armoury { grid-template-columns: 1fr; } .stage { position: static; } #lockerView { height: 300px; } }
+/* phones: the soldier in view while you pick (a thing tried on showed only after scrolling back up). On its side, he
+   stands beside the racks, the screen's height; upright, he sticks to the top, smaller, the racks scrolling under him */
+@media (max-width: 760px) and (orientation: portrait) { .armoury { grid-template-columns: 1fr; } .stage { z-index: 3; background: #11130f; padding-bottom: 6px; } #lockerView { height: min(32vh, 250px); } .stage-cap { padding: 5px 8px; } .stage-cap b { font-size: 17px; } #panel-shop .shop-tabs { position: static; } }
+@media (max-width: 760px) and (orientation: landscape) { .armoury { grid-template-columns: minmax(160px, 34%) minmax(0, 1fr); gap: 12px; } #lockerView { height: max(170px, calc(100vh - 150px)); } .stage-cap { padding: 5px 8px; } .stage-cap b { font-size: 16px; } }
 /* what you bought, opened like a supply drop (src/reveal.js) */
 #reveal { position: fixed; inset: 0; z-index: 70; cursor: pointer; overscroll-behavior: contain; touch-action: none; --t: #c9c6b4;
   background: radial-gradient(ellipse at 50% 62%, #1c1e19 0%, #08090a 72%); }
@@ -1563,7 +1614,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <details class="topic"><summary>Kill streaks</summary><p class="lede foes"><b>Kill streaks</b> count robots you take down without dropping under 35 health. <b>3</b> puts every robot on your map for 15 s (otherwise it only shows the ones you can see or hear firing). <b>5</b> drops a supply crate on a parachute. <b>8</b> earns an airstrike: aim at open ground and press <kbd data-k="KeyB">B</kbd>, then get clear. Supply drops also come in during the fight: follow the red smoke and hold <kbd data-k="KeyE">E</kbd> to open them.</p></details>
       <details class="topic"><summary>Cover and penetration</summary><p class="lede foes"><b>Cover</b> isn't all equal: rifle, LMG, DMR and sniper rounds go through plasterboard walls, wood and the hangar's sheet metal (weaker for it, and the robots' rounds do the same); pistol, SMG and shotgun rounds don't. Concrete, sandbags, HESCO and containers stop everything.</p></details>
       <details class="topic"><summary>Patrols and the alarm</summary><p class="lede foes"><b>Patrols and the alarm</b>: each wave starts with a garrison already out on patrol round the base, somewhere different every time, and they haven't seen you yet. One that catches sight of you takes a moment to make you out; stay out of its view and it walks on. They go to look at gunfire they hear. Once one has you (or you shoot one, or a minute or so goes by and the base's sensors find you) the <b>alarm</b> sounds, every robot is told roughly where you are and the rest of the wave comes in. When they lose you they search where they last saw or heard you. A robot on patrol hit by the suppressed SMG takes a second or so to get on the radio: drop it before then and the alarm stays quiet, though others close by may hear the shots and come to look.</p></details>
-      <details class="topic"><summary>Objectives</summary><p class="lede foes"><b>Objectives</b>: each wave has one, marked in blue on screen and on the map. <b>Recover the intel</b> (a case somewhere indoors; hold <kbd data-k="KeyE">E</kbd> by it) shows every robot on your map for 25 s. <b>Destroy the comms uplink</b> (shoot or blow up the mast) stops it calling in two more robots when the alarm goes. <b>Hold the supply cache</b> (25 s inside its ring, in total) refills your ammo, armour and frags. <b>Eliminate the commander</b> (the robot with a red beacon) takes away its squad's sharper aim. Each pays points; the wave ends when its robots are down either way. Every fifth wave is an <b>Extraction</b>: a Blackhawk flies in to a landing zone out in the open and waits 40 s on the ground. Get into the LZ while it's down and the run ends as a win, with bonus points and half as much experience again; stay and fight and it leaves without you.</p></details>
+      <details class="topic"><summary>Objectives</summary><p class="lede foes"><b>Objectives</b>: each wave has one, marked in blue on screen and on the map. <b>Recover the intel</b> (a case somewhere indoors; hold <kbd data-k="KeyE">E</kbd> by it) shows every robot on your map for 25 s. <b>Destroy the comms uplink</b> (shoot or blow up the mast) stops it calling in two more robots when the alarm goes. <b>Hold the supply cache</b> (25 s inside its ring, in total) refills your ammo, armour and frags. <b>Eliminate the commander</b> (the robot with a red beacon) takes away its squad's sharper aim. Each pays points; the wave ends when its robots are down either way. Wave 5, and every second wave after it, is an <b>Extraction</b>: a Blackhawk flies in to a landing zone out in the open and waits 40 s on the ground. Get into the LZ while it's down and the run ends as a win, with bonus points and half as much experience again; stay and fight and it leaves without you.</p></details>
       <details class="topic"><summary>Radio chatter</summary><p class="lede foes"><b>Radio chatter</b>: robots in sight call out on their radios, a squawk and a word over their heads: <b>Contact</b> (it's seen you), <b>Reloading</b> (push now), <b>Flanking</b>, <b>Suppressing</b>, <b>Frag out</b>, <b>Unit down</b>. Jammed, they can't.</p></details>
       <details class="topic"><summary>Missions</summary><p class="lede foes"><b>Missions</b> (on your own, or hosting co-op: pick one under Mission before deploying or hosting): one garrison to get through and a few objectives in order, then out on the chopper. <b>Intel run</b>: take the intel, get out. <b>Comms blackout</b>: bring down the uplink, hold the supply cache, get out. <b>Decapitation</b>: find the commander, take it down, get out. Aboard the chopper it's complete; killed, it's failed. You start with a rifle, an SMG and a shotgun (and a marksman's rifle for the commander), two frags, a plate and a medkit.</p></details>
       <details class="topic"><summary>Mid-wave events</summary><p class="lede foes"><b>Mid-wave events</b>: from wave 2, some waves bring something with them partway in. <b>Jamming</b>: for about half a minute your map and radar go to static and the compass wanders, but their radios are down too, so a robot that spots you can't call the others or raise the alarm until it lifts. <b>Fuel fire</b>: a fuel drum or tank catches a stray round, burns and goes up, and thick smoke drifts off it for most of a minute; nobody sees through it. <b>Mortars</b> (on your own, from wave 4): the robots call a barrage down on where you are. Each round is marked by a red flare a couple of seconds before it lands; move. <b>Power cut</b>: for 40 s the base's lamps and ceiling lights go out, and with them its sensors and the PA, so it won't find you on its own or sound the siren (its robots still have their radios).</p></details>
@@ -1696,6 +1747,7 @@ details.party[open] summary { margin-bottom: 10px; }
     </div>
     <div class="db-chips" id="oChips"></div>
     <div class="xpbar db-xpbar" id="oXpBar" hidden aria-hidden="true"><i id="oXpFill"></i></div>
+    <p class="db-xpcap" id="oXpCap" hidden></p>
     <div class="db-lines">
       <p class="note db-best" id="oBest"></p>
       <p class="note db-src" id="oXp"></p>
@@ -1729,7 +1781,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=fce8a53cce"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=bcb1dcd1bd"></script>
 
 </body>
 </html>
