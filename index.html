@@ -70,11 +70,15 @@ input[type=text], input:not([type]), textarea { -webkit-user-select: text; user-
 .ld-tip span { transition: opacity .35s; }
 .ld-tip.swap span { opacity: 0; }
 .load-bar { position: relative; height: 4px; margin-top: 4px; background: rgba(236,232,218,.12); overflow: hidden; }
-#loadFill { height: 100%; width: 0; background: var(--amber); transition: width .25s; box-shadow: 0 0 10px rgba(240,168,48,.6); }
+#loadFill { height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: var(--amber); transition: transform .3s ease-out; box-shadow: 0 0 10px rgba(240,168,48,.6); will-change: transform; }
+/* a light running along the bar: a transform animation, which the compositor keeps moving while the page is busy
+   building shaders, so the screen never looks frozen */
+.load-bar::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 28%; background: linear-gradient(90deg, transparent, rgba(255,236,200,.7), transparent); animation: ldRun 1.3s linear infinite; will-change: transform; }
+@keyframes ldRun { from { transform: translateX(-100%); } to { transform: translateX(360%); } }
 .ld-row { display: flex; justify-content: space-between; gap: 12px; }
 #loadLabel, #loadPct { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 #loadPct { color: var(--fg); }
-@media (prefers-reduced-motion: reduce) { .ld-art, .ld-scan, .ld-blink { animation: none; } .ld-scan { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ld-art, .ld-scan, .ld-blink, .load-bar::after { animation: none; } .ld-scan, .load-bar::after { display: none; } }
 /* the title way: our soldier in a haze, graded as the menu; the name big over the bar */
 .ld-hero { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 68% 32%, #3d3e3b 0%, #222423 52%, #141515 100%); }
 .ld-haze { position: absolute; inset: -10%; background: radial-gradient(ellipse 40% 30% at 30% 70%, rgba(200,200,200,.12), transparent 70%), radial-gradient(ellipse 50% 35% at 75% 30%, rgba(220,210,190,.14), transparent 70%), radial-gradient(ellipse 30% 25% at 55% 85%, rgba(180,190,200,.1), transparent 70%); animation: mmDrift 40s ease-in-out infinite alternate; }
@@ -727,6 +731,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .stats div { display: grid; gap: 4px; }
 .stats .big { font-size: 34px; }
 .note { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.lock-why { font-size: 10px; opacity: 0.7; margin-top: 4px; }
 .rw { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
 #adCover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(10,11,9,.35); cursor: wait; }
 #adCover > div { display: none; text-align: center; font-family: var(--mono); color: var(--fg); }
@@ -1079,7 +1084,9 @@ details.party[open] summary { margin-bottom: 10px; }
   };
   var MODES = {
     waves: ['Wave defence', 'Hold the base against wave after wave of robots.'],
-    online: ['Online match', 'Joining your squad\'s match.']
+    online: ['Online match', 'Joining your squad\'s match.'],
+    range: ['Training range', 'Targets down the main road: warm up your aim.'],
+    tutorial: ['Basic training', 'Look, move, shoot and aim. Then into the fight.']
   };
   var TIPS = ['Head and visor shots do double damage.', 'Green crates refill your ammo and top up frags and armour.',
     'Sprint, then crouch to slide: you keep your speed into cover.', 'Robots close enough to hear you reload may rush you. Reload in cover.',
@@ -1100,12 +1107,17 @@ details.party[open] summary { margin-bottom: 10px; }
   // (opening the game: its title; a map being loaded: the map's briefing)
   el('loading').className = mapLoad ? 'is-brief' : 'is-title';
   var art = el('ldArt'); if (art) art.onerror = function () { art.remove(); };
-  var i = Math.floor(Math.random() * TIPS.length); el('ldTip').textContent = TIPS[i];
-  var t = setInterval(function () {
-    if (el('loading').hidden || getComputedStyle(el('loading')).display === 'none') { clearInterval(t); return; }
-    var row = el('ldTipRow'); row.classList.add('swap');
-    setTimeout(function () { i = (i + 1) % TIPS.length; el('ldTip').textContent = TIPS[i]; row.classList.remove('swap'); }, 350);
-  }, 5200);
+  var i = Math.floor(Math.random() * TIPS.length), t = 0;
+  // (again whenever the loading screen comes back: the battlefield's own load, after the menu)
+  window.__ldTips = function () {
+    clearInterval(t); i = (i + 1) % TIPS.length; el('ldTip').textContent = TIPS[i];
+    t = setInterval(function () {
+      if (el('loading').hidden || getComputedStyle(el('loading')).display === 'none') { clearInterval(t); return; }
+      var row = el('ldTipRow'); row.classList.add('swap');
+      setTimeout(function () { i = (i + 1) % TIPS.length; el('ldTip').textContent = TIPS[i]; row.classList.remove('swap'); }, 350);
+    }, 5200);
+  };
+  window.__ldTips();
 })();
 </script>
 
@@ -1510,6 +1522,7 @@ details.party[open] summary { margin-bottom: 10px; }
     <h2>Paused</h2>
     <p class="lede">The robots will wait.</p>
     <p class="note fs-note" id="fsNote" hidden>This browser won't lock the mouse in full screen, so aiming there is loose and the pointer can run off the edge. Leave full screen (Esc) and the mouse locks as normal.</p>
+    <p class="note lock-why" id="lockWhy" hidden></p>
     <div class="actions"><button class="btn" id="resumeBtn" type="button">Click to resume</button><button class="btn2" id="leaveBtn" type="button" hidden>Leave match</button><button class="btn2" id="inviteBtn" type="button" hidden>Copy invite link</button><span class="note">M toggles sound</span></div>
     <div class="quitAsk" id="quitAsk" role="alertdialog" aria-labelledby="quitAskT" aria-describedby="quitAskSub" hidden><p><strong id="quitAskT">Quit this run?</strong> <span id="quitAskSub"></span></p><div class="actions"><button class="btn" id="quitNo" type="button">Keep playing</button><button class="btn2" id="quitYes" type="button">Quit anyway</button></div></div>
     <div class="rw" id="rwBox" hidden><button class="btn2" id="rwBtn" type="button"><span aria-hidden="true">&#9654;</span> Watch an ad: +1 medkit</button><span class="note" id="rwNote"></span></div>
@@ -1562,7 +1575,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=d18d7513cf"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=d6bfb374bc"></script>
 
 </body>
 </html>
