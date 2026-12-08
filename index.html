@@ -615,9 +615,11 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 @media (max-height: 500px) { .in-vs { top: calc(9vh + 6px); } .in-pl { padding: 3px 8px; } .in-pl .rank-badge { width: 26px; height: 29px; } }
 /* Promoted (the user: ranking up should feel special): over the end screen, the old badge out, the new one slammed in
    with light behind it, the rank's name, what it brought; Continue (or any key) to the debrief */
-#promo { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, rgba(70,48,10,.72), rgba(4,5,4,.94) 62%); animation: prIn .35s ease-out; overscroll-behavior: contain; }
-#promo[hidden] { display: none; }
-#promo.out { opacity: 0; transition: opacity .3s; }
+#promo, #streak { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden auto; background: radial-gradient(ellipse at 50% 42%, rgba(70,48,10,.72), rgba(4,5,4,.94) 62%); animation: prIn .35s ease-out; overscroll-behavior: contain; }
+#promo { overflow: hidden; }
+#streak { background: radial-gradient(ellipse at 50% 36%, rgba(62,28,4,.92), rgba(4,5,4,.97) 62%); }
+#promo[hidden], #streak[hidden] { display: none; }
+#promo.out, #streak.out { opacity: 0; transition: opacity .3s; }
 .pr-rays { position: absolute; left: 50%; top: 40%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, rgba(255,206,110,.16) 0deg 5deg, transparent 5deg 15deg); -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.6) 18%, transparent 46%); mask: radial-gradient(circle, #000 0, rgba(0,0,0,.6) 18%, transparent 46%); animation: prSpin 26s linear infinite, prRays 1s .5s ease-out backwards; }
 .pr-flash { position: absolute; left: 50%; top: 40%; width: 60vmin; height: 60vmin; margin: -30vmin 0 0 -30vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255,240,200,.95), rgba(255,190,80,.4) 35%, transparent 68%); opacity: 0; animation: prFlash .9s .55s ease-out; pointer-events: none; }
 .pr-card { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; padding: 20px; max-width: min(560px, calc(100vw - 32px)); }
@@ -627,7 +629,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .pr-badges .rank-badge { width: 100%; height: 100%; }
 .pr-old { animation: prOld .55s .25s ease-in forwards; }
 .pr-new { animation: prSlam .7s .55s cubic-bezier(.2,1.6,.4,1) backwards; filter: drop-shadow(0 0 22px rgba(255,200,90,.65)) drop-shadow(0 8px 18px rgba(0,0,0,.7)); }
-#prRank { margin: 0; font: 400 clamp(40px, 8vw, 76px)/.95 var(--display); color: #fff3d6; text-shadow: 0 0 28px rgba(255,190,80,.45), 0 4px 18px rgba(0,0,0,.8); animation: prUp .6s 1s ease-out backwards; }
+#prRank, #stTitle { margin: 0; font: 400 clamp(40px, 8vw, 76px)/.95 var(--display); color: #fff3d6; text-shadow: 0 0 28px rgba(255,190,80,.45), 0 4px 18px rgba(0,0,0,.8); animation: prUp .6s 1s ease-out backwards; }
 .pr-sub { margin: 0; font: 600 11px/1.3 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); animation: prUp .5s 1.15s ease-out backwards; }
 .pr-gets { list-style: none; margin: 6px 0 4px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .pr-gets li { padding: 7px 12px; font: 600 12px/1.2 var(--mono); letter-spacing: .06em; color: #1a1406; background: linear-gradient(160deg, #ffd27a, var(--amber)); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); animation: prUp .45s ease-out backwards; }
@@ -641,7 +643,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 @keyframes prOld { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.6) translateY(24px); filter: grayscale(1) brightness(.5); } }
 @keyframes prSlam { 0% { opacity: 0; transform: scale(2.6) rotate(-8deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes prUp { from { opacity: 0; transform: translateY(14px); } }
-@media (prefers-reduced-motion: reduce) { .pr-rays, .pr-flash, .pr-old, .pr-new, #prRank, .pr-sub, .pr-gets li, #prOk, .pr-hint, .pr-eyebrow { animation: none; } .pr-old { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pr-rays, .pr-flash, .pr-old, .pr-new, #prRank, #stTitle, .st-flame, .mm-streak.ready, .pr-sub, .pr-gets li, #prOk, .pr-hint, .pr-eyebrow { animation: none; } .pr-old { opacity: 0; } }
 @media (max-height: 520px) { .pr-badges { width: 104px; height: 116px; } .pr-card { gap: 4px; padding: 8px; } }
 body.intro #hud, body.intro #touch .tbtn, body.intro #stick { opacity: 0; transition: opacity .3s; }
 @keyframes inBar { to { transform: scaleY(1); } }
@@ -819,6 +821,37 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .lb-medal svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
 .lb-more { justify-self: start; margin-top: 8px; }
 .lb-prizes { margin: 0 0 8px; }
+.lb-tabs { display: flex; gap: 6px; margin: 2px 0 8px; }
+.lb-tabs button { padding: 6px 14px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+.lb-tabs button.on { color: #1a1406; background: linear-gradient(160deg, #ffd27a, var(--amber)); border-color: transparent; }
+.lb-empty { padding: 10px; font: 500 12px var(--mono); }
+.lb-last { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; }
+.lb-last > span { display: contents; }
+.lb-last > span > span { display: inline-flex; align-items: center; gap: 5px; }
+/* the login streak: the menu's button (lit while today's drop waits) and its card */
+.mm-streak { display: inline-flex; align-items: center; gap: 7px; margin: 6px 0 0; padding: 3px 10px 3px 3px; font: 600 12px var(--mono); color: #ffd9a8; background: rgba(255,140,40,.1); border: 1px solid rgba(255,160,70,.35); border-radius: 999px; cursor: pointer; justify-self: start; max-width: 100%; }
+.mm-streak:hover, .mm-streak:focus-visible { background: rgba(255,140,40,.2); }
+.mm-streak.ready { color: #1f1102; background: linear-gradient(160deg, #ffd27a, #ff9a3a); border-color: transparent; animation: stGlow 1.6s ease-in-out infinite; }
+.mm-streak > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-ico { flex: none; display: grid; place-items: center; width: 22px; height: 24px; margin-left: 2px; }
+.st-ico svg { display: block; filter: drop-shadow(0 0 3px rgba(255,150,50,.6)); }
+@keyframes stGlow { 50% { box-shadow: 0 0 14px rgba(255,170,60,.7); } }
+.st-flame { margin: 4px 0 0; filter: drop-shadow(0 0 24px rgba(255,160,60,.6)); animation: prSlam .6s .2s cubic-bezier(.2,1.6,.4,1) backwards; }
+.st-days { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: min(520px, calc(100vw - 40px)); }
+.st-day { position: relative; display: grid; gap: 3px; justify-items: center; padding: 8px 2px 7px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 4px; font: 600 11px var(--mono); color: var(--muted); }
+.st-day b { font-weight: 600; letter-spacing: .04em; }
+.st-day span { font-size: 13px; color: var(--fg); }
+.st-day i { font-style: normal; font-size: 10px; color: #ffc46a; }
+.st-day.mile { border-color: rgba(255,190,90,.55); }
+.st-day.done { background: rgba(255,160,60,.18); color: #ffd9a8; }
+.st-day.done::after { content: '✓'; position: absolute; top: 2px; right: 5px; font-size: 11px; color: #ffc46a; }
+.st-day.now { border-color: #ffc46a; box-shadow: 0 0 0 1px #ffc46a, 0 0 16px rgba(255,170,60,.45); color: #fff0d6; }
+.st-gets:empty { display: none; }
+.st-next { margin: 2px 0 4px; max-width: 520px; color: var(--muted); }
+#stOk { margin-top: 6px; min-width: 200px; }
+#stTitle { animation-delay: .35s; } .st-card .pr-sub { animation-delay: .5s; } .st-card .pr-hint { animation-delay: .6s; }
+@media (max-width: 520px) { .st-day b { font-size: 9px; } .st-day span { font-size: 11px; } .st-day i { font-size: 8px; } .st-days { gap: 3px; } }
+@media (max-height: 520px) { .st-flame svg { width: 66px; height: 80px; } .st-days { margin: 4px 0 0; } }
 .mm-world, .rec-world { display: flex; align-items: center; gap: 6px; font: 600 12px var(--mono); color: #cfe6fb; margin: 4px 0 0; }
 .mm-world[hidden], .rec-world[hidden] { display: none; }
 .rec-h small { display: block; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--muted); }
@@ -1195,6 +1228,12 @@ details.party[open] summary { margin-bottom: 10px; }
   <div class="pr-card"><p class="pr-eyebrow" id="prEye">Promoted</p><div class="pr-badges" aria-hidden="true"><span class="pr-old" id="prOld"></span><span class="pr-new" id="prNew"></span></div>
     <h2 id="prRank"></h2><p class="pr-sub" id="prSub"></p><ul class="pr-gets" id="prGets"></ul>
     <button class="btn" id="prOk" type="button">Continue</button><p class="pr-hint desk-only">Enter or Space</p></div></div>
+<!-- the login streak (main.js streakCard): the day's supply drop claimed over the menu, the streak in a flame, its week -->
+<div id="streak" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle"><div class="pr-rays" aria-hidden="true"></div>
+  <div class="pr-card st-card"><p class="pr-eyebrow">Login streak</p><div class="st-flame" id="stFlame" aria-hidden="true"></div>
+    <h2 id="stTitle"></h2><p class="pr-sub" id="stSub"></p><ol class="st-days" id="stDays"></ol><ul class="pr-gets st-gets" id="stGets"></ul>
+    <p class="small st-next" id="stNext"></p>
+    <button class="btn" id="stOk" type="button">Claim</button><p class="pr-hint desk-only">Enter or Space</p></div></div>
 <!-- the tutorial (a first visit's guided start, in the training range): the step, its keys, progress; ticked off when done -->
 <div id="tut" hidden aria-live="polite"><div class="tut-top"><span id="tutStep"></span><span class="desk-only">P: pause or skip</span><button type="button" class="touch-only" id="tutSkip">Skip</button></div><b id="tutTitle"></b><div id="tutDo"></div><div class="tut-dots" id="tutDots"></div></div>
 <div id="keysHint" hidden aria-hidden="true">
@@ -1237,7 +1276,8 @@ details.party[open] summary { margin-bottom: 10px; }
       <div class="mm-who"><b id="mmName">Recruit</b><span class="mm-rank"><span id="rcRank">Recruit</span><span id="rcXp">0 XP</span></span>
         <div class="xpbar" aria-hidden="true"><i id="rcFill"></i></div>
         <span class="mm-world" id="rcWorld" hidden></span>
-        <span class="mm-cr"><i class="coin" aria-hidden="true"></i><span id="rcCr">0</span></span></div>
+        <span class="mm-cr"><i class="coin" aria-hidden="true"></i><span id="rcCr">0</span></span>
+        <button type="button" class="mm-streak" id="rcStreak"><span class="st-ico" id="rcStreakIco" aria-hidden="true"></span><span id="rcStreakTxt">Daily drop</span></button></div>
     </div>
     <div class="mm-acts"><button class="mm-go" id="startBtn" type="button" disabled>Deploy</button><button class="mm-item" id="rangeBtn" type="button" disabled>Training range</button></div>
     <nav class="tabs mm-nav" role="tablist" aria-label="Menu"><button type="button" role="tab" id="tab-play" data-tab="play" aria-controls="panel-play" aria-selected="false">Mission</button><button type="button" role="tab" id="tab-online" data-tab="online" aria-controls="panel-online" aria-selected="false">Online</button><button type="button" role="tab" id="tab-shop" data-tab="shop" aria-controls="panel-shop" aria-selected="false">Armoury</button><button type="button" role="tab" id="tab-record" data-tab="record" aria-controls="panel-record" aria-selected="false">Record</button><button type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false">How to play</button></nav>
@@ -1483,9 +1523,12 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="rec-tiles" id="recTiles"></div>
     <!-- the world ranking (main.js drawBoard): every player's experience, best first; medals for the top ten -->
     <h3 class="rec-h">World ranking <small id="lbNote"></small></h3>
-    <p class="small lb-prizes">The top ten win the <b>Top Ten</b> gun glow and 15,000 credits. The top three get a gold, silver or bronze medal by their name, the <b>Champion</b> glow and 50,000 credits. Prizes from Corporal up; your medal shows while you hold the place.</p>
+    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Which board"><button type="button" role="tab" data-lb="week" class="on" aria-selected="true">This week</button><button type="button" role="tab" data-lb="all" aria-selected="false">All time</button></div>
+    <p class="small lb-prizes" id="lbPrizeWeek">The XP everyone gains from Monday to Sunday (UTC). When the week ends its top ten win credits: <b>25,000</b> for first, <b>15,000</b> second, <b>10,000</b> third and <b>5,000</b> for fourth to tenth (with 2,000 XP or more that week). Then it starts again from nothing.</p>
+    <p class="small lb-prizes" id="lbPrizeAll" hidden>Everyone's XP since they started. The top ten win the <b>Top Ten</b> gun glow and 15,000 credits. The top three get a gold, silver or bronze medal by their name, the <b>Champion</b> glow and 50,000 credits. Prizes from Corporal up; your medal shows while you hold the place.</p>
     <ol class="lb" id="lbList"></ol>
     <button class="btn2 lb-more" id="lbMore" type="button" hidden>Show the top 50</button>
+    <p class="small lb-last" id="lbLast" hidden><b>Last week</b><span id="lbLastList"></span></p>
     <h3 class="rec-h">Daily orders <small id="recOrdNote"></small></h3>
     <ul class="chal rec-chal orders" id="recOrders"></ul>
     <h3 class="rec-h">Challenges <small>on your own or in co-op · a new one comes up as each is done</small></h3>
@@ -1615,7 +1658,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=f61c0752f2"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=70a923fe1d"></script>
 
 </body>
 </html>
