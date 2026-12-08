@@ -435,6 +435,10 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .quitAsk { display: grid; gap: 12px; padding: 12px 14px; border: 1px solid rgba(240,168,48,.55); border-left: 3px solid var(--amber); background: rgba(240,168,48,.08); }
 .quitAsk p { margin: 0; line-height: 1.45; max-width: 58ch; }
 .quitAsk strong { color: var(--amber); }
+.quitAsk .quit-tip { color: #9fe0a8; font-size: 0.95em; }
+.quitAsk .quit-tip b { color: #c8f5cf; }
+.credits-fold { margin-top: 14px; }
+.credits-fold > summary { cursor: pointer; }
 /* the menu's Deploy row stays on screen while the briefing scrolls behind it (one click into the game) */
 /* (stuck to the very bottom of the screen, below the overlay's own padding, so nothing scrolls past underneath it;
    on an iPhone its padding keeps the buttons above the home bar) */
@@ -910,6 +914,9 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .stage-cap .tier { font: 600 10px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--t); }
 .stage-cap b { font: 400 22px/1.1 var(--display); color: var(--fg); letter-spacing: .02em; }
 .racks { display: grid; gap: 10px; min-width: 0; }
+.shop-tabs { position: sticky; top: 0; z-index: 2; backdrop-filter: blur(6px); background: rgba(18,20,17,.85); }
+.shop-sec { display: grid; gap: 10px; min-width: 0; }
+.shop-sec[hidden] { display: none; }
 .kitside { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .kitparts { flex-wrap: wrap; }
 .shade-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 9px 11px; border: 1px solid var(--line); border-left: 3px solid var(--amber); background: rgba(236,232,218,.035); }
@@ -1214,7 +1221,7 @@ details.party[open] summary { margin-bottom: 10px; }
         <span class="mm-cr"><i class="coin" aria-hidden="true"></i><span id="rcCr">0</span></span></div>
     </div>
     <div class="mm-acts"><button class="mm-go" id="startBtn" type="button" disabled>Deploy</button><button class="mm-item" id="rangeBtn" type="button" disabled>Training range</button></div>
-    <nav class="tabs mm-nav" role="tablist" aria-label="Menu"><button type="button" role="tab" id="tab-play" data-tab="play" aria-controls="panel-play" aria-selected="false">Mission</button><button type="button" role="tab" id="tab-online" data-tab="online" aria-controls="panel-online" aria-selected="false">Online</button><button type="button" role="tab" id="tab-shop" data-tab="shop" aria-controls="panel-shop" aria-selected="false">Armoury</button><button type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false">How to play</button><button type="button" role="tab" id="tab-record" data-tab="record" aria-controls="panel-record" aria-selected="false">Record</button><button type="button" role="tab" id="tab-credits" data-tab="credits" aria-controls="panel-credits" aria-selected="false">Credits</button></nav>
+    <nav class="tabs mm-nav" role="tablist" aria-label="Menu"><button type="button" role="tab" id="tab-play" data-tab="play" aria-controls="panel-play" aria-selected="false">Mission</button><button type="button" role="tab" id="tab-online" data-tab="online" aria-controls="panel-online" aria-selected="false">Online</button><button type="button" role="tab" id="tab-shop" data-tab="shop" aria-controls="panel-shop" aria-selected="false">Armoury</button><button type="button" role="tab" id="tab-record" data-tab="record" aria-controls="panel-record" aria-selected="false">Record</button><button type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false">How to play</button></nav>
     <p class="note mm-best" id="bestMenu"></p>
     <div class="mm-logo" id="mmLogo">Machine <em>Front</em></div>
   </aside>
@@ -1314,12 +1321,19 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="daily" id="dailyBox"><div><b>Daily supply drop</b><span class="small" id="dailyLine"></span></div><button class="btn" id="dailyBtn" type="button">Claim</button></div>
     <div class="daily" id="adCr" hidden><div><b>Watch an ad: +150 credits</b><span class="small" id="adCrNote"></span></div><button class="btn2" id="adCrBtn" type="button"><span aria-hidden="true">&#9654;</span> Watch</button></div>
     <p class="note" id="shopNote" role="status"></p>
+    <div class="o-tabs shop-tabs" id="shopTabs" role="tablist" aria-label="Armoury sections"><button type="button" role="tab" data-sec="skins" class="on">Gun skins</button><button type="button" role="tab" data-sec="glows">Glows &amp; two-tone</button><button type="button" role="tab" data-sec="soldier">Your soldier</button></div>
+    <div class="shop-sec" data-sec="skins">
     <h3 class="grp">Gun skins</h3>
     <div class="shop guns" id="shopGrid"></div>
     <p class="small">A skin covers every gun's painted and polymer parts. Nothing in the shop changes how a gun handles.</p>
+    </div>
+    <div class="shop-sec" data-sec="glows" hidden>
     <h3 class="grp">Gun glows</h3>
+    <p class="small">A glow lights your guns up in its colour, the whole gun, in your hands and on your soldier as the others see you. It's for looks only: nothing in the armoury changes how a gun handles.</p>
     <div class="shop guns" id="glowGrid"></div>
     <div class="two-tone" id="twoTone"></div>
+    </div>
+    <div class="shop-sec" data-sec="soldier" hidden>
     <h3 class="grp">Your soldier</h3>
     <div class="kitside">
       <div class="seg kitparts" id="kitParts" role="group" aria-label="Part of your kit"></div>
@@ -1327,6 +1341,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <div class="shade-row" id="shadeRow" hidden></div>
     </div>
     <p class="small">What the other players see you in. Outfits put together a uniform and kit that go; or pick the uniform's colour, pattern and fabric and each part yourself. Once a colour is yours, its shades are free.</p>
+    </div>
     </div>
     </div>
     </div>
@@ -1357,6 +1372,42 @@ details.party[open] summary { margin-bottom: 10px; }
       <label class="sens" for="crossCol">Crosshair <select id="crossCol"><option value="">White</option><option value="#3dff6e">Green</option><option value="#ffe14a">Yellow</option><option value="#3de8ff">Cyan</option><option value="#ff5ad9">Pink</option></select></label>
       <label class="sens" for="calm">Less camera shake <input id="calm" type="checkbox" style="width:auto"></label>
     </div></div>
+    <details class="adv credits-fold" id="creditsBox"><summary>Credits</summary>
+    <p class="small credits">Sky, textures and scanned props from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Gunshots recorded for <a href="https://opengameart.org/content/the-free-firearm-sound-library" target="_blank" rel="noopener">The Free Firearm Sound Library</a>; the pump-action from <a href="https://opengameart.org/content/gun-reload-sounds" target="_blank" rel="noopener">Gun reload sounds</a> by Joaken, and bullet impacts by qubodup (all CC0). Fonts: Saira Stencil One, Barlow and IBM Plex Mono (SIL Open Font License).
+      Guns (high and extra high graphics), robots, vehicles, containers and buildings from Sketchfab (CC BY 4.0):
+      <a href="https://sketchfab.com/3d-models/ar-15-style-rifle-50d33435445e439c95e3b36e9d4bd798" target="_blank" rel="noopener">AR-15 style rifle</a> by SpatialNeglect,
+      <a href="https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24" target="_blank" rel="noopener">MP5 Submachine Gun</a> by Rotuma,
+      <a href="https://sketchfab.com/3d-models/remington-870-police-magnum-12-gauge-shotgun-eea11de7e9d24b6683962b8388c319eb" target="_blank" rel="noopener">Remington 870 Police Magnum</a> by 8sianDude,
+      <a href="https://sketchfab.com/3d-models/lmg-8c24d7374ea64bdab1c30f49c69d5ed8" target="_blank" rel="noopener">LMG</a> by DJMaesen,
+      <a href="https://sketchfab.com/3d-models/modern-sniper-rifle-free-lowpoly-45c99509f1ee4c2a8c9c3336d3e2ff5a" target="_blank" rel="noopener">Modern Sniper Rifle</a> by Vlasov Daniil,
+      <a href="https://sketchfab.com/3d-models/aa-12-redesign-c68a127798084ca7b302d6066bc23a25" target="_blank" rel="noopener">AA-12 Redesign</a> by Naudaff3D,
+      <a href="https://sketchfab.com/3d-models/biped-robot-801d2a245e4a4405a0c2152b35b5e486" target="_blank" rel="noopener">Biped robot</a> and <a href="https://sketchfab.com/3d-models/mech-drone-8d06874aac5246c59edb4adbe3606e0e" target="_blank" rel="noopener">Mech Drone</a> by Willy Decarpentrie,
+      <a href="https://sketchfab.com/3d-models/combat-robot-55fe65bbb4074979ac0cb44850df4ddc" target="_blank" rel="noopener">Combat Robot</a> by ilushandro,
+      <a href="https://sketchfab.com/3d-models/loudspeaker-tower-3fc77e2c976246ba9c950fc935a7ab24" target="_blank" rel="noopener">Loudspeaker Tower</a> by TampaJoey,
+      <a href="https://sketchfab.com/3d-models/f49-orion-x6-6gen-fighterjet-6044962c974441fcb895392d577602d9" target="_blank" rel="noopener">F49 Orion-X6 6Gen FighterJet</a> by Cpt.Kirk,
+      <a href="https://sketchfab.com/3d-models/soldier-full-tactical-gear-lowpolygameready-850593a8c7114c188395ba1849a66eb9" target="_blank" rel="noopener">Soldier Full Tactical Gear</a> by DanlyVostok (recoloured; flag patch and side pouches removed),
+      <a href="https://sketchfab.com/3d-models/water-tower-4e98f8c8fe4e4e9fae250a026974fe99" target="_blank" rel="noopener">Water Tower</a> by Mehdi Shahsavan,
+      <a href="https://sketchfab.com/3d-models/fp-arms-06ee1407117d4e5ab343becb4ee44bb6" target="_blank" rel="noopener">FP arms</a> by DJMaesen (sleeves recoloured), held the way DJMaesen's
+      <a href="https://sketchfab.com/3d-models/fps-ak-animated-b0b1bae40337449189483f6187cf7af7" target="_blank" rel="noopener">AK</a>,
+      <a href="https://sketchfab.com/3d-models/fps-animated-smg-ea3dad7478624495a5a46f40127b0579" target="_blank" rel="noopener">SMG</a>,
+      <a href="https://sketchfab.com/3d-models/shotgun-animated-eb711e053b47404b9feb5370c0afba85" target="_blank" rel="noopener">shotgun</a>,
+      <a href="https://sketchfab.com/3d-models/heavy-pistol-animated-b7c78c533ced40cd986c44594b778ed6" target="_blank" rel="noopener">pistol</a> and
+      <a href="https://sketchfab.com/3d-models/sniper-animated-b48999a250b2433da59f705c371a49b2" target="_blank" rel="noopener">sniper</a> animations hold them;
+      <a href="https://sketchfab.com/3d-models/hmmwv-m998a1-soft-top-ffbc4b053628413fb84acf5b89595d96" target="_blank" rel="noopener">HMMWV M998A1</a> by 42manako,
+      <a href="https://sketchfab.com/3d-models/ural-4320-f953c51a5dbc4a15949f4dcc0905c4e8" target="_blank" rel="noopener">Ural 4320</a> by Brout,
+      <a href="https://sketchfab.com/3d-models/sikorsky-uh-60m-blackhawk-12b4e525676a49678ac3006b360c8750" target="_blank" rel="noopener">UH-60M Blackhawk</a> by Muhamad Mirza Arrafi,
+      <a href="https://sketchfab.com/3d-models/classic-shipping-container-freegameready-772f4be391a245f699c54e6cf157c58d" target="_blank" rel="noopener">Classic Shipping Container</a> by Sebastian Webster,
+      <a href="https://sketchfab.com/3d-models/forklift-truck-060f3f8bc7de4e6ca2f348d414702e9d" target="_blank" rel="noopener">Forklift Truck</a> by louis-muir,
+      <a href="https://sketchfab.com/3d-models/m978-hemtt-d1a986c5d7f34d9eb027e612502c4874" target="_blank" rel="noopener">M978 HEMTT</a> by 42manako;
+      <a href="https://sketchfab.com/3d-models/military-style-building-with-animations-1671685e1dd94b6e9216ead632f08f6e" target="_blank" rel="noopener">Military Style Building</a> by TampaJoey;
+      <a href="https://sketchfab.com/3d-models/bunker-e9f9830ac06c4193b79043d9327a7a69" target="_blank" rel="noopener">Bunker</a> by Uragan27;
+      <a href="https://sketchfab.com/3d-models/shanty-house-building-enterable-64f09376d1a44ffd8716d7cc5f28db9c" target="_blank" rel="noopener">Shanty</a> by YadroGames;
+      <a href="https://sketchfab.com/3d-models/middle-eastern-hut-kitset-part-1-3773ee7a9be44fafa6afee7432bf96c3" target="_blank" rel="noopener">Middle Eastern Hut Kitset part 1</a> by MrMffn;
+      <a href="https://sketchfab.com/3d-models/guard-booth-retextured-33594cafeabc482f9afa900b4607b564" target="_blank" rel="noopener">Guard booth (retextured)</a> by Кіт Васько;
+      <a href="https://sketchfab.com/3d-models/military-tent-016f79c835e7427a83c434a9d5e8165e" target="_blank" rel="noopener">Military Tent</a> by dark-minaz;
+      <a href="https://sketchfab.com/3d-models/basement-6a93c0b301014f22bd1eec9a3521e5c2" target="_blank" rel="noopener">basement</a> by user16.1914.</p>
+    <p class="small credits" id="creditsCg" hidden>Licences: CC0 (public domain), CC BY 4.0 (creativecommons.org/licenses/by/4.0) and the SIL Open Font License. Each source's address is in CREDITS.txt with the game's files.</p>
+    </details>
     </div>
     <div class="tab" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
     <div class="actions"><button class="btn2" id="tutBtn" type="button">Play the tutorial</button></div>
@@ -1424,42 +1475,6 @@ details.party[open] summary { margin-bottom: 10px; }
       </div>
     </details>
     </div>
-    <div class="tab" id="panel-credits" role="tabpanel" aria-labelledby="tab-credits" hidden>
-    <p class="small credits">Sky, textures and scanned props from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Gunshots recorded for <a href="https://opengameart.org/content/the-free-firearm-sound-library" target="_blank" rel="noopener">The Free Firearm Sound Library</a>; the pump-action from <a href="https://opengameart.org/content/gun-reload-sounds" target="_blank" rel="noopener">Gun reload sounds</a> by Joaken, and bullet impacts by qubodup (all CC0). Fonts: Saira Stencil One, Barlow and IBM Plex Mono (SIL Open Font License).
-      Guns (high and extra high graphics), robots, vehicles, containers and buildings from Sketchfab (CC BY 4.0):
-      <a href="https://sketchfab.com/3d-models/ar-15-style-rifle-50d33435445e439c95e3b36e9d4bd798" target="_blank" rel="noopener">AR-15 style rifle</a> by SpatialNeglect,
-      <a href="https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24" target="_blank" rel="noopener">MP5 Submachine Gun</a> by Rotuma,
-      <a href="https://sketchfab.com/3d-models/remington-870-police-magnum-12-gauge-shotgun-eea11de7e9d24b6683962b8388c319eb" target="_blank" rel="noopener">Remington 870 Police Magnum</a> by 8sianDude,
-      <a href="https://sketchfab.com/3d-models/lmg-8c24d7374ea64bdab1c30f49c69d5ed8" target="_blank" rel="noopener">LMG</a> by DJMaesen,
-      <a href="https://sketchfab.com/3d-models/modern-sniper-rifle-free-lowpoly-45c99509f1ee4c2a8c9c3336d3e2ff5a" target="_blank" rel="noopener">Modern Sniper Rifle</a> by Vlasov Daniil,
-      <a href="https://sketchfab.com/3d-models/aa-12-redesign-c68a127798084ca7b302d6066bc23a25" target="_blank" rel="noopener">AA-12 Redesign</a> by Naudaff3D,
-      <a href="https://sketchfab.com/3d-models/biped-robot-801d2a245e4a4405a0c2152b35b5e486" target="_blank" rel="noopener">Biped robot</a> and <a href="https://sketchfab.com/3d-models/mech-drone-8d06874aac5246c59edb4adbe3606e0e" target="_blank" rel="noopener">Mech Drone</a> by Willy Decarpentrie,
-      <a href="https://sketchfab.com/3d-models/combat-robot-55fe65bbb4074979ac0cb44850df4ddc" target="_blank" rel="noopener">Combat Robot</a> by ilushandro,
-      <a href="https://sketchfab.com/3d-models/loudspeaker-tower-3fc77e2c976246ba9c950fc935a7ab24" target="_blank" rel="noopener">Loudspeaker Tower</a> by TampaJoey,
-      <a href="https://sketchfab.com/3d-models/f49-orion-x6-6gen-fighterjet-6044962c974441fcb895392d577602d9" target="_blank" rel="noopener">F49 Orion-X6 6Gen FighterJet</a> by Cpt.Kirk,
-      <a href="https://sketchfab.com/3d-models/soldier-full-tactical-gear-lowpolygameready-850593a8c7114c188395ba1849a66eb9" target="_blank" rel="noopener">Soldier Full Tactical Gear</a> by DanlyVostok (recoloured; flag patch and side pouches removed),
-      <a href="https://sketchfab.com/3d-models/water-tower-4e98f8c8fe4e4e9fae250a026974fe99" target="_blank" rel="noopener">Water Tower</a> by Mehdi Shahsavan,
-      <a href="https://sketchfab.com/3d-models/fp-arms-06ee1407117d4e5ab343becb4ee44bb6" target="_blank" rel="noopener">FP arms</a> by DJMaesen (sleeves recoloured), held the way DJMaesen's
-      <a href="https://sketchfab.com/3d-models/fps-ak-animated-b0b1bae40337449189483f6187cf7af7" target="_blank" rel="noopener">AK</a>,
-      <a href="https://sketchfab.com/3d-models/fps-animated-smg-ea3dad7478624495a5a46f40127b0579" target="_blank" rel="noopener">SMG</a>,
-      <a href="https://sketchfab.com/3d-models/shotgun-animated-eb711e053b47404b9feb5370c0afba85" target="_blank" rel="noopener">shotgun</a>,
-      <a href="https://sketchfab.com/3d-models/heavy-pistol-animated-b7c78c533ced40cd986c44594b778ed6" target="_blank" rel="noopener">pistol</a> and
-      <a href="https://sketchfab.com/3d-models/sniper-animated-b48999a250b2433da59f705c371a49b2" target="_blank" rel="noopener">sniper</a> animations hold them;
-      <a href="https://sketchfab.com/3d-models/hmmwv-m998a1-soft-top-ffbc4b053628413fb84acf5b89595d96" target="_blank" rel="noopener">HMMWV M998A1</a> by 42manako,
-      <a href="https://sketchfab.com/3d-models/ural-4320-f953c51a5dbc4a15949f4dcc0905c4e8" target="_blank" rel="noopener">Ural 4320</a> by Brout,
-      <a href="https://sketchfab.com/3d-models/sikorsky-uh-60m-blackhawk-12b4e525676a49678ac3006b360c8750" target="_blank" rel="noopener">UH-60M Blackhawk</a> by Muhamad Mirza Arrafi,
-      <a href="https://sketchfab.com/3d-models/classic-shipping-container-freegameready-772f4be391a245f699c54e6cf157c58d" target="_blank" rel="noopener">Classic Shipping Container</a> by Sebastian Webster,
-      <a href="https://sketchfab.com/3d-models/forklift-truck-060f3f8bc7de4e6ca2f348d414702e9d" target="_blank" rel="noopener">Forklift Truck</a> by louis-muir,
-      <a href="https://sketchfab.com/3d-models/m978-hemtt-d1a986c5d7f34d9eb027e612502c4874" target="_blank" rel="noopener">M978 HEMTT</a> by 42manako;
-      <a href="https://sketchfab.com/3d-models/military-style-building-with-animations-1671685e1dd94b6e9216ead632f08f6e" target="_blank" rel="noopener">Military Style Building</a> by TampaJoey;
-      <a href="https://sketchfab.com/3d-models/bunker-e9f9830ac06c4193b79043d9327a7a69" target="_blank" rel="noopener">Bunker</a> by Uragan27;
-      <a href="https://sketchfab.com/3d-models/shanty-house-building-enterable-64f09376d1a44ffd8716d7cc5f28db9c" target="_blank" rel="noopener">Shanty</a> by YadroGames;
-      <a href="https://sketchfab.com/3d-models/middle-eastern-hut-kitset-part-1-3773ee7a9be44fafa6afee7432bf96c3" target="_blank" rel="noopener">Middle Eastern Hut Kitset part 1</a> by MrMffn;
-      <a href="https://sketchfab.com/3d-models/guard-booth-retextured-33594cafeabc482f9afa900b4607b564" target="_blank" rel="noopener">Guard booth (retextured)</a> by Кіт Васько;
-      <a href="https://sketchfab.com/3d-models/military-tent-016f79c835e7427a83c434a9d5e8165e" target="_blank" rel="noopener">Military Tent</a> by dark-minaz;
-      <a href="https://sketchfab.com/3d-models/basement-6a93c0b301014f22bd1eec9a3521e5c2" target="_blank" rel="noopener">basement</a> by user16.1914.</p>
-    <p class="small credits" id="creditsCg" hidden>Licences: CC0 (public domain), CC BY 4.0 (creativecommons.org/licenses/by/4.0) and the SIL Open Font License. Each source's address is in CREDITS.txt with the game's files.</p>
-    </div>
   </div></div>
 </section>
 
@@ -1524,7 +1539,7 @@ details.party[open] summary { margin-bottom: 10px; }
     <p class="note fs-note" id="fsNote" hidden>This browser won't lock the mouse in full screen, so aiming there is loose and the pointer can run off the edge. Leave full screen (Esc) and the mouse locks as normal.</p>
     <p class="note lock-why" id="lockWhy" hidden></p>
     <div class="actions"><button class="btn" id="resumeBtn" type="button">Click to resume</button><button class="btn2" id="leaveBtn" type="button" hidden>Leave match</button><button class="btn2" id="inviteBtn" type="button" hidden>Copy invite link</button><span class="note">M toggles sound</span></div>
-    <div class="quitAsk" id="quitAsk" role="alertdialog" aria-labelledby="quitAskT" aria-describedby="quitAskSub" hidden><p><strong id="quitAskT">Quit this run?</strong> <span id="quitAskSub"></span></p><div class="actions"><button class="btn" id="quitNo" type="button">Keep playing</button><button class="btn2" id="quitYes" type="button">Quit anyway</button></div></div>
+    <div class="quitAsk" id="quitAsk" role="alertdialog" aria-labelledby="quitAskT" aria-describedby="quitAskSub" hidden><p><strong id="quitAskT">Quit this run?</strong> <span id="quitAskSub"></span></p><p class="quit-tip" id="quitAskTip" hidden></p><div class="actions"><button class="btn" id="quitNo" type="button">Keep playing</button><button class="btn2" id="quitYes" type="button">Quit anyway</button></div></div>
     <div class="rw" id="rwBox" hidden><button class="btn2" id="rwBtn" type="button"><span aria-hidden="true">&#9654;</span> Watch an ad: +1 medkit</button><span class="note" id="rwNote"></span></div>
     <div class="pfriends" id="pauseFriends" hidden></div>
     <div id="pauseOpts"></div>
@@ -1575,7 +1590,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=d6bfb374bc"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=8bb09bfd94"></script>
 
 </body>
 </html>
