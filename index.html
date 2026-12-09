@@ -1368,6 +1368,45 @@ details.party[open] summary { margin-bottom: 10px; }
 .two-tone p { flex: 1 1 220px; margin: 0; color: var(--muted); font-size: 13px; }
 
 /* the tactical grenade picker (control board, pause menu) and its line on the death card */
+/* the upgrade cards: over the game, not a menu - the fight's just stopped, the base still shows round them */
+#perkPick { position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(10,12,9,.72), rgba(10,12,9,.35) 70%); padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+.pp-in { width: min(760px, 100%); text-align: center; }
+.pp-eyebrow { margin: 0; font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); }
+#ppTitle { margin: 6px 0 2px; font: 400 clamp(28px, 5vw, 44px)/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+#ppTitle em { font-style: normal; color: var(--amber); }
+.pp-sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.pp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pp-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 14px 18px; background: linear-gradient(180deg, rgba(36,40,32,.96), rgba(20,23,18,.96)); border: 1px solid var(--line); border-top: 3px solid var(--amber); color: var(--fg); font: inherit; cursor: pointer; transition: transform .12s, border-color .12s, background .12s; animation: ppIn .32s cubic-bezier(.2,.9,.3,1.2) both; }
+.pp-card:nth-child(2) { animation-delay: .06s; } .pp-card:nth-child(3) { animation-delay: .12s; }
+@keyframes ppIn { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+.pp-card:hover, .pp-card:focus-visible { transform: translateY(-4px); border-color: var(--amber); background: linear-gradient(180deg, rgba(58,52,32,.97), rgba(26,25,18,.97)); outline: none; }
+.pp-card svg { width: 46px; height: 46px; fill: none; stroke: var(--amber); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pp-card b { font: 400 21px/1.05 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.pp-txt { font-size: 14px; line-height: 1.3; color: var(--fg); opacity: .86; }
+.pp-key { position: absolute; top: 8px; left: 10px; font: 600 12px/1 var(--mono); color: var(--muted); border: 1px solid var(--line); padding: 3px 6px; }
+.pp-up { position: absolute; top: 8px; right: 10px; font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--night); background: var(--hull); padding: 3px 6px; }
+.pp-have { margin: 14px 0 0; min-height: 1em; font-size: 13px; color: var(--muted); }
+.pp-later { margin-top: 10px; }
+/* (a phone upright: the cards one above the other, the icon beside the words) */
+@media (max-width: 560px) {
+  .pp-cards { grid-template-columns: 1fr; gap: 8px; }
+  .pp-card { flex-direction: row; text-align: left; padding: 12px 14px; gap: 12px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; }
+  .pp-card svg { grid-row: 1 / 3; width: 36px; height: 36px; }
+  .pp-card b { font-size: 18px; }
+  .pp-txt { font-size: 13px; }
+  .pp-sub { margin-bottom: 10px; }
+}
+/* (a phone on its side: short, so smaller cards) */
+@media (max-height: 520px) {
+  .pp-card { padding: 12px 10px 10px; gap: 5px; }
+  .pp-card svg { width: 32px; height: 32px; }
+  .pp-card b { font-size: 17px; }
+  .pp-sub { margin-bottom: 8px; }
+  #ppTitle { font-size: 26px; }
+  .pp-have { margin-top: 8px; }
+}
+.perk-row { display: grid; gap: 6px; margin: 12px 0 4px; justify-items: start; }
+.perk-row .note { margin: 0; }
 .tact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
 #deathCard .dc-tact { margin-top: 4px; font: 600 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 </style>
@@ -1823,6 +1862,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <details class="topic"><summary>Radio chatter</summary><p class="lede foes"><b>Radio chatter</b>: robots in sight call out on their radios, a squawk and a word over their heads: <b>Contact</b> (it's seen you), <b>Reloading</b> (push now), <b>Flanking</b>, <b>Suppressing</b>, <b>Frag out</b>, <b>Unit down</b>. Jammed, they can't.</p></details>
       <details class="topic"><summary>Missions</summary><p class="lede foes"><b>Missions</b> (on your own, or hosting co-op: pick one under Mission before deploying or hosting): one garrison to get through and a few objectives in order, then out on the chopper. <b>Intel run</b>: take the intel, get out. <b>Comms blackout</b>: bring down the uplink, hold the supply cache, get out. <b>Decapitation</b>: find the commander, take it down, get out. Aboard the chopper it's complete; killed, it's failed. You start with a rifle, an SMG and a shotgun (and a marksman's rifle for the commander), two frags, a plate and a medkit.</p></details>
       <details class="topic"><summary>Defences and the Juggernaut</summary><p class="lede foes"><b>Defences</b> (between waves, Y): they help, they don't win it for you. At most <b>2 turrets</b> (200 rounds each), <b>4 claymores</b> and <b>6 wires</b>. A <b>motion sensor</b> marks robots within 24 m: you see them and their health through walls, it warns you as they come, and they take 20% more damage. A <b>searchlight</b> locks on to robots it catches and dazzles them: they miss far more and slow down. A <b>decoy</b> is a dummy soldier with a speaker: robots near it go for it instead of you, until they shoot it down. Robots near a turret, or being shot by one, go for it and can wreck it; robots pushing through wire tear it down, brutes fastest. A robot your defences finish off pays <b>half</b> its score and no supplies, and doesn't count for challenges or orders. From wave 5, with three or more turrets, claymores, sensors or lights up, the robots may send an <b>EMP</b> that puts them out for 25 s. <b>Juggernaut</b>: from wave 6, every fourth wave is led by one: a huge brute that walks through defences and shrugs off rounds from the front. Hit its eye or get round its back. It's worth a lot of points and supplies.</p></details>
+      <details class="topic"><summary>Upgrades, twists and Hold out</summary><p class="lede foes"><b>Upgrades</b>: after every wave you clear, pick one of three (1-3, or click or tap). They stack for the rest of the run: faster reloads, more damage to robots, weak spots, speed, health from your kills, health that comes back further, armour each wave, more supplies, cheaper defences, frags, ammo, adrenaline after a kill, less damage taken. Later (Esc) keeps the pick for later: press U, or Choose your upgrade on the pause screen. On your own the break waits while you choose. <b>Twists</b>: from wave 3 a wave may have one. <b>Overclocked</b> robots are faster and worth half as much again. <b>Armour plated</b> ones are tougher, but their weak spots take double. <b>Volatile</b> ones blow up when they go down: keep back, and set them off next to each other. <b>Gold rush</b> brings one gold robot: down it for 1,000 points and a supply drop. In a <b>Scrapyard</b> every robot drops something. The break before tells you what's coming. <b>Hold out</b>: a wave you can't clear, only outlast. They keep coming until the clock runs out, then the rest power down.</p></details>
       <details class="topic"><summary>Mid-wave events</summary><p class="lede foes"><b>Mid-wave events</b>: from wave 2, some waves bring something with them partway in. <b>Jamming</b>: for about half a minute your map and radar go to static and the compass wanders, but their radios are down too, so a robot that spots you can't call the others or raise the alarm until it lifts. <b>Fuel fire</b>: a fuel drum or tank catches a stray round, burns and goes up, and thick smoke drifts off it for most of a minute; nobody sees through it. <b>Mortars</b> (on your own, from wave 4): the robots call a barrage down on where you are. Each round is marked by a red flare a couple of seconds before it lands; move. <b>Power cut</b>: for 40 s the base's lamps and ceiling lights go out, and with them its sensors and the PA, so it won't find you on its own or sound the siren (its robots still have their radios).</p></details>
       <details class="topic"><summary>Fuel and explosions</summary><p class="lede foes"><b>Fuel</b> burns: shoot the tanker by the fuel point, the bulk tanks inside it or the red drums beside some of the cover and they'll spray fire for a moment, then explode. Stand well back.</p></details>
       <details class="topic"><summary>Training range</summary><p class="lede foes"><b>Training range</b>: targets at 10 to 60 m down the main road, one walking across, with every gun and unlimited ammo. Press Esc to see your hits and leave.</p></details>
@@ -1933,6 +1973,7 @@ details.party[open] summary { margin-bottom: 10px; }
     <p class="note lock-why" id="lockWhy" hidden></p>
     <div class="actions"><button class="btn" id="resumeBtn" type="button">Click to resume</button><button class="btn2" id="leaveBtn" type="button" hidden>Leave match</button><button class="btn2" id="inviteBtn" type="button" hidden>Copy invite link</button><span class="note">M toggles sound</span></div>
     <div class="quitAsk" id="quitAsk" role="alertdialog" aria-labelledby="quitAskT" aria-describedby="quitAskSub" hidden><p><strong id="quitAskT">Quit this run?</strong> <span id="quitAskSub"></span></p><p class="quit-tip" id="quitAskTip" hidden></p><div class="actions"><button class="btn" id="quitNo" type="button">Keep playing</button><button class="btn2" id="quitYes" type="button">Quit anyway</button></div></div>
+    <div class="perk-row" id="perkRow" hidden><span class="label">Upgrades this run</span><p class="note" id="perkList"></p><button class="btn" id="perkNow" type="button" hidden>Choose your upgrade</button></div>
     <div class="rw" id="rwBox" hidden><button class="btn2" id="rwBtn" type="button"><span aria-hidden="true">&#9654;</span> Watch an ad: +1 medkit</button><span class="note" id="rwNote"></span></div>
     <div class="pfriends" id="pauseFriends" hidden></div>
     <div class="qc qc-pause" id="qcPause" hidden><div class="qc-log" id="qcPauseLog" hidden></div><div class="qc-chips" id="qcPauseChips" aria-label="Quick chat"></div></div>
@@ -1987,11 +2028,18 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="actions"><button class="btn" id="bdDeploy" type="button">Deploy</button><button class="btn2" id="bdClose" type="button">Close</button></div>
   </div></div>
 </section>
+<!-- the run's upgrades (perks.js): after each wave cleared, pick one of three; Later keeps it for the pause screen or U -->
+<div id="perkPick" role="dialog" aria-labelledby="ppTitle" hidden><div class="pp-in">
+  <p class="pp-eyebrow">Wave cleared</p><h2 id="ppTitle">Pick an <em>upgrade</em></h2><p class="pp-sub" id="ppSub"></p>
+  <div class="pp-cards" id="ppCards"></div>
+  <p class="pp-have" id="ppHave"></p>
+  <button class="btn2 pp-later" id="ppLater" type="button">Later</button>
+</div></div>
 <div id="reveal" hidden role="dialog" aria-label="Opened"><canvas id="revealGL"></canvas><img class="rv-pic" alt="" hidden><canvas id="revealFx"></canvas><div class="rv-cap" aria-live="polite"><span class="rv-tier"></span><b class="rv-name"></b><span class="rv-sub"></span></div><p class="rv-go">Click to carry on</p></div>
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=c9f2a4b444"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=496e04de04"></script>
 
 </body>
 </html>
