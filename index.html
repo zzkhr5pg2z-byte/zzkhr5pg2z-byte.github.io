@@ -588,11 +588,68 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .mm-best { align-self: flex-end; margin: 0; text-align: right; }
 .mm-logo { margin-top: auto; padding-top: 18px; font-family: var(--display); font-size: clamp(30px, 3.4vw, 44px); line-height: .9; letter-spacing: .01em; }
 .mm-logo em { display: block; font-style: normal; color: var(--amber); font-size: .9em; letter-spacing: .2em; }
-.mm-home { position: absolute; right: max(28px, env(safe-area-inset-right, 0px)); bottom: max(26px, env(safe-area-inset-bottom, 0px)); z-index: 1; width: min(400px, 36vw); }
+.mm-home { position: absolute; right: max(28px, env(safe-area-inset-right, 0px)); bottom: max(26px, env(safe-area-inset-bottom, 0px)); z-index: 1; width: min(400px, 36vw); max-height: calc(100vh - 52px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+/* (with Have your say over the orders, a 768-line laptop ran out of height: the card scrolls) */
 .mm-card { display: grid; gap: 8px; padding: 14px 16px; background: rgba(18,20,19,.78); border: 1px solid rgba(236,232,218,.2); border-left: 3px solid var(--amber); }
 .mm-h { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
 .mm-card .chal { margin: 0; }
 .mm-card .small { margin: 0; }
+/* Have your say (relay/ideas.js): the poll and the ideas box on the menu's card, Settings' Suggest something, and the
+   owner's inbox and poll maker */
+.mm-voice { margin-bottom: 10px; gap: 7px; }
+.vc-poll { display: grid; gap: 6px; }
+.vc-q { margin: 0; font: 600 14px/1.3 var(--body); color: var(--fg); }
+.vc-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.vc-opt { text-align: left; font: 500 13px/1.25 var(--body); color: var(--fg); background: rgba(236,232,218,.06); border: 1px solid var(--line); padding: 7px 9px; cursor: pointer; overflow-wrap: anywhere; }
+.vc-opt:hover:not(:disabled), .vc-opt:focus-visible { border-color: var(--amber); background: rgba(240,168,48,.12); outline: none; }
+.vc-opt:disabled { opacity: .6; cursor: progress; }
+.vc-res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.vc-bar { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; padding: 6px 9px; font: 500 13px/1.25 var(--body); border: 1px solid var(--line); background: linear-gradient(90deg, rgba(236,232,218,.13) var(--p, 0%), transparent var(--p, 0%)); }
+.vc-bar.mine { border-color: var(--amber); background: linear-gradient(90deg, rgba(240,168,48,.3) var(--p, 0%), transparent var(--p, 0%)); }
+.vc-bar span { min-width: 0; overflow-wrap: anywhere; }
+.vc-bar b { font: 600 12px/1.25 var(--mono); color: var(--muted); }
+.vc-bar.mine b { color: var(--amber); }
+.vc-foot { color: var(--muted); }
+.vc-ideabtn { justify-self: start; font: 500 13px/1.3 var(--body); color: var(--fg); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vc-ideabtn:hover, .vc-ideabtn:focus-visible { color: var(--amber); outline: none; }
+.vc-idea, #ideaSet { display: grid; gap: 6px; }
+.idea-txt { box-sizing: border-box; width: 100%; resize: vertical; min-height: 60px; font: 14px/1.35 var(--body); color: var(--fg); background: rgba(10,12,10,.6); border: 1px solid var(--line); padding: 7px 9px; }
+.idea-txt:focus { outline: none; border-color: var(--amber); }
+.idea-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.idea-n { font: 11px var(--mono); color: var(--muted); }
+.idea-go, .ob-btn { font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--line); background: rgba(236,232,218,.07); color: var(--fg); cursor: pointer; }
+.idea-go, .ob-btn.go { background: var(--amber); border-color: var(--amber); color: #1b1408; }
+.idea-go:disabled, .ob-btn:disabled { opacity: .5; cursor: default; }
+.idea-note { color: var(--muted); }
+.idea-note.no { color: var(--amber); }
+.idea-done { color: var(--fg); }
+.owner-box summary, .ob-h { color: #e8c35a; }
+#obClose { justify-self: start; }
+.ob-sec .vc-opts, .ob-sec .vc-res { grid-template-columns: minmax(0, 1fr); }
+.ob-sec { display: grid; gap: 7px; margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); background: rgba(10,12,10,.35); }
+.ob-h { margin: 0; font: 600 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.ob-lbl { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--muted); }
+.ob-in { box-sizing: border-box; width: 100%; font: 14px var(--body); color: var(--fg); background: rgba(10,12,10,.6); border: 1px solid var(--line); padding: 7px 9px; }
+.ob-in:focus { outline: none; border-color: var(--amber); }
+.ob-opts { display: grid; gap: 5px; }
+.ob-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ob-row .small { margin: 0; }
+.ob-row .small.no { color: var(--amber); }
+.ob-tabs { display: flex; gap: 4px; }
+.ob-tabs button { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+.ob-tabs button.on { background: var(--amber); border-color: var(--amber); color: #1b1408; }
+.ob-list { display: grid; gap: 6px; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+.ob-item { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-left: 3px solid var(--line); }
+.ob-item.star { border-left-color: #e8c35a; }
+.ob-item.rude { opacity: .65; }
+.ob-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 13px; }
+.ob-head span, .ob-flag { font: 11px var(--mono); color: var(--muted); }
+.ob-txt { margin: 0; font: 14px/1.4 var(--body); overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.ob-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ob-acts button { font: 600 11px/1 var(--mono); letter-spacing: .06em; padding: 6px 9px; border: 1px solid var(--line); background: rgba(236,232,218,.06); color: var(--fg); cursor: pointer; }
+.ob-acts button:hover, .ob-acts button:focus-visible { border-color: var(--amber); outline: none; }
+.ob-acts .ob-star.on { color: #e8c35a; border-color: #e8c35a; }
+.ob-acts .ob-del.sure { color: #1b1408; background: var(--amber); border-color: var(--amber); }
 .mm-panel { position: absolute; z-index: 3; top: 0; bottom: 0; right: 0; left: min(440px, 38vw); overflow-y: auto; overscroll-behavior: contain; padding: max(22px, env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) 28px; background: linear-gradient(90deg, rgba(16,18,17,.95) 0%, rgba(16,18,17,.88) 70%, rgba(16,18,17,.8) 100%); animation: mmIn .22s ease-out; }
 .mm-panel[hidden] { display: none; }
 .mm-panel-in { max-width: 760px; display: grid; gap: 16px; }
@@ -605,6 +662,8 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 @media (max-width: 760px) {
   .mm-side { width: 100%; right: 0; border-right: 0; background: linear-gradient(180deg, rgba(34,36,35,.94) 0%, rgba(34,36,35,.7) 100%); }
   .mm-title, .mm-home, .mm-logo { display: none; }
+  /* (Have your say moves into the side bar here, under the sections: voiceHome() in main.js; the side bar scrolls) */
+  .mm-side .mm-voice { flex: none; margin: 4px 0 0; padding: 10px 12px; background: rgba(18,20,19,.82); }
   .mm-acts, .tabs.mm-nav { align-items: stretch; }
   .tabs.mm-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
   .mm-go, .mm-item, .tabs.mm-nav button { text-align: left; font-size: 19px; }
@@ -614,7 +673,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 /* (a laptop's 768 or 720 lines: after a game the best line and the streak button pushed the logo half off the bottom -
    the items and the logo go by the height as well as the width) */
 @media (max-height: 880px) and (min-width: 761px) { .mm-side { gap: 8px; } .mm-go, .mm-item, .tabs.mm-nav button { font-size: clamp(18px, min(2.3vw, 3.15vh), 27px); padding-block: 3px; } .mm-go { font-size: clamp(24px, min(3.2vw, 4.4vh), 38px); } .mm-acts { margin-top: 4px; } .mm-logo { font-size: clamp(26px, min(3.4vw, 4.3vh), 44px); padding-top: 10px; } }
-@media (max-height: 520px) and (min-width: 761px) { .mm-side { gap: 6px; } .mm-player { display: none; } .mm-go, .mm-item, .tabs.mm-nav button { font-size: 17px; padding-block: 2px; } .mm-go { font-size: 24px; } .mm-logo { display: none; } .mm-home { display: none; } }
+@media (max-height: 520px) and (min-width: 761px) { .mm-side { gap: 6px; } .mm-player { display: none; } .mm-go, .mm-item, .tabs.mm-nav button { font-size: 17px; padding-block: 2px; } .mm-go { font-size: 24px; } .mm-logo { display: none; } #rankCard { display: none; } .mm-home { bottom: 12px; max-height: calc(100vh - 24px); } .mm-voice { margin: 0; } }
 .gfx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
 .gfx button { position: relative; display: grid; gap: 6px; align-content: start; text-align: left; padding: 16px 12px 14px; background: var(--night); color: var(--fg); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
 .gfx button b { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1; }
@@ -1467,6 +1526,12 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="mm-logo" id="mmLogo">Machine <em>Front</em></div>
   </aside>
   <div class="mm-home" id="mmHome">
+    <div class="mm-card mm-voice" id="voiceCard" hidden>
+      <p class="mm-h">Have your say</p>
+      <div class="vc-poll" id="vcPoll" hidden></div>
+      <button type="button" class="vc-ideabtn" id="vcIdeaBtn">Got an idea for the game? Tell the developer</button>
+      <div class="vc-idea" id="vcIdea" hidden></div>
+    </div>
     <div class="mm-card" id="rankCard">
       <button type="button" class="mm-season" id="rcSeason"><span class="ms-ico" id="rcSeasonIco" aria-hidden="true"></span><span class="ms-txt"><b id="rcSeasonName">Season</b><span id="rcSeasonTier"></span></span><span class="xpbar ms-bar" aria-hidden="true"><i id="rcSeasonFill"></i></span></button>
       <p class="mm-h"><span class="ld-blink"></span>Daily orders</p>
@@ -1620,6 +1685,26 @@ details.party[open] summary { margin-bottom: 10px; }
       <label class="sens" for="crossCol">Crosshair <select id="crossCol"><option value="">White</option><option value="#3dff6e">Green</option><option value="#ffe14a">Yellow</option><option value="#3de8ff">Cyan</option><option value="#ff5ad9">Pink</option></select></label>
       <label class="sens" for="calm">Less camera shake <input id="calm" type="checkbox" style="width:auto"></label>
     </div></div>
+    <details class="adv idea-box" id="ideaBox" hidden><summary>Suggest something</summary>
+      <p class="small">An idea for a map, a gun, a mode, or something to fix? The developer reads every one, and the best go to a vote on the menu.</p>
+      <div id="ideaSet"></div>
+    </details>
+    <details class="adv owner-box" id="ownerBox" hidden><summary>Players' ideas (only you see this)</summary>
+      <div class="ob-sec">
+        <p class="ob-h">The poll</p>
+        <div class="vc-poll" id="obPoll"></div>
+        <button type="button" class="ob-btn" id="obClose" hidden>Close poll</button>
+        <label class="ob-lbl" for="obQ">Question</label>
+        <input id="obQ" class="ob-in" type="text" maxlength="90" value="What should we add next?" autocomplete="off" spellcheck="true">
+        <span class="ob-lbl">Answers (2 to 4: + Poll on an idea fills the next one)</span>
+        <div class="ob-opts" id="obOpts"><input class="ob-in" type="text" maxlength="60" autocomplete="off" aria-label="Answer 1" placeholder="Answer 1"><input class="ob-in" type="text" maxlength="60" autocomplete="off" aria-label="Answer 2" placeholder="Answer 2"><input class="ob-in" type="text" maxlength="60" autocomplete="off" aria-label="Answer 3" placeholder="Answer 3"><input class="ob-in" type="text" maxlength="60" autocomplete="off" aria-label="Answer 4" placeholder="Answer 4"></div>
+        <div class="ob-row"><button type="button" class="ob-btn go" id="obStart">Start poll</button><span class="small" id="obNote"></span></div>
+      </div>
+      <div class="ob-sec">
+        <div class="ob-row"><div class="ob-tabs" id="obTabs"><button type="button" data-ob="all" class="on">All</button><button type="button" data-ob="star">Starred</button></div><span class="small" id="obCount"></span><button type="button" class="ob-btn" id="obRefresh">Refresh</button></div>
+        <div class="ob-list" id="obList"></div>
+      </div>
+    </details>
     <details class="adv credits-fold" id="creditsBox"><summary>Credits</summary>
     <p class="small credits">Sky, textures and scanned props from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Gunshots recorded for <a href="https://opengameart.org/content/the-free-firearm-sound-library" target="_blank" rel="noopener">The Free Firearm Sound Library</a>; the pump-action from <a href="https://opengameart.org/content/gun-reload-sounds" target="_blank" rel="noopener">Gun reload sounds</a> by Joaken, and bullet impacts by qubodup (all CC0). Fonts: Saira Stencil One, Barlow and IBM Plex Mono (SIL Open Font License).
       Guns (high and extra high graphics), robots, vehicles, containers and buildings from Sketchfab (CC BY 4.0):
@@ -1868,7 +1953,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=bfa8cdc4e7"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=bde52b007b"></script>
 
 </body>
 </html>
