@@ -968,6 +968,26 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .pc-stats dt { font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .pc-stats dd { margin: 2px 0 0; font: 700 17px var(--body); overflow-wrap: anywhere; }
 .pc-note { margin: 8px 0 0; color: var(--muted); }
+/* the ranks list (#ranksBox) */
+.rk-card { width: min(580px, 100%); }
+.rk-title { margin: 0; font: 400 28px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; padding-right: 40px; }
+.rk-me { margin: 6px 0 0; color: #ffd27a; font-weight: 600; }
+.rk-how { margin: 6px 0 0; color: var(--muted); }
+.rk-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.rk-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 10px; background: rgba(255,255,255,.04); border: 1px solid transparent; border-radius: 4px; }
+.rk-row.got { opacity: .6; }
+.rk-row.now { opacity: 1; border-color: rgba(255,210,122,.75); background: rgba(255,210,122,.09); }
+.rk-b { display: grid; place-items: center; width: 44px; height: 44px; }
+.rk-n { margin: 0; font: 700 15px/1.2 var(--body); }
+.rk-n small { margin-left: 6px; font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rk-x, .rk-p, .rk-u { margin: 2px 0 0; font-size: 12px; line-height: 1.35; }
+.rk-x { color: var(--muted); }
+.rk-p { color: #d9e6c8; }
+.rk-u { color: #cfe6fb; }
+.rk-tag { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #ffd27a; white-space: nowrap; }
+.rk-row.got .rk-tag { color: #9fd39a; }
+.rec-ranks { margin: 8px 0 0; }
+#rcBadge { cursor: pointer; }
 /* (a phone on its side: the card in three columns so it fits the screen's height) */
 @media (max-height: 520px) { .pcard-back { padding: 8px; } .pcard { max-height: calc(100vh - 16px); padding: 12px 16px 10px; } .pc-badge { width: 48px; height: 48px; } .pc-badge svg { width: 48px; height: 48px; } .pc-id h3 { font-size: 19px; } .pc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 4px; } .pc-stats div { padding: 5px 8px; } .pc-stats dd { font-size: 15px; } }
 .lb-tabs button { padding: 6px 14px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
@@ -1235,6 +1255,13 @@ body.hardcore #hud .corner, body.hardcore #cross, body.hardcore #items { visibil
 body.range #hud .corner.tl { visibility: hidden; }
 #compass { position: absolute; left: 50%; top: calc(8px + env(safe-area-inset-top, 0px)); width: min(320px, 60vw); height: 26px; transform: translateX(-50%); overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+#bossBar { position: absolute; left: 50%; top: calc(40px + env(safe-area-inset-top, 0px)); width: min(380px, 56vw); transform: translateX(-50%); pointer-events: none; display: grid; gap: 4px; justify-items: center; }
+#bossBar[hidden] { display: none; }
+#bossBar b { font: 400 15px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: #ffb35a; text-shadow: 0 1px 3px #000; }
+#bossBar > i { display: block; width: 100%; height: 8px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,179,90,.6); border-radius: 2px; overflow: hidden; }
+#bossFill { display: block; height: 100%; background: linear-gradient(90deg, #ff8a2a, #ffd27a); transform-origin: left; }
+body.touch #bossBar { top: calc(34px + env(safe-area-inset-top, 0px)); width: min(260px, 40vw); }
+body.cmdr #bossBar { display: none; }
 #compassStrip { position: absolute; left: 0; top: 0; height: 18px; white-space: nowrap; will-change: transform; }
 #compassStrip span { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; color: var(--fg); text-shadow: 0 1px 2px #000; }
 #compassStrip span.c { color: var(--amber); font-weight: 700; }
@@ -1423,6 +1450,8 @@ details.party[open] summary { margin-bottom: 10px; }
   <div id="feed" aria-live="polite"></div>
   <div class="qc-pick" id="qcPick" hidden aria-label="Quick chat"></div>
   <div id="compass" aria-hidden="true"><div id="compassStrip"></div><b id="compassDeg">0</b></div>
+  <!-- a Juggernaut's health while one's about (main.js bossHud) -->
+  <div id="bossBar" hidden aria-hidden="true"><b>Juggernaut</b><i><i id="bossFill"></i></i></div>
   <div id="versus" hidden><div class="vs" id="vsScore"></div><div class="sub" id="vsSub"></div></div>
   <div class="corner bl"><div id="stimLbl"></div><div class="row" style="gap:8px;align-items:baseline"><div class="label">Health</div><div id="arNum"></div></div><div class="bar armor"><div id="arFill"></div></div><div class="bar"><div id="hpFill"></div></div><div class="row"><div id="hpNum">100</div><div id="floor">Ground</div></div></div>
   <div id="items"></div>
@@ -1463,6 +1492,14 @@ details.party[open] summary { margin-bottom: 10px; }
       <div class="pc-head"><span class="pc-badge" id="pcBadge"></span><div class="pc-id"><h3 id="pcName">Player</h3><p class="pc-rank" id="pcRank"></p><p class="pc-div" id="pcDiv"></p></div></div>
       <dl class="pc-stats" id="pcStats"></dl>
       <p class="small pc-note" id="pcNote"></p>
+    </div></div>
+    <!-- every rank (the user: "I can't see what the ranks are"): badge, XP, pay and unlocks, where you stand; main.js showRanks -->
+    <div class="pcard-back" id="ranksBox" hidden><div class="pcard rk-card" role="dialog" aria-modal="true" aria-labelledby="rkTitle">
+      <button type="button" class="pc-x" id="rkClose" aria-label="Close">✕</button>
+      <h3 class="rk-title" id="rkTitle">Ranks</h3>
+      <p class="small rk-me" id="rkMe"></p>
+      <p class="small rk-how">XP comes from every game: a tenth of your score on your own or in co-op (half as much again if you get out on the chopper), and from PvP matches, challenges, daily orders and the season pass. Each promotion pays credits, more at the milestone ranks.</p>
+      <ol class="rk-list" id="rkList"></ol>
     </div></div>
 <div id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="prRank"><div class="pr-rays" aria-hidden="true"></div><div class="pr-flash" aria-hidden="true"></div>
   <div class="pr-card"><p class="pr-eyebrow" id="prEye">Promoted</p><div class="pr-badges" aria-hidden="true"><span class="pr-old" id="prOld"></span><span class="pr-new" id="prNew"></span></div>
@@ -1512,7 +1549,7 @@ details.party[open] summary { margin-bottom: 10px; }
   <aside class="mm-side">
     <p class="mm-title">Main menu</p>
     <div class="mm-player">
-      <span class="badge" id="rcBadge"><span class="vh">Rct</span></span>
+      <span class="badge" id="rcBadge" role="button" tabindex="0" title="See all the ranks"><span class="vh">Rct</span></span>
       <div class="mm-who"><b id="mmName">Recruit</b><span class="mm-rank"><span id="rcRank">Recruit</span><span id="rcXp">0 XP</span></span>
         <div class="xpbar" aria-hidden="true"><i id="rcFill"></i></div>
         <span class="mm-world" id="rcWorld" hidden></span>
@@ -1785,6 +1822,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <details class="topic"><summary>Objectives</summary><p class="lede foes"><b>Objectives</b>: each wave has one, marked in blue on screen and on the map. <b>Recover the intel</b> (a case somewhere indoors; hold <kbd data-k="KeyE">E</kbd> by it) shows every robot on your map for 25 s. <b>Destroy the comms uplink</b> (shoot or blow up the mast) stops it calling in two more robots when the alarm goes. <b>Hold the supply cache</b> (25 s inside its ring, in total) refills your ammo, armour and frags. <b>Eliminate the commander</b> (the robot with a red beacon) takes away its squad's sharper aim. Each pays points; the wave ends when its robots are down either way. Wave 5, and every second wave after it, is an <b>Extraction</b>: a Blackhawk flies in to a landing zone out in the open and waits 40 s on the ground. Get into the LZ while it's down and the run ends as a win, with bonus points and half as much experience again; stay and fight and it leaves without you.</p></details>
       <details class="topic"><summary>Radio chatter</summary><p class="lede foes"><b>Radio chatter</b>: robots in sight call out on their radios, a squawk and a word over their heads: <b>Contact</b> (it's seen you), <b>Reloading</b> (push now), <b>Flanking</b>, <b>Suppressing</b>, <b>Frag out</b>, <b>Unit down</b>. Jammed, they can't.</p></details>
       <details class="topic"><summary>Missions</summary><p class="lede foes"><b>Missions</b> (on your own, or hosting co-op: pick one under Mission before deploying or hosting): one garrison to get through and a few objectives in order, then out on the chopper. <b>Intel run</b>: take the intel, get out. <b>Comms blackout</b>: bring down the uplink, hold the supply cache, get out. <b>Decapitation</b>: find the commander, take it down, get out. Aboard the chopper it's complete; killed, it's failed. You start with a rifle, an SMG and a shotgun (and a marksman's rifle for the commander), two frags, a plate and a medkit.</p></details>
+      <details class="topic"><summary>Defences and the Juggernaut</summary><p class="lede foes"><b>Defences</b> (between waves, Y): they help, they don't win it for you. At most <b>2 turrets</b> (200 rounds each), <b>4 claymores</b> and <b>6 wires</b>. A <b>motion sensor</b> marks robots within 24 m: you see them and their health through walls, it warns you as they come, and they take 20% more damage. A <b>searchlight</b> locks on to robots it catches and dazzles them: they miss far more and slow down. A <b>decoy</b> is a dummy soldier with a speaker: robots near it go for it instead of you, until they shoot it down. Robots near a turret, or being shot by one, go for it and can wreck it; robots pushing through wire tear it down, brutes fastest. A robot your defences finish off pays <b>half</b> its score and no supplies, and doesn't count for challenges or orders. From wave 5, with three or more turrets, claymores, sensors or lights up, the robots may send an <b>EMP</b> that puts them out for 25 s. <b>Juggernaut</b>: from wave 6, every fourth wave is led by one: a huge brute that walks through defences and shrugs off rounds from the front. Hit its eye or get round its back. It's worth a lot of points and supplies.</p></details>
       <details class="topic"><summary>Mid-wave events</summary><p class="lede foes"><b>Mid-wave events</b>: from wave 2, some waves bring something with them partway in. <b>Jamming</b>: for about half a minute your map and radar go to static and the compass wanders, but their radios are down too, so a robot that spots you can't call the others or raise the alarm until it lifts. <b>Fuel fire</b>: a fuel drum or tank catches a stray round, burns and goes up, and thick smoke drifts off it for most of a minute; nobody sees through it. <b>Mortars</b> (on your own, from wave 4): the robots call a barrage down on where you are. Each round is marked by a red flare a couple of seconds before it lands; move. <b>Power cut</b>: for 40 s the base's lamps and ceiling lights go out, and with them its sensors and the PA, so it won't find you on its own or sound the siren (its robots still have their radios).</p></details>
       <details class="topic"><summary>Fuel and explosions</summary><p class="lede foes"><b>Fuel</b> burns: shoot the tanker by the fuel point, the bulk tanks inside it or the red drums beside some of the cover and they'll spray fire for a moment, then explode. Stand well back.</p></details>
       <details class="topic"><summary>Training range</summary><p class="lede foes"><b>Training range</b>: targets at 10 to 60 m down the main road, one walking across, with every gun and unlimited ammo. Press Esc to see your hits and leave.</p></details>
@@ -1804,7 +1842,7 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="tab" id="panel-record" role="tabpanel" aria-labelledby="tab-record" hidden>
     <!-- your service record: who you are (rank, XP), what you've done (career tiles), what's next (challenges), your
          last games as cards, and your look -->
-    <div class="rec-hero"><div class="rec-badge" id="recBadge"><span class="vh">PVT</span></div><div class="rec-id"><p class="rec-rank" id="recRank">Private</p><p class="small" id="rankLine"></p><div class="xpbar rec-xp" aria-hidden="true"><i id="xpFill"></i></div><p class="rec-world" id="recWorld" hidden></p></div></div>
+    <div class="rec-hero"><div class="rec-badge" id="recBadge"><span class="vh">PVT</span></div><div class="rec-id"><p class="rec-rank" id="recRank">Private</p><p class="small" id="rankLine"></p><div class="xpbar rec-xp" aria-hidden="true"><i id="xpFill"></i></div><p class="rec-world" id="recWorld" hidden></p><button type="button" class="btn2 rec-ranks" id="recRanks">See all 20 ranks</button></div></div>
     <div class="rec-tiles" id="recTiles"></div>
     <!-- the world ranking (main.js drawBoard): every player's experience, best first; medals for the top ten -->
     <h3 class="rec-h">World ranking <small id="lbNote"></small></h3>
@@ -1953,7 +1991,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=bde52b007b"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=c9f2a4b444"></script>
 
 </body>
 </html>
