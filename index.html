@@ -881,7 +881,34 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .lb-medal svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
 .lb-more { justify-self: start; margin-top: 8px; }
 .lb-prizes { margin: 0 0 8px; }
-.lb-tabs { display: flex; gap: 6px; margin: 2px 0 8px; }
+.lb-tabs { display: flex; gap: 6px; margin: 2px 0 8px; flex-wrap: wrap; }
+.lb-row.click { cursor: pointer; }
+.lb-row.click:hover, .lb-row.click:focus-visible { background-color: rgba(255,255,255,.09); outline: 1px solid rgba(255,255,255,.25); }
+.lb-hint { margin: 0 0 6px; color: var(--muted); }
+.clan-tag { font-style: normal; font: 700 11px var(--mono); color: #9fd8ff; margin-right: 6px; letter-spacing: .04em; }
+.div-chip { display: inline-block; font: 700 11px var(--mono); letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; color: #111; background: var(--dc, #cdd6df); white-space: nowrap; vertical-align: 1px; }
+.div-chip.sm { font-size: 10px; padding: 1px 7px; }
+.div-chip.un { color: #e8edf2; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); }
+.ranked-line { margin: 4px 0 10px; font-size: 13px; color: #cfe6fb; line-height: 1.6; }
+.ranked-line .rk-note { color: #ffd27a; font-style: normal; display: block; }
+.db-ranked { color: #cfe6fb; font: 600 13px var(--mono); text-align: center; display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.db-ranked.hot { color: #ffd27a; }
+.db-ranked[hidden] { display: none; }
+.pcard-back { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(4,7,10,.72); padding: 16px; overscroll-behavior: contain; }
+.pcard-back[hidden] { display: none; }
+.pcard { position: relative; width: min(420px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: linear-gradient(160deg, #1c232b, #11161c); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 20px 20px 16px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.pc-x { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: var(--fg); font-size: 15px; cursor: pointer; }
+.pc-head { display: flex; gap: 14px; align-items: center; padding-right: 30px; }
+.pc-badge { flex: none; display: grid; place-items: center; width: 64px; height: 64px; }
+.pc-id { min-width: 0; }
+.pc-id h3 { margin: 0; font: 700 22px/1.15 var(--body); overflow-wrap: anywhere; }
+.pc-rank { margin: 2px 0 0; font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pc-div { margin: 6px 0 0; }
+.pc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 6px; }
+.pc-stats div { background: rgba(255,255,255,.05); border-radius: 4px; padding: 8px 10px; min-width: 0; }
+.pc-stats dt { font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pc-stats dd { margin: 2px 0 0; font: 700 17px var(--body); overflow-wrap: anywhere; }
+.pc-note { margin: 8px 0 0; color: var(--muted); }
 .lb-tabs button { padding: 6px 14px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
 .lb-tabs button.on { color: #1a1406; background: linear-gradient(160deg, #ffd27a, var(--amber)); border-color: transparent; }
 .lb-empty { padding: 10px; font: 500 12px var(--mono); }
@@ -1124,6 +1151,8 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .qc-act { display: inline-flex; gap: 6px; align-items: center; color: #bfe4ff; font-size: 12px; }
 .qc-act button { font: 700 12px/1 var(--body); border-radius: 999px; padding: 5px 10px; cursor: pointer; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: var(--fg); }
 .qc-act .qc-yes { background: #2f7d4f; border-color: #48b175; color: #fff; }
+.qc-muted { margin: 4px 0 0; color: var(--muted, #9aa7b4); font-size: 12px; }
+.qc-unmute { font: 700 12px/1 var(--body); border-radius: 999px; padding: 4px 10px; margin-left: 6px; cursor: pointer; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: var(--fg); }
 .qc-pause { margin: 10px 0 2px; justify-items: start; }
 .qc-pause .qc-chips, .qc-pause .qc-log { justify-content: start; justify-items: start; }
 .qc-pick { position: absolute; left: max(220px, calc(50% - 330px)); top: 50%; transform: translateY(-50%); display: grid; gap: 3px; padding: 10px 12px; background: rgba(10,12,10,.72); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; font: 600 13px/1.25 var(--body); color: var(--fg); pointer-events: none; z-index: 5; }
@@ -1218,6 +1247,9 @@ body.touch #menuBtn { display: none; }
 /* the Online tab: three sections, a switch between them, big cards to press */
 .o-head { display: flex; justify-content: flex-end; }
 .o-name input { width: 12em; }
+.o-head { gap: 14px; flex-wrap: wrap; }
+.o-clan input { width: 4.6em; text-transform: uppercase; text-align: center; }
+#clanLbl.no { color: #ff8a6a; }
 .o-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: rgba(18,20,17,.5); }
 .o-tabs button { flex: 1; padding: 9px 10px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
 .o-tabs button.on { background: var(--amber); color: #1b1408; }
@@ -1363,6 +1395,13 @@ details.party[open] summary { margin-bottom: 10px; }
   <div class="in-vs" id="inVs" hidden></div>
   <div class="in-count" id="inCount"></div><p class="in-skip"><span class="desk-only">Any key to skip</span><span class="touch-only">Tap to skip</span></p></div>
 <!-- Promoted: shown over the end screen when a game took you up a rank (main.js promote()) -->
+    <!-- a player's card (main.js showCard): from a name on the board (the Record), over everything -->
+    <div class="pcard-back" id="pCard" hidden><div class="pcard" role="dialog" aria-modal="true" aria-labelledby="pcName">
+      <button type="button" class="pc-x" id="pcClose" aria-label="Close">✕</button>
+      <div class="pc-head"><span class="pc-badge" id="pcBadge"></span><div class="pc-id"><h3 id="pcName">Player</h3><p class="pc-rank" id="pcRank"></p><p class="pc-div" id="pcDiv"></p></div></div>
+      <dl class="pc-stats" id="pcStats"></dl>
+      <p class="small pc-note" id="pcNote"></p>
+    </div></div>
 <div id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="prRank"><div class="pr-rays" aria-hidden="true"></div><div class="pr-flash" aria-hidden="true"></div>
   <div class="pr-card"><p class="pr-eyebrow" id="prEye">Promoted</p><div class="pr-badges" aria-hidden="true"><span class="pr-old" id="prOld"></span><span class="pr-new" id="prNew"></span></div>
     <h2 id="prRank"></h2><p class="pr-sub" id="prSub"></p><ul class="pr-gets" id="prGets"></ul>
@@ -1456,6 +1495,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <!-- three sections, one at a time (the user: the Online tab was cluttered and confusing): Play now (public),
            With friends (private, by code) and Friends -->
       <div class="o-head">
+        <label class="sens o-clan" for="clanTag" title="2 to 4 letters or numbers, worn as [ABC] before your name in matches and on the boards. Your clan can all wear the same one. Empty for none"><span id="clanLbl">Clan tag</span> <input class="field" id="clanTag" maxlength="8" placeholder="ABC" autocomplete="off" spellcheck="false"></label>
         <label class="sens o-name" for="callsign"><span id="callsignLbl">Callsign</span> <input class="field" id="callsign" maxlength="40" autocomplete="off" spellcheck="false"></label>
       </div>
       <div class="o-tabs" role="tablist" aria-label="Online">
@@ -1465,6 +1505,7 @@ details.party[open] summary { margin-bottom: 10px; }
         <div class="quick" id="quickBox" hidden>
           <h2>Public <em>matches</em></h2>
           <p class="o-sub">You're matched with whoever's searching. Nobody about? Bots step in.</p>
+          <p class="ranked-line" id="rankedLine"></p>
           <div class="o-cards">
             <div class="o-card"><button class="btn2" id="quick1" type="button" disabled>1v1 duel</button><span>One on one, rounds</span></div>
             <div class="o-card"><button class="btn2" id="quickPit" type="button" disabled>1v1 fight room</button><span>One on one in a tiny room, fast rounds</span></div>
@@ -1572,6 +1613,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <label class="sens" for="vol">Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="1"><span id="volVal">100%</span></label>
       <label class="sens" for="muteSet">Mute all sound (M) <input id="muteSet" type="checkbox" style="width:auto"></label>
           <label class="sens" for="musicSet">Menu music <input id="musicSet" type="checkbox" style="width:auto"></label>
+      <label class="sens" for="chatMuteSet" title="Other players' quick chat lines are hidden: in play, after a match and on the pause screen. You can still send yours, and Rematch? still counts">Mute other players' chat <input id="chatMuteSet" type="checkbox" style="width:auto"></label>
       <label class="sens" for="crossCol">Crosshair <select id="crossCol"><option value="">White</option><option value="#3dff6e">Green</option><option value="#ffe14a">Yellow</option><option value="#3de8ff">Cyan</option><option value="#ff5ad9">Pink</option></select></label>
       <label class="sens" for="calm">Less camera shake <input id="calm" type="checkbox" style="width:auto"></label>
     </div></div>
@@ -1677,10 +1719,12 @@ details.party[open] summary { margin-bottom: 10px; }
     <div class="rec-tiles" id="recTiles"></div>
     <!-- the world ranking (main.js drawBoard): every player's experience, best first; medals for the top ten -->
     <h3 class="rec-h">World ranking <small id="lbNote"></small></h3>
-    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Which board"><button type="button" role="tab" data-lb="week" class="on" aria-selected="true">This week</button><button type="button" role="tab" data-lb="all" aria-selected="false">All time</button><button type="button" role="tab" data-lb="friends" aria-selected="false">Friends</button></div>
+    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Which board"><button type="button" role="tab" data-lb="week" class="on" aria-selected="true">This week</button><button type="button" role="tab" data-lb="all" aria-selected="false">All time</button><button type="button" role="tab" data-lb="friends" aria-selected="false">Friends</button><button type="button" role="tab" data-lb="ranked" aria-selected="false">Ranked</button></div>
     <p class="small lb-prizes" id="lbPrizeWeek">The XP everyone gains from Monday to Sunday (UTC). When the week ends its top ten win credits: <b>25,000</b> for first, <b>15,000</b> second, <b>10,000</b> third and <b>5,000</b> for fourth to tenth (with 2,000 XP or more that week). Then it starts again from nothing.</p>
     <p class="small lb-prizes" id="lbPrizeAll" hidden>Everyone's XP since they started. The top ten win the <b>Top Ten</b> gun glow and 15,000 credits. The top three get a gold, silver or bronze medal by their name, the <b>Champion</b> glow and 50,000 credits. Prizes from Corporal up; your medal shows while you hold the place.</p>
     <p class="small lb-prizes" id="lbPrizeFr" hidden>You against your friends this week: everyone you've added as a friend or played a private match or a party with. It starts again every Monday, so a good week puts anyone on top.</p>
+    <p class="small lb-prizes" id="lbPrizeRk" hidden>This month's ranked season: public 1v1 and 2v2 matches against players (not bots) move your rating, more for beating someone rated above you. Divisions: Bronze, Silver from 1,000, Gold 1,200, Platinum 1,400, Diamond 1,600, Champion 1,800. You're listed after 3 games. Leaving a ranked match counts as a loss. Everyone starts again at 1,000 on the 1st.</p>
+    <p class="small lb-hint">Click a name to see their card.</p>
     <ol class="lb" id="lbList"></ol>
     <button class="btn2 lb-more" id="lbMore" type="button" hidden>Show the top 50</button>
     <p class="small lb-last" id="lbLast" hidden><b>Last week</b><span id="lbLastList"></span></p>
@@ -1791,6 +1835,7 @@ details.party[open] summary { margin-bottom: 10px; }
       <p class="note db-src" id="oXp"></p>
       <p class="note db-world mm-world" id="oWorld" hidden></p>
       <p class="note db-world db-rival" id="oRival" hidden></p>
+      <p class="note db-world db-ranked" id="oRanked" hidden></p>
       <p class="note db-season" id="oSeason" hidden><span class="ms-ico" id="oSeasonIco" aria-hidden="true"></span><span id="oSeasonTxt"></span></p>
       <p class="note db-tmrw" id="oTmrw"><span id="oTmrwTxt"></span> <button type="button" class="linkbtn" id="oTmrwBtn" hidden>Claim</button></p>
     </div>
@@ -1819,7 +1864,7 @@ details.party[open] summary { margin-bottom: 10px; }
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script>window.__builtAssets = true;</script><script src="game.js?v=945354fb3f"></script>
+<script>window.__builtAssets = true;</script><script src="game.js?v=7a1e0388a7"></script>
 
 </body>
 </html>
