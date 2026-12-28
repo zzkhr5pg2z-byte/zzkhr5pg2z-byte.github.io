@@ -2312,6 +2312,33 @@ body.touch #buildBar.open .bb-card span::after, body.touch #buildBar.open .bb-ca
   body.touch #tut { left: calc(10px + env(safe-area-inset-left, 0px)); transform: none; width: calc(100vw - 16px - 96px - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); padding: 7px 10px 9px; gap: 4px; }
   body.touch #tutTitle { font-size: 20px; } body.touch #tutDo { font-size: 12px; } body.touch #tut .tut-top { letter-spacing: .06em; font-size: 9px; } body.touch #tutSkip { padding: 3px 7px; letter-spacing: .06em; }
 }
+/* ---- arranging a phone's buttons (main.js hudEdit): the touch layer over an olive backdrop (see-through over a paused
+   game), each button outlined, the picked one orange, a steel bar of tools at the top */
+#hudEdit { position: fixed; inset: 0; z-index: 60; touch-action: none; background: linear-gradient(rgba(220,205,159,.05) 1px, transparent 1px) 0 0 / 24px 24px,
+  linear-gradient(90deg, rgba(220,205,159,.05) 1px, transparent 1px) 0 0 / 24px 24px, #1e2115; }
+#hudEdit.over { background: linear-gradient(rgba(220,205,159,.06) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(220,205,159,.06) 1px, transparent 1px) 0 0 / 24px 24px, rgba(18,20,13,.5); }
+body.hud-edit #touch { z-index: 61; }
+body.hud-edit #touchHint, body.hud-edit #tutRing, body.hud-edit #stick { display: none !important; }
+body.hud-edit #touch .tbtn { outline: 1px dashed rgba(220,205,159,.7); outline-offset: 3px; cursor: grab; }
+body.hud-edit #touch .tbtn.hud-sel { outline: 2px solid var(--fk-orange); box-shadow: 0 0 0 6px rgba(232,116,30,.25); }
+body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidden; }
+#hudBar { position: fixed; z-index: 62; left: 50%; top: calc(8px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 8px 12px;
+  font: 600 13px/1.3 var(--body); color: #f2eee2; border: 2px solid rgba(38,42,27,.95); border-radius: 3px;
+  background: var(--fk-steel), rgba(59,66,41,.97); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -3px 0 var(--fk-orange), 0 6px 18px rgba(0,0,0,.45); }
+#hudTitle { font: 400 15px/1.2 var(--display); letter-spacing: .04em; color: var(--fk-sand); }
+#hudWay { font: 700 10px/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px 1px; color: var(--fk-tape-fg); background: var(--fk-tapebg); }
+#hudBar label { display: inline-flex; align-items: center; gap: 8px; color: var(--fk-sand); }
+#hudBar input[type=range] { width: 110px; }
+#hudSizeVal { min-width: 3.2em; }
+#hudBar .hud-acts { display: inline-flex; gap: 8px; }
+#hudBar .btn, #hudBar .btn2 { padding: 7px 14px; font: 700 13px var(--body); letter-spacing: .06em; min-height: 0; border-radius: 2px; }
+#hudBar .btn { color: #1b1408; background: linear-gradient(180deg, var(--fk-orange2), var(--fk-orange)); border: 1px solid #000; box-shadow: inset 0 -2px 0 rgba(0,0,0,.3); }
+#hudBar .btn2 { color: var(--fk-sand); background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(0,0,0,.15)), var(--fk-olive2); border: 1px solid var(--fk-olive3); }
+#hudBar input[type=range] { accent-color: var(--fk-orange); }
+.hud-row { display: flex; align-items: center; gap: 12px; }
+@media (max-height: 430px) { #hudBar { padding: 5px 10px; gap: 4px 10px; } #hudBar input[type=range] { width: 90px; } #hudBar .btn, #hudBar .btn2 { padding: 5px 12px; } }
+@media (max-height: 330px) { #hudTitle { font-size: 13px; } #hudBar { font-size: 12px; } }
 #gfxToast { border: 2px solid rgba(38,42,27,.95); border-radius: 3px; font: 600 13px/1.45 var(--body); letter-spacing: .02em; color: #f2eee2;
   background: var(--fk-steel), rgba(59,66,41,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -3px 0 var(--fk-orange), 0 6px 18px rgba(0,0,0,.45); }
 </style>
@@ -2519,6 +2546,14 @@ body.touch #buildBar.open .bb-card span::after, body.touch #buildBar.open .bb-ca
   <button class="tbtn" id="tFire" type="button">Fire</button>
   <button class="tbtn" id="tMenu" type="button" aria-label="Menu"><i></i><i></i></button>
 </div>
+<!-- arranging a phone's buttons: the touch layer shown over this, its buttons dragged and sized -->
+<div id="hudEdit" hidden>
+  <div id="hudBar" role="toolbar" aria-label="Arrange the buttons">
+    <b id="hudTitle">Drag to move</b><span id="hudWay"></span>
+    <label for="hudSize"><span id="hudSelName">Fire</span> size <input id="hudSize" type="range" min="0.7" max="1.5" step="0.05" value="1"><span id="hudSizeVal">100%</span></label>
+    <span class="hud-acts"><button class="btn2" id="hudReset" type="button">Reset</button><button class="btn" id="hudDone" type="button">Done</button></span>
+  </div>
+</div>
 
 <section class="overlay" id="menu" hidden>
   <!-- The main menu: our soldier in smoke on the right; the side bar on the left (who you are, Deploy, the sections); a
@@ -2711,6 +2746,7 @@ body.touch #buildBar.open .bb-card span::after, body.touch #buildBar.open .bb-ca
       <label class="sens touch-only" for="gyroSet" title="Turn the phone to aim, as well as your thumb. While aiming: only while you're aimed down the sights">Gyro aim <select id="gyroSet"><option value="off">Off</option><option value="on">Always</option><option value="ads">While aiming</option></select></label>
       <label class="sens touch-only" for="gyroSens" id="gyroSensRow" hidden title="How far the view turns for a turn of the phone: 1x turns it as far as the phone">Gyro speed <input id="gyroSens" type="range" min="0.5" max="4" step="0.1" value="1.6"><span id="gyroSensVal">1.6×</span></label>
       <p class="small touch-only" id="gyroNote" hidden></p>
+      <p class="sens touch-only hud-row"><span>Buttons</span> <button class="btn2" id="hudEditBtn" type="button" title="Drag the buttons where your thumbs want them, and size each one. Kept for upright and on its side apart">Arrange the buttons</button></p>
       <label class="sens" for="fov">Field of view <input id="fov" type="range" min="60" max="100" step="1" value="75"><span id="fovVal">75°</span></label>
       <details class="keys desk-only"><summary class="sens">Key bindings</summary><p class="small">Click an action, then press its new key (<kbd>Esc</kbd> to cancel). A key already in use swaps over. The arrow keys always move; <kbd>Esc</kbd>, <kbd>P</kbd>, <kbd>Tab</kbd> and the number keys stay as they are.</p><div id="keyList"></div><button class="btn2" id="keyReset" type="button">Reset keys</button> <span class="small" id="keyNote" role="status"></span></details>
       <h3 class="grp">Sound and screen</h3>
