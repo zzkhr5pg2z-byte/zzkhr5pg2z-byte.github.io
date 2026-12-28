@@ -2285,6 +2285,35 @@ body.touch #buildBar.open .bb-card span::after, body.touch #buildBar.open .bb-ca
 #over.aar .db-best { display: none; }
 #over.aar .db-hist summary { text-align: left; padding-left: 0; }
 #over.aar .db-actions { justify-self: center; width: calc(100% + 2 * clamp(14px, 4vw, 34px)); }
+/* ---- the field kit look, part 5: the tutorial's card and the graphics toast, the last two of the old see-through
+   panels with an amber line down the left (the phone audit, 28 Dec). The card an olive plate with hazard stripes along
+   its top (it's training), the step on label tape, Skip an olive plate, the keys black tape, the progress four painted
+   lengths; a step done turns its lip and the lengths green and puts DONE on green tape. Upright on a phone it sits on
+   the left, clear of the map and the pause button (it lay over both). */
+#tut, #gfxToast { --mono: "Barlow", "Helvetica Neue", Arial, sans-serif; --amber: #ff8a2a; }
+#tut { border: 2px solid rgba(38,42,27,.95); border-top-width: 7px; border-radius: 3px; padding-top: 8px;
+  background: repeating-linear-gradient(-45deg, var(--fk-orange) 0 8px, #1b1408 8px 16px) top / 100% 5px no-repeat, var(--fk-steel), rgba(59,66,41,.95);
+  border-top-color: transparent; background-origin: border-box;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -3px 0 var(--fk-orange), 0 4px 14px rgba(0,0,0,.45); }
+#tut.ok { border-left-color: rgba(38,42,27,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -3px 0 #7fbf5a, 0 4px 14px rgba(0,0,0,.45); }
+#tut .tut-top { font: 600 10px var(--body); color: #e3dbc0; }
+#tutStep { justify-self: start; width: max-content; padding: 1px 6px 0; line-height: 1.5; color: var(--fk-tape-fg); background: var(--fk-tapebg); border-radius: 2px; text-shadow: 0 -1px 0 rgba(0,0,0,.8); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+#tutTitle { color: var(--fk-sand); text-shadow: 0 1px 0 rgba(0,0,0,.45); }
+#tut.ok #tutTitle { color: #b9e39a; }
+#tut.ok #tutTitle::after { content: "Done"; display: inline-block; margin-left: 8px; padding: 2px 6px 1px; font: 700 11px/1.3 var(--body); letter-spacing: .1em; color: #102008; background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(0,0,0,.12)), #7fbf5a; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.5); rotate: -2deg; }
+#tutDo { font: 500 13px/1.35 var(--body); color: #f2eee2; }
+#tutDo kbd { font: 600 11px var(--body); color: var(--fk-tape-fg); background: var(--fk-tape); border: 1px solid #000; border-bottom-width: 3px; border-radius: 2px; }
+#tut .tut-dots { gap: 3px; }
+#tut .tut-dots i { height: 5px; background: rgba(20,22,14,.7); box-shadow: inset 0 1px 1px rgba(0,0,0,.6); border-radius: 1px; }
+#tut .tut-dots i.on { background: linear-gradient(180deg, var(--fk-orange2), var(--fk-orange)); box-shadow: none; }
+#tut.ok .tut-dots i.on { background: #7fbf5a; }
+#tutSkip { font: 600 10px var(--body); letter-spacing: .08em; color: var(--fk-sand); border: 1px solid var(--fk-olive3); border-radius: 2px; background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(0,0,0,.15)), var(--fk-olive2); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(0,0,0,.45); }
+@media (orientation: portrait) {
+  body.touch #tut { left: calc(10px + env(safe-area-inset-left, 0px)); transform: none; width: calc(100vw - 16px - 96px - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); padding: 7px 10px 9px; gap: 4px; }
+  body.touch #tutTitle { font-size: 20px; } body.touch #tutDo { font-size: 12px; } body.touch #tut .tut-top { letter-spacing: .06em; font-size: 9px; } body.touch #tutSkip { padding: 3px 7px; letter-spacing: .06em; }
+}
+#gfxToast { border: 2px solid rgba(38,42,27,.95); border-radius: 3px; font: 600 13px/1.45 var(--body); letter-spacing: .02em; color: #f2eee2;
+  background: var(--fk-steel), rgba(59,66,41,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -3px 0 var(--fk-orange), 0 6px 18px rgba(0,0,0,.45); }
 </style>
 
 <canvas id="view" aria-label="3D view of the base"></canvas>
