@@ -92,6 +92,9 @@ input[type=text], input:not([type]), textarea { -webkit-user-select: text; user-
 .tr { top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); justify-items: end; }
 .bl { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); }
 .br { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); justify-items: end; text-align: right; }
+/* (28 Dec, the user: "the small white icon ... sits right over the /120 and /72 reserve ammo digits": a browser's or a
+   host's own button in the window's corner. On a computer the gun's block sits up and in from the corner, clear of one) */
+body:not(.touch) .br { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); right: calc(34px + env(safe-area-inset-right, 0px)); }
 .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .big { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
 .small { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -309,6 +312,10 @@ body.touch #prompt { bottom: auto; top: calc(128px + env(safe-area-inset-top, 0p
 .mark.rich { color: #6fe88c; }
 .mark.obj { color: #5fd0ff; }
 .mark b { display: none; }
+/* (28 Dec, the user: the "60 m COMMS" marker over a yellow crane leg: its words on a soft dark pill, so they read on
+   bright paint and sky alike; a DESTROY tag has its own plate) */
+.mark span { padding: 1px 6px; border-radius: 8px; background: rgba(10,12,8,.58); box-shadow: 0 0 6px rgba(10,12,8,.35); }
+.mark span:empty { display: none; }
 /* (a thing to destroy: an amber tag with its health, the diamond pulsing) */
 /* (its label and bar above the diamond, which sits on the thing's top: below they covered what you shoot at) */
 .mark.destroy { width: 130px; margin: -44px 0 0 -65px; color: #ffb040; display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
@@ -484,21 +491,26 @@ body.touch #slots { display: none; }
   body.touch .big { font-size: 22px; }
   body.touch .tl .label { font-size: 9px; }
   body.touch #minimap { width: 86px; height: 86px; }
-  body.touch #tMenu { top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(16px + 86px + 8px + env(safe-area-inset-right, 0px)); } /* (beside the map: under it, TACT's place now) */
+  body.touch #tMenu { top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(16px + var(--mm, 86px) + 8px + env(safe-area-inset-right, 0px)); } /* (beside the map: under it, TACT's place now; --mm the map's size, main.js resize: a tablet's is 100, and at 86 here the button sat on it) */
   /* (the feed under the health, up the middle, the newest three, and the wave's banner below it mid-screen: on the
      right, 342 px high, the feed ran down over JUMP, SWAP, AIM and FIRE and the banner over the feed - the audit) */
   /* (the middle column, between the numbers and the lean pair: the prompt, then the feed - under the prompt when
      there is one) */
-  body.touch #prompt { top: calc(116px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); transform: none; white-space: normal; text-align: center; font-size: 11px; padding: 3px 8px; }
-  body.touch #feed { top: calc(116px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); justify-items: center; }
-  body.touch #hud:has(#prompt:not([hidden])) #feed { top: calc(146px + env(safe-area-inset-top, 0px)); }
+  /* (from 124 px: at 116 a feed line or the prompt sat on the health's number, the screens audit) */
+  body.touch #prompt { top: calc(124px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); transform: none; white-space: normal; text-align: center; font-size: 11px; padding: 3px 8px; }
+  body.touch #feed { top: calc(124px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); justify-items: center; }
+  body.touch #hud:has(#prompt:not([hidden])) #feed { top: calc(154px + env(safe-area-inset-top, 0px)); }
   body.touch #feed > :nth-child(n+3), body.touch #hud:has(#prompt:not([hidden])) #feed > :nth-child(n+2) { display: none; } /* (kept above the crosshair) */
+  /* (while the radio talks - left of the health, its foot level with the feed - the feed moves right of it, out to the
+     buttons: under it a line such as "Actuator down: 1 of 3" was hidden, the screens audit; the radio's width is kept
+     left of the health's too, min(85px, 12vw) its half) */
+  body.touch #hud:has(#radio:not([hidden])) #feed { left: calc(16px + min(300px, 40vw, calc(50vw - min(85px, 12vw) - 28px)) + 10px + env(safe-area-inset-left, 0px)); right: calc(170px + env(safe-area-inset-right, 0px)); }
   body.touch .feed-item { font-size: 11px; padding: 2px 7px; text-align: center; }
   /* (the banner in the compass's band, its title and line on one row, between the numbers and the map, the compass
      stepping aside while it's up: lower down it sat on the health for its 2.8 s - a step's, a pick-up's, a boss's) */
   /* (the title whole - the stats say the wave, so not its "Wave N · " - and the line cut short if there's no room) */
   body.touch #banner { top: calc(3px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(156px + env(safe-area-inset-right, 0px)); width: max-content; max-width: calc(78vw - 156px - env(safe-area-inset-right, 0px)); margin-inline: auto; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 3px 12px; }
-  body.touch #banner b { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 0 auto; max-width: 100%; }
+  body.touch #banner b { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 0 auto; max-width: 100%; padding-block: 2px 6px; margin-block: -2px -6px; } /* (the padding: room inside its clip for a y's tail, the screens audit) */
   body.touch #banner b i { display: none; }
   body.touch #banner span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
   body.touch:has(#banner.show) #compass { visibility: hidden; }
@@ -515,7 +527,7 @@ body.touch #slots { display: none; }
   body.touch .big { font-size: 24px; }
   body.touch .tl .label { font-size: 9px; }
   body.touch #minimap { width: 96px; height: 96px; }
-  body.touch #tMenu { top: calc(14px + 96px + 10px + env(safe-area-inset-top, 0px)); right: calc(16px + 29px + env(safe-area-inset-right, 0px)); }
+  body.touch #tMenu { top: calc(14px + var(--mm, 96px) + 10px + env(safe-area-inset-top, 0px)); right: calc(16px + 29px + env(safe-area-inset-right, 0px)); }
   body.touch #compass { width: 30vw; }
   body.touch .bl { top: auto; bottom: calc(236px + env(safe-area-inset-bottom, 0px)); left: calc(14px + env(safe-area-inset-left, 0px)); transform: none; justify-items: start; text-align: left; }
   body.touch .bl .bar { width: 110px; }
@@ -552,7 +564,7 @@ body.touch #slots { display: none; }
      (the stats say which wave) on one line and its line under it (two at most), on a dark patch only as wide as its
      words. At 84 px across the middle its two-line title sat on the stats, the objective and the pause button */
   body.touch #banner { top: calc(92px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); right: auto; width: max-content; max-width: calc(100vw - 130px); box-sizing: border-box; gap: 2px; padding: 4px 18px 5px 10px; justify-items: start; text-align: left; border-left: 3px solid var(--amber); background: linear-gradient(90deg, rgba(10,11,9,.78), rgba(10,11,9,.66) 70%, rgba(10,11,9,0)); }
-  body.touch #banner b { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  body.touch #banner b { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; padding-block: 2px 6px; margin-block: -2px -6px; }
   body.touch #banner b i { display: none; }
   body.touch #banner span { font-size: 10px; letter-spacing: .1em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   /* medals a size down, under the crosshair */
@@ -923,6 +935,10 @@ body.intro #hud, body.intro #touch .tbtn, body.intro #stick, body.intro #keysHin
 #touchHint.out { opacity: 0; }
 .th { position: absolute; display: grid; justify-items: center; transform: translate(-50%, -42px); transition: opacity .4s; }
 .th.done { opacity: 0; }
+/* (a ring near the screen's foot - FIRE in its corner, the stick - has its word above it: under it, it ran off the
+   bottom of most phones, the screens audit) */
+.th.up { display: flex; flex-direction: column-reverse; align-items: center; transform: translate(-50%, calc(-100% + 42px)); }
+.th.up b { margin: 0 0 6px; }
 .th i { display: block; width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--amber); animation: thPulse 1.4s ease-out infinite; }
 .th b { margin-top: 6px; font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); text-shadow: 0 1px 3px #000; }
 #thLook i { width: 64px; height: 64px; border-style: dashed; animation: thSwipe 1.8s ease-in-out infinite; }
@@ -1200,12 +1216,15 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 #radio[hidden] { display: none; }
 #radio .rd-face { flex: 0 0 auto; width: 48px; height: 48px; display: block; border-radius: 3px; overflow: hidden; background: rgba(255,255,255,.06); }
 #radio .rd-face svg { width: 100%; height: 100%; display: block; }
-#radio .rd-txt { display: grid; gap: 2px; min-width: 0; }
+#radio .rd-txt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; } /* (its column no wider than the radio: a long name made it as wide as the name, and on a small phone on its side the words ran out of the plate over the health, the screens audit) */
 #radio b { font: 700 11px/1.2 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--rd, #ccc); }
 #radio #rdSay { font: 500 14px/1.3 var(--ui, sans-serif); color: #eceae0; }
 @keyframes rdIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-@media (orientation: landscape) { /* (on its side: under the goal line, over the score for the few seconds it's up; clear of the stick and the crosshair: at 110 px a three-line message reached the stick) */ body.touch #radio { top: calc(84px + env(safe-area-inset-top, 0px)); max-width: min(300px, 40vw); gap: 7px; padding: 4px 9px 4px 4px; } body.touch #radio .rd-face { width: 30px; height: 30px; } body.touch #radio b { font-size: 9.5px; } body.touch #radio #rdSay { font-size: 11px; line-height: 1.25; } }
+@media (orientation: landscape) { /* (on its side: under the goal line, over the score for the few seconds it's up; clear of the stick and the crosshair: at 110 px a three-line message reached the stick) */ body.touch #radio { top: calc(84px + env(safe-area-inset-top, 0px)); max-width: min(300px, 40vw, calc(50vw - min(85px, 12vw) - 28px)); gap: 7px; padding: 4px 9px 4px 4px; } body.touch #radio .rd-face { width: 30px; height: 30px; } body.touch #radio b { font-size: 9.5px; } body.touch #radio #rdSay { font-size: 11px; line-height: 1.25; } }
 @media (orientation: portrait) { body.touch #radio { top: calc(210px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); max-width: none; padding: 6px 10px 6px 6px; } body.touch #radio .rd-face { width: 40px; height: 40px; } body.touch #radio #rdSay { font-size: 13px; } }
+/* (a short phone upright, an iPhone SE: three lines of it reached down onto the health and the gun's name, the screens
+   audit; a smaller face and words, a little higher) */
+@media (orientation: portrait) and (max-height: 600px) { body.touch #radio { top: calc(200px + env(safe-area-inset-top, 0px)); padding: 3px 8px 3px 4px; gap: 7px; } body.touch #radio .rd-txt { gap: 1px; } body.touch #radio .rd-face { width: 32px; height: 32px; } body.touch #radio #rdSay { font-size: 12px; line-height: 1.2; } body.touch #hud #radio b { font-size: 10px; } body.touch #hud:has(#radio:not([hidden])) #feed { top: calc(176px + env(safe-area-inset-top, 0px)); } }
 /* the ranks list (#ranksBox) */
 .rk-card { width: min(580px, 100%); }
 .rk-title { margin: 0; font: 400 28px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; padding-right: 40px; }
@@ -1835,6 +1854,10 @@ body.touch .pp-later { min-width: min(240px, 70%); padding-block: 11px; }
 #hud, #banner, #buildBar, #touch, #touchHint, #board, #keysHint { --mono: "Barlow", "Helvetica Neue", Arial, sans-serif; --amber: #ff8a2a; --fk-tape: rgba(24,25,20,.88); }
 #hud .label { justify-self: start; width: max-content; padding: 1px 6px 0; font: 600 10px/1.45 var(--body); letter-spacing: .1em; color: #f2eee2; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 50%, rgba(0,0,0,.25)), var(--fk-tape); border-radius: 2px; text-shadow: 0 -1px 0 rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.14); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
 #hud .corner.tr .label, #hud .corner.br .label { justify-self: end; }
+/* (28 Dec, the user: "Y fortify and 3 more: radar sweep sit directly over bright ground ... a very faint dark gradient
+   behind that left column will keep small white helper text readable on any background": behind the stats, fading out
+   to the right and at its top and foot; behind everything else of the HUD) */
+#hud .corner.tl::before { content: ''; position: absolute; z-index: -1; left: calc(-16px - env(safe-area-inset-left, 0px)); top: -14px; bottom: -16px; width: calc(100% + 96px); pointer-events: none; background: linear-gradient(90deg, rgba(10,12,8,.36), rgba(10,12,8,.22) 55%, rgba(10,12,8,0)); -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent); }
 #hud .big { color: #f4edd6; }
 #hud .small { font: 600 13px var(--body); color: #e8dfc2; }
 #hud .corner .small.obj { color: #9fe0ff; }
@@ -1886,7 +1909,7 @@ body.touch .pp-later { min-width: min(240px, 70%); padding-block: 11px; }
 #hud #medal span { padding: 1px 7px 0; font: 600 11px/1.45 var(--body); letter-spacing: .1em; color: #f2eee2; background: var(--fk-tape); border-radius: 2px; }
 /* the radio: an olive handset plate, the speaker's name on tape in their colour */
 #hud #radio { border-left: 0; border: 2px solid rgba(38,42,27,.95); border-radius: 3px; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,.16)), rgba(59,66,41,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 3px 10px rgba(0,0,0,.45); }
-#hud #radio b { justify-self: start; width: max-content; padding: 1px 6px 0; font: 700 11px/1.2 var(--body); letter-spacing: .08em; color: #15140f; background: var(--rd, #ccc); border-radius: 2px; }
+#hud #radio b { justify-self: start; width: max-content; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 6px 0; font: 700 11px/1.2 var(--body); letter-spacing: .08em; color: #15140f; background: var(--rd, #ccc); border-radius: 2px; }
 #hud #radio #rdSay { font-family: var(--body); color: #f2eee2; } /* (the size the radio's own rules give: a phone's 13 px, or it grew onto the crosshair and the stick) */
 #hud #radio .rd-face { box-shadow: 0 0 0 2px rgba(38,42,27,.95); }
 /* a boss's bar: stencilled name, an olive track, the health in orange */
@@ -2804,6 +2827,7 @@ body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidde
       <a href="https://sketchfab.com/3d-models/sikorsky-uh-60m-blackhawk-12b4e525676a49678ac3006b360c8750" target="_blank" rel="noopener">UH-60M Blackhawk</a> by Muhamad Mirza Arrafi,
       <a href="https://sketchfab.com/3d-models/classic-shipping-container-freegameready-772f4be391a245f699c54e6cf157c58d" target="_blank" rel="noopener">Classic Shipping Container</a> by Sebastian Webster,
       <a href="https://sketchfab.com/3d-models/forklift-truck-060f3f8bc7de4e6ca2f348d414702e9d" target="_blank" rel="noopener">Forklift Truck</a> by louis-muir,
+      <a href="https://sketchfab.com/3d-models/ship-windlass-winch-c16e5ae35a0249b882f9c18904cd40a6" target="_blank" rel="noopener">Ship Windlass Winch</a> by Gerhald,
       <a href="https://sketchfab.com/3d-models/m978-hemtt-d1a986c5d7f34d9eb027e612502c4874" target="_blank" rel="noopener">M978 HEMTT</a> by 42manako;
       <a href="https://sketchfab.com/3d-models/military-style-building-with-animations-1671685e1dd94b6e9216ead632f08f6e" target="_blank" rel="noopener">Military Style Building</a> by TampaJoey;
       <a href="https://sketchfab.com/3d-models/bunker-e9f9830ac06c4193b79043d9327a7a69" target="_blank" rel="noopener">Bunker</a> by Uragan27;
