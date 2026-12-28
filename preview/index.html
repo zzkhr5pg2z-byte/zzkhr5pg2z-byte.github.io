@@ -1610,6 +1610,8 @@ body.touch #menuBtn { display: none; }
 .o-card .btn2 { width: 100%; min-height: 54px; font-size: 14px; }
 .o-card span { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
 .o-card.coop .btn2 { border-color: rgba(123,211,106,.55); }
+.o-card.now { grid-column: 1 / -1; grid-template-columns: minmax(150px, 220px) 1fr; align-items: center; gap: 12px; }
+.o-card.now .btn { width: 100%; min-height: 54px; }
 details.party { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 details.party summary { cursor: pointer; color: var(--fg); font-weight: 600; }
 details.party[open] summary { margin-bottom: 10px; }
@@ -2493,6 +2495,7 @@ body.touch #buildBar.open .bb-card span::after, body.touch #buildBar.open .bb-ca
           <p class="o-sub">You're matched with whoever's searching. Nobody about? Bots step in.</p>
           <p class="ranked-line" id="rankedLine"></p>
           <div class="o-cards">
+            <div class="o-card now"><button class="btn" id="playNow" type="button">Play now</button><span>Into a squad if anyone's looking, or straight into the waves on your own</span></div>
             <div class="o-card"><button class="btn2" id="quick1" type="button" disabled>1v1 duel</button><span>One on one, rounds</span></div>
             <div class="o-card"><button class="btn2" id="quickPit" type="button" disabled>1v1 fight room</button><span>One on one in a tiny room, fast rounds</span></div>
             <div class="o-card"><button class="btn2" id="quick2" type="button" disabled>2v2 team deathmatch</button><span>Two teams of two</span></div>
