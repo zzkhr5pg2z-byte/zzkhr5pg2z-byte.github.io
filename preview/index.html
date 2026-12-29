@@ -1473,7 +1473,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .stage-cap.rare { --t: #5b8ed6; } .stage-cap.epic { --t: #a46ad8; } .stage-cap.legendary { --t: #f0b02a; } .stage-cap.common { --t: #b9b7a6; }
 .stage-cap .tier { font: 600 10px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--t); }
 .stage-cap b { font: 400 22px/1.1 var(--display); color: var(--fg); letter-spacing: .02em; }
-.racks { display: grid; gap: 10px; min-width: 0; }
+.racks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; } /* (its column the racks' width: sized to its widest child it ran out of the panel at 800 px wide: 29 Dec audit, tests/menusmall.js VIEWS=desk:800x450) */
 .shop-tabs { position: sticky; top: 0; z-index: 2; backdrop-filter: blur(6px); background: rgba(18,20,17,.85); }
 .shop-sec { display: grid; gap: 10px; min-width: 0; }
 .shop-sec[hidden] { display: none; }
@@ -1486,6 +1486,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 /* phones: the soldier in view while you pick (a thing tried on showed only after scrolling back up). On its side, he
    stands beside the racks, the screen's height; upright, he sticks to the top, smaller, the racks scrolling under him */
 @media (max-width: 760px) and (orientation: portrait) { .armoury { grid-template-columns: 1fr; } .stage { z-index: 3; background: #11130f; padding-bottom: 6px; } #lockerView { height: min(32vh, 250px); } .stage-cap { padding: 5px 8px; } .stage-cap b { font-size: 17px; } #panel-shop .shop-tabs { position: static; } }
+@media (min-width: 761px) and (max-width: 900px) { .armoury { grid-template-columns: minmax(160px, 34%) minmax(0, 1fr); gap: 12px; } } /* (a small window: the soldier's column as on a phone on its side, so the racks keep room) */
 @media (max-width: 760px) and (orientation: landscape) { .armoury { grid-template-columns: minmax(160px, 34%) minmax(0, 1fr); gap: 12px; } #lockerView { height: max(170px, calc(100vh - 150px)); } .stage-cap { padding: 5px 8px; } .stage-cap b { font-size: 16px; } }
 /* what you bought, opened like a supply drop (src/reveal.js) */
 #reveal { position: fixed; inset: 0; z-index: 70; cursor: pointer; overscroll-behavior: contain; touch-action: none; --t: #c9c6b4;
