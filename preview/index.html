@@ -103,6 +103,15 @@ input[type=text], input:not([type]), textarea { -webkit-user-select: text; user-
 /* (28 Dec, the user: "the small white icon ... sits right over the /120 and /72 reserve ammo digits": a browser's or a
    host's own button in the window's corner. On a computer the gun's block sits up and in from the corner, clear of one) */
 body:not(.touch) .br { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); right: calc(34px + env(safe-area-inset-right, 0px)); }
+/* (a screen wider than 22:9 - a 32:9 monitor in full screen - keeps the blocks against the sides inside a 21:9 area in
+   the middle: the health and the rounds were 2,500 px from the crosshair. The markers and arrows over the world still
+   use the whole screen. A 21:9 screen is as it was. 29 Dec audit, tests/widehud.js) */
+@media (min-aspect-ratio: 22/9) {
+  body:not(.touch) #hud { --hx: calc(50vw - 116.667vh); }
+  body:not(.touch) #hud .tl, body:not(.touch) #hud .bl, body:not(.touch) #radio { left: calc(16px + var(--hx)); }
+  body:not(.touch) #hud .tr, body:not(.touch) #feed { right: calc(16px + var(--hx)); }
+  body:not(.touch) #hud .br { right: calc(34px + var(--hx)); }
+}
 .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .big { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
 .small { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
