@@ -1739,6 +1739,7 @@ body.touch #perkPick { background: rgba(10,12,9,.94); }
 body.touch:has(#ckCard:not([hidden])) :is(#hud, #banner, #touch .tbtn, #stick, #touchHint, #radio) { visibility: hidden; }
 @media (max-height: 420px) { .ck-in { padding: 12px 16px; } #ckT { font-size: 26px; } .ck-sub { margin-bottom: 10px; } .ck-acts { grid-template-columns: 1fr 1fr; } }
 body.touch:has(#perkPick:not([hidden])) :is(#hud, #banner, #touch .tbtn, #stick, #touchHint) { visibility: hidden; }
+body:has(#perkPick:not([hidden])) #keysHint { visibility: hidden; } /* (the first games' keys hint showed through round LATER on a computer: 29 Dec audit) */
 body.touch .pp-later { min-width: min(240px, 70%); padding-block: 11px; }
 /* (a phone upright: the cards one above the other, the icon beside the words) */
 @media (max-width: 560px) {
