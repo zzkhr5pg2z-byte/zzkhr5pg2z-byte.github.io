@@ -108,10 +108,19 @@ body:not(.touch) .br { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); ri
    use the whole screen. A 21:9 screen is as it was. 29 Dec audit, tests/widehud.js) */
 @media (min-aspect-ratio: 22/9) {
   body:not(.touch) #hud { --hx: calc(50vw - 116.667vh); }
-  body:not(.touch) #hud .tl, body:not(.touch) #hud .bl, body:not(.touch) #radio { left: calc(16px + var(--hx)); }
-  body:not(.touch) #hud .tr, body:not(.touch) #feed { right: calc(16px + var(--hx)); }
-  body:not(.touch) #hud .br { right: calc(34px + var(--hx)); }
+  body:not(.touch) #hud .tl, body:not(.touch) #hud .bl, body:not(.touch) #radio { left: calc((16px + var(--hx)) / var(--hz, 1)); }
+  body:not(.touch) #hud .tr, body:not(.touch) #feed { right: calc((16px + var(--hx)) / var(--hz, 1)); }
+  body:not(.touch) #hud .br { right: calc((34px + var(--hx)) / var(--hz, 1)); }
 }
+/* A small window on a computer (CrazyGames' frame on a laptop, a laptop at 125-150%): the HUD was laid out for 720 px or
+   more of height, and at 420-450 the stats ran into the health, the feed onto the kit and the ammo, the kit row into the
+   ammo. Its blocks a size or two down (`--hz`, zoom; the wide rule above keeps its offset by dividing by it).
+   29 Dec audit, tests/uiaudit.js VIEWS=desk:WxH, tests/smallwin.js */
+@media (max-height: 640px), (max-width: 1000px) { body:not(.touch) { --hz: .82; } }
+@media (max-height: 500px), (max-width: 840px) { body:not(.touch) { --hz: .68; } }
+@media (max-height: 390px), (max-width: 680px) { body:not(.touch) { --hz: .56; } }
+body:not(.touch) :is(#hud > .corner, #feed, #items, #radio, #campBoss, #compass, #bossBar, #versus, #useBar, #medal, #prompt, #cook, #cmdBar, #cmdClock, #qcPick, #deathCard, #banner, #keysHint, #buildBar, #menuBtn) { zoom: var(--hz, 1); }
+body:not(.touch) #radio { top: max(46%, 350px); } /* (under the stats, which end about 337 px down: 46% of the window doesn't shrink with the zoom, the stats and these 350 px do; at 720 px tall it overlapped them by 6 px; the same as before from 761 px tall up) */
 .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .big { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
 .small { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
