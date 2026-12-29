@@ -796,8 +796,9 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .mm-panel[hidden] { display: none; }
 .mm-panel-in { max-width: 760px; display: grid; gap: 16px; }
 .mm-panel .tab { min-height: 0; }
-.mm-close { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: 40px; height: 40px; font-size: 18px; color: var(--fg); background: rgba(236,232,218,.06); border: 1px solid var(--line); cursor: pointer; }
+.mm-close { position: absolute; z-index: 4; top: max(14px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: 40px; height: 40px; font-size: 18px; color: var(--fg); background: rgba(236,232,218,.06); border: 1px solid var(--line); cursor: pointer; }
 .mm-close:hover, .mm-close:focus-visible { background: rgba(236,232,218,.14); outline: none; }
+/* (z 4: over the armoury's sticky soldier, z 3 on an upright phone - on an iPhone SE it sat over the ✕'s lower part, and a tap there turned him instead of closing: tests/menusmall.js) */
 @keyframes mmIn { from { opacity: 0; transform: translateX(28px); } }
 @media (prefers-reduced-motion: reduce) { .mm-smoke, .mm-panel, .mm-beams i { animation: none; } }
 /* (a phone, or any narrow screen: the side bar runs across the top, the picture behind it, a panel over the lot) */
