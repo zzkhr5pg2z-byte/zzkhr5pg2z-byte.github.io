@@ -584,6 +584,11 @@ body.touch #slots { display: none; }
   body.touch .feed-item.fcard { grid-template-columns: 18px auto; column-gap: 7px; padding: 2px 12px 2px 5px; }
   body.touch .fc-ico { width: 18px; height: 18px; } body.touch .fc-ico svg { width: 12px; height: 12px; }
   body.touch .fc-body { display: flex; align-items: baseline; gap: 7px; }
+  /* (what it paid keeps its room and a long title gives way with a …: a daily order's name put the pay off the screen's
+     edge. 29 Dec audit, tests/bignum.js) */
+  body.touch .feed-item.fcard { grid-template-columns: 18px minmax(0, 1fr); }
+  body.touch .fc-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.touch .fc-val { flex: none; }
   body.touch .fc-val em { font-size: 15px; }
   body.touch .fc-row { display: none; }
   /* the wave's banner just under the stats, on the left clear of the map and the pause button: the wave's name alone
@@ -1065,6 +1070,13 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 #over .db-stats { width: min(780px, 100%); }
 #over .db-stats > div { position: relative; text-align: center; padding: 10px 10px 12px; background: linear-gradient(180deg, rgba(236,232,218,.08), rgba(236,232,218,.02)); border: 1px solid var(--line); border-top: 2px solid var(--amber); }
 #over .db-stats .big { font-size: clamp(28px, 4.4vw, 44px); font-variant-numeric: tabular-nums; }
+/* (a long figure - a score in the millions - fits its tile: its length, --n from main.js debriefIn, caps the size by the
+   tile's width. 98,765,432 ran 84 px out of its tile on a computer and was cut off on an iPhone SE. 29 Dec audit,
+   tests/bignum.js) */
+@supports (width: 1cqi) {
+  #over .db-stats > div { container-type: inline-size; }
+  #over .db-stats .big { font-size: min(clamp(28px, 4.4vw, 44px), calc(100cqi / (var(--n, 4) * .66))); }
+}
 #over.db-in .db-stats > div { animation: dbUp .45s ease-out both; }
 #over.db-in .db-stats > div:nth-child(1) { animation-delay: .3s; } #over.db-in .db-stats > div:nth-child(2) { animation-delay: .48s; }
 #over.db-in .db-stats > div:nth-child(3) { animation-delay: .66s; } #over.db-in .db-stats > div:nth-child(4) { animation-delay: .84s; }
@@ -3129,7 +3141,7 @@ body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidde
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=8e77ec56df"></script>
+<script src="game.js?v=67dd24e905"></script>
 
 </body>
 </html>
