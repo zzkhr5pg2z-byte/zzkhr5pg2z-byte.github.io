@@ -815,7 +815,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 @media (prefers-reduced-motion: reduce) { .mm-smoke, .mm-panel, .mm-beams i { animation: none; } }
 /* (a phone, or any narrow screen: the side bar runs across the top, the picture behind it, a panel over the lot) */
 @media (max-width: 760px) {
-  .mm-side { width: 100%; right: 0; border-right: 0; background: linear-gradient(180deg, rgba(34,36,35,.94) 0%, rgba(34,36,35,.7) 100%); }
+  .mm-side { width: 100%; right: 0; border-right: 0; padding-right: max(24px, env(safe-area-inset-right, 0px)); background: linear-gradient(180deg, rgba(34,36,35,.94) 0%, rgba(34,36,35,.7) 100%); } /* (full width: the notch's side, on a phone on its side) */
   .mm-title, .mm-home, .mm-logo { display: none; }
   /* (Have your say moves into the side bar here, under the sections: voiceHome() in main.js; the side bar scrolls) */
   .mm-side .mm-voice { flex: none; margin: 4px 0 0; padding: 10px 12px; background: rgba(18,20,19,.82); }
@@ -824,7 +824,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
   .tabs.mm-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
   .mm-go, .mm-item, .tabs.mm-nav button { text-align: left; font-size: 19px; }
   .mm-go { font-size: 26px; }
-  .mm-panel { left: 0; background: rgba(16,18,17,.97); } /* (full width over the menu: at .8 the Deploy button and the items read through the Mission settings) */
+  .mm-panel { left: 0; padding-left: max(28px, env(safe-area-inset-left, 0px)); background: rgba(16,18,17,.97); } /* (full width over the menu: at .8 the Deploy button and the items read through the Mission settings) */
 }
 /* (a laptop's 768 or 720 lines: after a game the best line and the streak button pushed the logo half off the bottom -
    the items and the logo go by the height as well as the width) */
