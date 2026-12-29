@@ -606,6 +606,8 @@ body.touch #slots { display: none; }
 
 /* menus */
 .overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; overflow-y: auto; overscroll-behavior: contain; background: rgba(12,13,11,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); padding-block: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); user-select: text; -webkit-user-select: text; }
+/* (the graphics lost: over everything, the end screen and pause included - main.js `gfxLost`) */
+#gfxLost { z-index: 60; }
 .card { width: 100%; max-width: 680px; background: var(--plate); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
 .card::before { content: ""; display: block; height: 8px; background: repeating-linear-gradient(-45deg, var(--amber) 0 12px, #15160f 12px 24px); }
 .card-in { padding: 24px clamp(18px, 5vw, 32px) 28px; display: grid; gap: 18px; }
@@ -2958,6 +2960,15 @@ body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidde
     <h2>Ready to <em>deploy</em></h2>
     <p class="lede">Robots come in waves from the edges of the base. Clear each wave, grab green crates for ammo, and keep moving.</p>
     <div class="actions"><button class="btn" id="tutDeploy" type="button">Deploy</button><button class="btn2" id="tutStay" type="button">Stay in the range</button></div>
+  </div></div>
+</section>
+<section class="overlay" id="gfxLost" role="alertdialog" aria-labelledby="gfxLostT" aria-describedby="gfxLostSub" hidden>
+  <div class="card ask"><div class="card-in">
+    <p class="eyebrow">Graphics reset</p>
+    <h2 id="gfxLostT">The 3D view <em>stopped</em></h2>
+    <p class="lede" id="gfxLostSub">Your device took the game's graphics away. It does that when it's short of memory or the game was in the background. Reload to carry on.</p>
+    <p class="lede" id="gfxLostRun" hidden></p>
+    <div class="actions"><button class="btn" id="gfxReload" type="button">Reload</button></div>
   </div></div>
 </section>
 <section class="overlay" id="gfxAsk" hidden>
