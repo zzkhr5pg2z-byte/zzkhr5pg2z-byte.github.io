@@ -2418,6 +2418,11 @@ body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidde
 @media (max-height: 330px) { #hudTitle { font-size: 13px; } #hudBar { font-size: 12px; } }
 #gfxToast { border: 2px solid rgba(38,42,27,.95); border-radius: 3px; font: 600 13px/1.45 var(--body); letter-spacing: .02em; color: #f2eee2;
   background: var(--fk-steel), rgba(59,66,41,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -3px 0 var(--fk-orange), 0 6px 18px rgba(0,0,0,.45); }
+/* Keyboard focus you can see (29 Dec audit, tests/focuskeys.js): these take the outline off and show focus as they show
+   hover or being picked, so Tab onto the picked tab, the Mission panel's close, Deploy, the season's card, the picked
+   graphics level and the like changed nothing. A sand ring, set off from it, as the browser's own is on the rest. */
+body :is(.tabs.mm-nav button, .mm-item, .mm-close, .mm-go, .mm-season, .mm-streak, .mm-rival, .gfx button, .vc-opt, .vc-ideabtn, .ob-acts button, .dd-btn, .cp-m, .pp-card):focus-visible { outline: 2px solid #efe3bf; outline-offset: 2px; }
+#campBox .cp-m:focus-visible { outline-color: var(--fk-ink, #2a2419); } /* (on paper) */
 </style>
 
 <canvas id="view" aria-label="3D view of the base"></canvas>
@@ -3141,7 +3146,7 @@ body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidde
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=67dd24e905"></script>
+<script src="game.js?v=c411425aa4"></script>
 
 </body>
 </html>
