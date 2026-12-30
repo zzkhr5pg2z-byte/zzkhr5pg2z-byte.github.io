@@ -1301,7 +1301,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 @media (orientation: portrait) { body.touch #radio { top: calc(210px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); max-width: none; padding: 6px 10px 6px 6px; } body.touch #radio .rd-face { width: 40px; height: 40px; } body.touch #radio #rdSay { font-size: 13px; } }
 /* (a short phone upright, an iPhone SE: three lines of it reached down onto the health and the gun's name, the screens
    audit; a smaller face and words, a little higher) */
-@media (orientation: portrait) and (max-height: 600px) { body.touch #radio { top: calc(200px + env(safe-area-inset-top, 0px)); padding: 3px 8px 3px 4px; gap: 7px; } body.touch #radio .rd-txt { gap: 1px; } body.touch #radio .rd-face { width: 32px; height: 32px; } body.touch #radio #rdSay { font-size: 12px; line-height: 1.2; } body.touch #hud #radio b { font-size: 10px; } body.touch #hud:has(#radio:not([hidden])) #feed { top: calc(176px + env(safe-area-inset-top, 0px)); } }
+@media (orientation: portrait) and (max-height: 600px) { body.touch #radio { top: calc(200px + env(safe-area-inset-top, 0px)); padding: 3px 8px 3px 4px; gap: 7px; } body.touch #radio .rd-txt { gap: 1px; } body.touch #radio .rd-face { width: 32px; height: 32px; } body.touch #radio #rdSay { font-size: 12px; line-height: 1.2; } body.touch #hud #radio b { font-size: 10px; } body.touch #hud:has(#radio:not([hidden])) #feed { top: calc(176px + env(safe-area-inset-top, 0px)); } body.touch #hud:has(#radio:not([hidden])) .corner.bl > .row { visibility: hidden; } } /* (and the HEALTH label and armour count hidden while it talks: a three-line message - 27 of the 125 lines - came down over them on an iPhone SE, 15 px; the bars stay. 30 Dec, tests/uiaudit.js mission-long) */
 /* the ranks list (#ranksBox) */
 .rk-card { width: min(580px, 100%); }
 .rk-title { margin: 0; font: 400 28px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; padding-right: 40px; }
@@ -3254,7 +3254,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=5823a4316d"></script>
+<script src="game.js?v=6fce7776e3"></script>
 
 </body>
 </html>
