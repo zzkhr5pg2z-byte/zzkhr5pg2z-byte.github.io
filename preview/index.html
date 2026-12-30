@@ -36,6 +36,10 @@
 }
 [hidden] { display: none !important; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+/* no pinch or double-tap zoom on a phone (scrolling as before): two fingers on a card or the menu zoomed the page to 5x,
+   and back in play every touch lands on the touch layer (touch-action: none), so it couldn't be pinched back out. The
+   viewport tag can't stop it: iOS ignores user-scalable. 30 Dec audit, tests/pinchzoom.js */
+html { touch-action: pan-x pan-y; }
 body { margin: 0; background: var(--night); color: var(--fg); font-family: var(--body); font-size: 15px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 /* (nothing on the page selects on a long press, but the text boxes - callsign, room and friend codes - still take typing on an iPhone) */
 input[type=text], input:not([type]), textarea { -webkit-user-select: text; user-select: text; }
