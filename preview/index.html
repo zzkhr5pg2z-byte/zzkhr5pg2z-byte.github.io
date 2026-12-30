@@ -2423,6 +2423,8 @@ body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidde
    graphics level and the like changed nothing. A sand ring, set off from it, as the browser's own is on the rest. */
 body :is(.tabs.mm-nav button, .mm-item, .mm-close, .mm-go, .mm-season, .mm-streak, .mm-rival, .gfx button, .vc-opt, .vc-ideabtn, .ob-acts button, .dd-btn, .cp-m, .pp-card):focus-visible { outline: 2px solid #efe3bf; outline-offset: 2px; }
 #campBox .cp-m:focus-visible { outline-color: var(--fk-ink, #2a2419); } /* (on paper) */
+/* (paused: the cards up in play put aside until it's back, main.js setState) */
+body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !important; }
 </style>
 
 <canvas id="view" aria-label="3D view of the base"></canvas>
@@ -3146,7 +3148,7 @@ body :is(.tabs.mm-nav button, .mm-item, .mm-close, .mm-go, .mm-season, .mm-strea
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=74a4c8a194"></script>
+<script src="game.js?v=f44af9fa90"></script>
 
 </body>
 </html>
