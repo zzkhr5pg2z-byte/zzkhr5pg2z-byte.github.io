@@ -2423,6 +2423,24 @@ body.hud-edit #touch #tMenu, body.hud-edit #touch #tSettings { visibility: hidde
    graphics level and the like changed nothing. A sand ring, set off from it, as the browser's own is on the rest. */
 body :is(.tabs.mm-nav button, .mm-item, .mm-close, .mm-go, .mm-season, .mm-streak, .mm-rival, .gfx button, .vc-opt, .vc-ideabtn, .ob-acts button, .dd-btn, .cp-m, .pp-card):focus-visible { outline: 2px solid #efe3bf; outline-offset: 2px; }
 #campBox .cp-m:focus-visible { outline-color: var(--fk-ink, #2a2419); } /* (on paper) */
+/* Reduced motion asked for by the device (29 Dec audit): what moves - slides, slams, spins, sweeps, expanding rings,
+   drift - is redefined here, where the last keyframes of a name win: entrances a plain fade at their own timing, loops
+   holding still (the lit or glowing ones that don't move are kept). The 3D view's own calm is main.js reduceMotion. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes dbSlam { from { opacity: 0; } } @keyframes dbRise { from { opacity: 0; } } @keyframes dbUp { from { opacity: 0; } }
+  @keyframes ppIn { from { opacity: 0; } } @keyframes prSlam { from { opacity: 0; } } @keyframes prUp { from { opacity: 0; } }
+  @keyframes prRays { from { opacity: 0; } } @keyframes prFlash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes prOld { 0% { opacity: 1; } 100% { opacity: 0; filter: grayscale(1) brightness(.5); } }
+  @keyframes mmIn { from { opacity: 0; } } @keyframes cardIn { from { opacity: 0; } } @keyframes cardPop { from { opacity: 0; } }
+  @keyframes medalIn { from { opacity: 0; } } @keyframes dcIn { from { opacity: 0; } } @keyframes feedIn { from { opacity: 0; } }
+  @keyframes rdIn { from { opacity: 0; } } @keyframes clStamp { from { opacity: 0; } } @keyframes ocStar { from { opacity: 0; } }
+  @keyframes inCard { from { opacity: 0; } } @keyframes inTitle { from { opacity: 0; } } @keyframes inTick { from { opacity: 0; } 30% { opacity: 1; } }
+  @keyframes inBar { from, to { transform: scaleY(1); } }
+  @keyframes prSpin { } @keyframes thSwipe { } @keyframes shine { } @keyframes cardShine { }
+  @keyframes mkPulse { } @keyframes thPulse { } @keyframes playPulse { } @keyframes fkPulse { }
+  @keyframes lastPulse { from, to { transform: rotate(45deg); } }
+  @keyframes mmDrift { from, to { transform: scale(1.08); } }
+}
 /* (paused: the cards up in play put aside until it's back, main.js setState) */
 body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !important; }
 </style>
