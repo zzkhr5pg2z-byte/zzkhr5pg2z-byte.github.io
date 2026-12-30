@@ -539,6 +539,15 @@ body.touch #slots { display: none; }
      left of the health's too, min(85px, 12vw) its half) */
   body.touch #hud:has(#radio:not([hidden])) #feed { left: calc(16px + min(300px, 40vw, calc(50vw - min(85px, 12vw) - 28px)) + 10px + env(safe-area-inset-left, 0px)); right: calc(170px + env(safe-area-inset-right, 0px)); }
   body.touch .feed-item { font-size: 11px; padding: 2px 7px; text-align: center; }
+  /* (two lines at most, cut with …: the middle column is about 140 px on a small phone, and a long line - the host's
+     code, a mission's - ran to six lines down past the crosshair and over the stick, the online screens audit) */
+  /* (the friends' rows under the score short of the middle column, 22vw: at their 150 px a row's bar ran under the feed
+     on a small phone, the online screens audit; a long name cut with …, the code's row on two lines) */
+  body.touch #mateBox { min-width: 0; width: calc(22vw - 26px - env(safe-area-inset-left, 0px)); }
+  body.touch #mateBox .mlbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.touch #mateBox .bar { width: auto; } /* (not every bar's min(230px, 40vw)) */
+  body.touch #mateBox .mwait .mlbl { white-space: normal; }
+  body.touch .feed-item:not(.kl, .fcard) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   /* (the banner in the compass's band, its title and line on one row, between the numbers and the map, the compass
      stepping aside while it's up: lower down it sat on the health for its 2.8 s - a step's, a pick-up's, a boss's) */
   /* (the title whole - the stats say the wave, so not its "Wave N · " - and the line cut short if there's no room) */
@@ -918,6 +927,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
    the middle, so it had half the screen to fit in, and nothing in it could shrink. 29 Dec long names audit,
    tests/longnames.js) */
 .in-side, .in-pl > div { min-width: 0; }
+.in-pl b { padding-block: .06em .26em; margin-block: -.06em -.26em; } /* (room inside its clip for the font's tops and tails, the online screens audit) */
 .in-pl > span { flex: none; }
 .in-pl small { overflow: hidden; text-overflow: ellipsis; } .clan { font-style: normal; }
 /* (where room is short a phone leaves a clan tag out and keeps the name: main.js clanSplit) */
@@ -1624,6 +1634,13 @@ body.cmdr #bossBar { display: none; }
    tests/longcards.js) */
 #versus { max-width: calc(100vw - 24px); box-sizing: border-box; }
 #versus .vs, #versus .sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* (room inside the clip for the display font's tops and tails, as the banner's: its line-height is 1, so the clip that
+   makes the … cut them - the online screens audit) */
+#versus .vs { padding-block: .08em .34em; margin-block: -.08em -.34em; }
+/* (a phone in co-op leaves the line out - "Co-op with … · code …" sat on the goal line and the map upright, on the
+   health on its side, the online screens audit: the teammates' rows say who's with you, the start's banner and feed
+   the code, and the pause card's note has it after) */
+body.touch #hud:not(.pvp) #versus { display: none; }
 body.touch #hud.pvp #versus { left: calc(16px + env(safe-area-inset-left, 0px)); transform: none; justify-items: start; text-align: left; }
 @media (orientation: landscape) {
   body.touch #versus { max-width: calc(100vw - 2 * (72px + var(--mm, 86px) + env(safe-area-inset-right, 0px))); }
@@ -1643,6 +1660,9 @@ body.touch #hud.pvp #versus { left: calc(16px + env(safe-area-inset-left, 0px));
 #mateBox.many { gap: 2px; }
 #mateBox.many .mrow { grid-template-columns: 1fr 54px; align-items: center; gap: 6px; }
 #mateBox.many .mlbl { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* (a phone host's code while nobody's joined yet, in the friends' place: the line along the top that had it is left out
+   on a phone, main.js) */
+#mateBox .mwait .mlbl { color: #f2eee2; max-width: min(240px, calc(100vw - 60px - var(--mm, 86px))); }
 #downFx { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at center, rgba(60,0,0,.15) 30%, rgba(80,0,0,.75) 100%); }
 #downLbl { position: fixed; left: 0; right: 0; top: 40%; z-index: 3; text-align: center; display: grid; gap: 6px; pointer-events: none; }
 #downLbl b { font-family: var(--display); font-weight: 400; font-size: 42px; color: var(--danger); }
@@ -1827,7 +1847,7 @@ body.touch .pp-later { min-width: min(240px, 70%); padding-block: 11px; }
    sides of a phone, and an unbreakable name pushed its table out of the plate: now the name column takes what's left
    and the name gives way with …, its badge, "(you)" and icons kept (main.js whoCell). tests/longcards.js) */
 #deathCard { max-width: calc(100vw - 24px); box-sizing: border-box; }
-#dcName { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dcName { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: .08em .3em; margin-block: -.08em -.3em; }
 #board { box-sizing: border-box; max-width: calc(100vw - 16px); }
 #board td:first-child { width: 100%; max-width: 0; }
 #board th, #board td:not(:first-child) { white-space: nowrap; }
@@ -3234,7 +3254,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=c4ea6d6450"></script>
+<script src="game.js?v=205373ac32"></script>
 
 </body>
 </html>
