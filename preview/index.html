@@ -2444,6 +2444,15 @@ body :is(.tabs.mm-nav button, .mm-item, .mm-close, .mm-go, .mm-season, .mm-strea
 }
 /* (paused: the cards up in play put aside until it's back, main.js setState) */
 body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !important; }
+/* 3D graphics that won't start (29 Dec audit, tests/nogl.js): a card in the loading bar's place, not a line under a
+   bar stuck at 0% with tips going round as if it were still loading */
+#loading.failed :is(.load-bar, .ld-row, .ld-tip, .ld-brief) { display: none; }
+.ld-fail { margin-top: 14px; max-width: 520px; padding: 14px 16px 16px; color: var(--fk-sand); background: var(--fk-steel), var(--fk-olive3); border-top: 3px solid var(--fk-orange); box-shadow: 0 6px 20px rgba(0,0,0,.5); font: 500 14px/1.45 Barlow, system-ui, sans-serif; }
+.ld-fail[hidden] { display: none; }
+.ld-fail-h { margin: 0 0 6px; font: 400 22px/1.1 var(--display); color: #ffb070; letter-spacing: .02em; }
+.ld-fail p { margin: 0 0 8px; } .ld-fail ul { margin: 0 0 12px; padding-left: 18px; } .ld-fail li { margin: 3px 0; }
+.ld-fail .btn { min-width: 160px; }
+@media (max-height: 500px) { #loading.failed .ld-logo { display: none; } .ld-fail { margin-top: 0; padding: 10px 12px 12px; font-size: 13px; line-height: 1.35; } .ld-fail-h { font-size: 19px; } .ld-fail ul { margin-bottom: 8px; } }
 </style>
 
 <canvas id="view" aria-label="3D view of the base"></canvas>
@@ -2463,6 +2472,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
     <div class="load-bar"><div id="loadFill"></div></div>
     <div class="ld-row"><span id="loadLabel">Loading</span><span id="loadPct">0%</span></div>
     <p class="ld-line ld-tip" id="ldTipRow"><b>Tip</b><span id="ldTip">Head and visor shots do double damage.</span></p>
+    <div class="ld-fail" id="ldFail" role="alert" hidden><p class="ld-fail-h">3D graphics are switched off</p><p>This browser couldn't start 3D graphics (WebGL), which the game needs to run.</p><ul><li>Turn on graphics acceleration (hardware acceleration) in the browser's settings, then restart the browser.</li><li>Or play in a recent Chrome, Edge, Firefox or Safari.</li></ul><button class="btn" id="ldRetry" type="button">Try again</button></div>
   </div>
 </div>
 <script>
@@ -3167,7 +3177,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=e8823e36d3"></script>
+<script src="game.js?v=1c40edb26d"></script>
 
 </body>
 </html>
