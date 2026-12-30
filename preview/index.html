@@ -907,6 +907,20 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
 .in-more { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 0 12px; }
 .in-vs > i { font: 400 clamp(28px, 4vw, 44px)/1 var(--display); font-style: normal; color: var(--amber); text-shadow: 0 0 18px rgba(240,168,48,.55); }
 @media (max-height: 500px) { .in-vs { top: calc(9vh + 6px); } .in-pl { padding: 3px 8px; } .in-pl .rank-badge { width: 26px; height: 29px; } }
+/* (a narrow phone upright: the two sides share the width and a long name or rank gives way with … - on an iPhone SE the
+   other side ran off the screen's right edge, its names and ranks cut to "[W" and "CHI": the line-up was centred from
+   the middle, so it had half the screen to fit in, and nothing in it could shrink. 29 Dec long names audit,
+   tests/longnames.js) */
+.in-side, .in-pl > div { min-width: 0; }
+.in-pl > span { flex: none; }
+.in-pl small { overflow: hidden; text-overflow: ellipsis; } .in-clan { font-style: normal; }
+@media (max-width: 560px) {
+  .in-clan { display: none; }
+  .in-vs { left: 12px; right: 12px; transform: none; max-width: none; justify-content: center; gap: 8px; }
+  .in-side { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); }
+  .in-pl { max-width: 100%; box-sizing: border-box; padding: 4px 8px; gap: 6px; }
+  .in-pl .rank-badge { width: 26px; height: 29px; } .in-pl b { font-size: 15px; } .in-pl small { letter-spacing: .06em; }
+}
 /* Promoted (the user: ranking up should feel special): over the end screen, the old badge out, the new one slammed in
    with light behind it, the rank's name, what it brought; Continue (or any key) to the debrief */
 #promo, #streak { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden auto; background: radial-gradient(ellipse at 50% 42%, rgba(70,48,10,.72), rgba(4,5,4,.94) 62%); animation: prIn .35s ease-out; overscroll-behavior: contain; }
@@ -3177,7 +3191,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=54bd9e6568"></script>
+<script src="game.js?v=913272610f"></script>
 
 </body>
 </html>
