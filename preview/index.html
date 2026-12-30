@@ -297,6 +297,12 @@ body.cmdr #cmdBar ~ * { cursor: default; }
 .feed-item.kl.mine { border-color: var(--amber); background: rgba(60,44,14,.72); }
 .feed-item.kl.died { border-color: #8fb4e6; }
 .feed-item.kl b.you { color: var(--amber); }
+/* (one line whatever the names: a name gives way with … and the gun and "You" always show - on a phone on its side the
+   widest name wrapped the line onto two, down to the crosshair, and upright the gun and victim were cut off. 29 Dec,
+   tests/longcards.js) */
+.feed-item.kl { max-width: 100%; box-sizing: border-box; min-width: 0; white-space: nowrap; }
+.feed-item.kl b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed-item.kl em, .feed-item.kl b.you { flex: none; }
 /* the death card: who got you, with what, from how far, and how long till you're back */
 #deathCard { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); min-width: 240px; padding: 12px 18px 14px; display: grid; justify-items: center; gap: 3px; background: rgba(14,16,13,.82); border: 1px solid var(--line); border-top: 3px solid #8fb4e6; pointer-events: none; animation: dcIn .25s ease-out; }
 @keyframes dcIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -913,9 +919,11 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--fg); background: v
    tests/longnames.js) */
 .in-side, .in-pl > div { min-width: 0; }
 .in-pl > span { flex: none; }
-.in-pl small { overflow: hidden; text-overflow: ellipsis; } .in-clan { font-style: normal; }
+.in-pl small { overflow: hidden; text-overflow: ellipsis; } .clan { font-style: normal; }
+/* (where room is short a phone leaves a clan tag out and keeps the name: main.js clanSplit) */
+body.touch .feed-item.kl .clan { display: none; }
 @media (max-width: 560px) {
-  .in-clan { display: none; }
+  :is(.in-pl, #dcName, #board) .clan { display: none; }
   .in-vs { left: 12px; right: 12px; transform: none; max-width: none; justify-content: center; gap: 8px; }
   .in-side { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); }
   .in-pl { max-width: 100%; box-sizing: border-box; padding: 4px 8px; gap: 6px; }
@@ -1607,6 +1615,25 @@ body.cmdr #bossBar { display: none; }
 #versus .vs { font-family: var(--display); font-size: 30px; line-height: 1; white-space: nowrap; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
 #versus .vs b { font-weight: 400; color: var(--amber); }
 #versus .sub { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-shadow: 0 1px 2px #000; }
+/* (PvP's score line, "You 1 : 0 <name>", 29 Dec long names audit: it never wrapped and nothing held it in, so the widest
+   name ran it off both sides of any phone, and upright even a short one ran into the map (it was centred under the
+   compass, between the map and the left edge; on its side it sat on the health). Now the name gives way with …, and in
+   PvP on a phone the line sits at the top left, where the wave stats are outside PvP (hidden in it): upright up to the
+   map (--mm its size, main.js resize), on its side under the banner's band and up to the health in the middle
+   (min(85px, 12vw) its half). In co-op, its sub line alone, it stays left of the pause button on its side.
+   tests/longcards.js) */
+#versus { max-width: calc(100vw - 24px); box-sizing: border-box; }
+#versus .vs, #versus .sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+body.touch #hud.pvp #versus { left: calc(16px + env(safe-area-inset-left, 0px)); transform: none; justify-items: start; text-align: left; }
+@media (orientation: landscape) {
+  body.touch #versus { max-width: calc(100vw - 2 * (72px + var(--mm, 86px) + env(safe-area-inset-right, 0px))); }
+  body.touch #hud.pvp #versus { top: calc(40px + env(safe-area-inset-top, 0px)); max-width: calc(50vw - min(85px, 12vw) - 28px - env(safe-area-inset-left, 0px)); }
+  body.touch #hud.pvp #versus .vs { font-size: 20px; }
+}
+@media (orientation: portrait) {
+  body.touch #hud.pvp #versus { max-width: calc(100vw - 44px - var(--mm, 86px) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+  body.touch #hud.pvp #versus .vs { font-size: 22px; }
+}
 #count { position: fixed; left: 0; right: 0; top: 34%; z-index: 3; text-align: center; font-family: var(--display); font-size: clamp(60px, 14vw, 120px); color: var(--fg); text-shadow: 0 4px 0 rgba(0,0,0,.6); pointer-events: none; }
 #mateBox { margin-top: 10px; display: grid; gap: 3px; min-width: 150px; }
 #mateBox .mrow { display: grid; gap: 3px; }
@@ -1795,6 +1822,22 @@ body.touch .pp-later { min-width: min(240px, 70%); padding-block: 11px; }
 .perk-row .note { margin: 0; }
 .tact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
 #deathCard .dc-tact { margin-top: 4px; font: 600 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* (long names, 29 Dec: the death card grew to its name - 588 px with the widest on any phone, off both sides - so now it's
+   the screen's width at most and the name gives way with …; the scoreboard was sized without its padding, 4 px past both
+   sides of a phone, and an unbreakable name pushed its table out of the plate: now the name column takes what's left
+   and the name gives way with …, its badge, "(you)" and icons kept (main.js whoCell). tests/longcards.js) */
+#deathCard { max-width: calc(100vw - 24px); box-sizing: border-box; }
+#dcName { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#board { box-sizing: border-box; max-width: calc(100vw - 16px); }
+#board td:first-child { width: 100%; max-width: 0; }
+#board th, #board td:not(:first-child) { white-space: nowrap; }
+#board .bd-who { display: flex; align-items: center; min-width: 0; }
+#board .bd-who > * { flex: none; }
+#board .bd-who > .bd-n { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#board .bd-t { white-space: pre; }
+/* (on a phone, while the death card's up, the buttons that do nothing then step aside: on an iPhone upright they covered
+   its lower lines, whatever the name. TACT stays, the card asks you to tap it; so do pause and the settings) */
+body.touch:has(#deathCard:not([hidden])) :is(#stick, .tbtn:not(#tTact, #tMenu, #tSettings)) { visibility: hidden; }
 /* ---- the field kit look (the user, 25 Dec: other AI-made games' menus look the same as ours): army-issue gear in
    place of see-through dark panels with a thin coloured line down the left and tiny wide-spaced capitals. Painted
    steel plates (olive, a grain and worn paint, rivets at the corners), stencilled headings, labels on embossed label
@@ -3191,7 +3234,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=913272610f"></script>
+<script src="game.js?v=c4ea6d6450"></script>
 
 </body>
 </html>
