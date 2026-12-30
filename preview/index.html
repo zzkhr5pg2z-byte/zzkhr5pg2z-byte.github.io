@@ -40,6 +40,10 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
    and back in play every touch lands on the touch layer (touch-action: none), so it couldn't be pinched back out. The
    viewport tag can't stop it: iOS ignores user-scalable. 30 Dec audit, tests/pinchzoom.js */
 html { touch-action: pan-x pan-y; }
+/* a phone with its browser's page zoom up (Chrome's or Safari's text size): the buttons and the HUD's blocks placed by
+   the page scaled back by what's missing, so the screen's as it was made (main.js resize sets --tz; never the stick,
+   the markers or anything else the game places from touches or the view). 30 Dec audit, tests/pagezoom.js */
+body.touch #touch .tbtn, body.touch #hud > :is(.corner, #feed, #radio, #prompt, #campBoss, #compass, #medal, #useBar, #cook, #deathCard, #versus, #bossBar), body.touch #banner { zoom: var(--tz, 1); }
 /* (what's left of the screen is worked out from 100dvh, after the same from 100vh for a browser without it: in Safari
    and Chrome on a phone 100vh is the height with the toolbars gone, and the campaign's list on an iPhone ran 20 px
    under Safari's bottom bar with its clip cut off at the top. 30 Dec audit, tests/safaribar.js) */
@@ -3270,7 +3274,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=746f568a6b"></script>
+<script src="game.js?v=045451d402"></script>
 
 </body>
 </html>
