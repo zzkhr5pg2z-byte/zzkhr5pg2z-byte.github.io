@@ -210,7 +210,7 @@ body.touch.bb-up #feed { display: none; }
 .bb-card b { font: 600 12px/1.2 var(--body); }
 .bb-card span { font: 600 11px/1 var(--mono); color: var(--amber); }
 .bb-card span::after { content: " supplies"; color: var(--muted); font-weight: 500; }
-.bb-card i { grid-column: 2; font: 500 10px/1 var(--mono); font-style: normal; color: var(--muted); justify-self: end; margin-top: -11px; }
+.bb-card i { grid-column: 2; font: 500 11px/1 var(--mono); font-style: normal; color: var(--muted); justify-self: end; margin-top: -11px; }
 .bb-card.on { border-color: var(--amber); background: rgba(240,168,48,.14); }
 .bb-card.off { opacity: .45; }
 .bb-card.deal { border-color: #58e07a; } .bb-card.deal span { color: #58e07a; } .bb-card.deal span::after { content: " · half price"; color: #58e07a; }
@@ -530,8 +530,8 @@ body.touch #slots { display: none; }
   /* (the middle column, between the numbers and the lean pair: the prompt, then the feed - under the prompt when
      there is one) */
   /* (from 124 px: at 116 a feed line or the prompt sat on the health's number, the screens audit) */
-  body.touch #prompt { top: calc(124px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); transform: none; white-space: normal; text-align: center; font-size: 11px; padding: 3px 8px; }
-  body.touch #feed { top: calc(124px + env(safe-area-inset-top, 0px)); left: 22vw; right: calc(304px + env(safe-area-inset-right, 0px)); justify-items: center; }
+  body.touch #prompt { top: calc(124px + env(safe-area-inset-top, 0px)); left: calc(22vw + env(safe-area-inset-left, 0px)); right: calc(304px + env(safe-area-inset-right, 0px)); transform: none; white-space: normal; text-align: center; font-size: 11px; padding: 3px 8px; }
+  body.touch #feed { top: calc(124px + env(safe-area-inset-top, 0px)); left: calc(22vw + env(safe-area-inset-left, 0px)); right: calc(304px + env(safe-area-inset-right, 0px)); justify-items: center; }
   body.touch #hud:has(#prompt:not([hidden])) #feed { top: calc(154px + env(safe-area-inset-top, 0px)); }
   body.touch #feed > :nth-child(n+3), body.touch #hud:has(#prompt:not([hidden])) #feed > :nth-child(n+2) { display: none; } /* (kept above the crosshair) */
   /* (while the radio talks - left of the health, its foot level with the feed - the feed moves right of it, out to the
@@ -1345,7 +1345,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .st-day { position: relative; display: grid; gap: 3px; justify-items: center; padding: 8px 2px 7px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 4px; font: 600 11px var(--mono); color: var(--muted); }
 .st-day b { font-weight: 600; letter-spacing: .04em; }
 .st-day span { font-size: 13px; color: var(--fg); }
-.st-day i { font-style: normal; font-size: 10px; color: #ffc46a; }
+.st-day i { font-style: normal; font-size: 11px; color: #ffc46a; }
 .st-day.mile { border-color: rgba(255,190,90,.55); }
 .st-day.done { background: rgba(255,160,60,.18); color: #ffd9a8; }
 .st-day.done::after { content: '✓'; position: absolute; top: 2px; right: 5px; font-size: 11px; color: #ffc46a; }
@@ -1354,7 +1354,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .st-next { margin: 2px 0 4px; max-width: 520px; color: var(--muted); }
 #stOk { margin-top: 6px; min-width: 200px; }
 #stTitle { animation-delay: .35s; } .st-card .pr-sub { animation-delay: .5s; } .st-card .pr-hint { animation-delay: .6s; }
-@media (max-width: 520px) { .st-day b { font-size: 9px; } .st-day span { font-size: 11px; } .st-day i { font-size: 8px; } .st-days { gap: 3px; } }
+@media (max-width: 520px) { .st-day { padding-inline: 1px; } .st-day b, .st-day i { font-size: 11px; letter-spacing: 0; } .st-day span { font-size: 11px; } .st-days { gap: 2px; width: calc(100vw - 24px); } } /* (11 px: at 9 and 8 the day and its credits were too small to read on a phone; the row a little wider and its gaps less to fit them. 30 Dec audit) */
 @media (max-height: 520px) { .st-flame svg { width: 66px; height: 80px; } .st-days { margin: 4px 0 0; } }
 .mm-world, .rec-world { display: flex; align-items: center; gap: 6px; font: 600 12px var(--mono); color: #cfe6fb; margin: 4px 0 0; }
 .mm-world[hidden], .rec-world[hidden] { display: none; }
@@ -1399,7 +1399,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .ss-r { display: flex; align-items: center; gap: 5px; min-width: 0; font: 500 11px var(--mono); color: var(--fg); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ss-r i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 .ss-r i.coin { width: 11px; height: 11px; }
-.ss-x { font: 500 10px var(--mono); color: var(--muted); }
+.ss-x { font: 500 11px var(--mono); color: var(--muted); } /* (11: words under 10.75 px are too small on a phone, 30 Dec audit) */
 .ss-bar2 { height: 3px; background: rgba(255,255,255,.12); border-radius: 2px; overflow: hidden; }
 .ss-bar2 i { display: block; height: 100%; }
 .ss-note { margin: 12px 0 0; }
@@ -2530,6 +2530,15 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 .ld-fail p { margin: 0 0 8px; } .ld-fail ul { margin: 0 0 12px; padding-left: 18px; } .ld-fail li { margin: 3px 0; }
 .ld-fail .btn { min-width: 160px; }
 @media (max-height: 500px) { #loading.failed .ld-logo { display: none; } .ld-fail { margin-top: 0; padding: 10px 12px 12px; font-size: 13px; line-height: 1.35; } .ld-fail-h { font-size: 19px; } .ld-fail ul { margin-bottom: 8px; } }
+/* ---- words big enough to read on a phone (30 Dec audit, tests/smalltext.js): words in capitals on tape or a button at
+   least 9.5 px as drawn, the rest at least 10.75. On its side the top-left block is drawn at 80% (`.tl` scale(.8)), so its
+   labels came out at 7.8 px, the streak's next reward at 8.8 and the goal line and robots left at 10.4; upright on an
+   iPhone SE the gun's name at 8.6 (`.br` at 72%) */
+/* (and the block no wider than ends 4 px short of the feed's column at 22% across, scaled: 26vw at 80% ran past it on an
+   iPhone SE, the streak's next reward into a feed line. The feed and the prompt start the notch's inset further right, as
+   the block does: on an iPhone on its side its 47 px put a long goal line into them) */
+@media (orientation: landscape) { body.touch #hud .tl .label { font-size: 12px; } body.touch #hud .tl .small, body.touch #hud #streakNext { font-size: 13.5px; } body.touch #hud .tl { max-width: min(26vw, calc(27.5vw - 25px)); } }
+@media (orientation: portrait) and (max-width: 360px) { body.touch #hud #gunName { font-size: 13.5px; } }
 </style>
 
 <canvas id="view" aria-label="3D view of the base"></canvas>
@@ -3254,7 +3263,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=6fce7776e3"></script>
+<script src="game.js?v=d4dc560d71"></script>
 
 </body>
 </html>
