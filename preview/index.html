@@ -1460,6 +1460,11 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .bd-orders { margin-top: 10px; }
 .bd-orders .note { margin: 4px 0 0; }
 #historyOver table tr:nth-child(n + 7) { display: none; }
+/* (on a narrow phone the table was wider than the report - 306 px in an iPhone SE's 260 - and opening it pushed the end
+   screen sideways, its Time column off the edge: under 420 px wide no accuracy column and a size smaller, and whatever
+   is still too wide scrolls in its own box, never the screen. 31 Dec audit, tests/recentgames.js) */
+#historyOver { max-width: 100%; overflow-x: auto; }
+@media (max-width: 420px) { .history table { font-size: 11px; } .history th, .history td { padding-right: 6px; } .history th:nth-child(6), .history td:nth-child(6) { display: none; } }
 /* online */
 .online { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .online h2 { font-size: 26px; }
@@ -3279,7 +3284,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=693cc27308"></script>
+<script src="game.js?v=eb0718719d"></script>
 
 </body>
 </html>
