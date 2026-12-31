@@ -278,13 +278,17 @@ body.touch .bb-card { min-width: 0; padding: 5px 6px; }
 body.touch .bb-card span::after { content: ""; }
 @media (max-width: 700px) { .bb-row { flex-wrap: wrap; } .bb-card { min-width: 0; flex: 1 1 30%; } }
 /* Robot Commander: the commander's orders at the bottom; the defenders' clock at the top */
-#cmdBar { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: grid; gap: 6px; padding: 8px 10px 9px; background: rgba(14,16,13,.86); border: 1px solid var(--line); border-top: 3px solid #ff7a3d; pointer-events: auto; max-width: calc(100vw - 24px); }
+#cmdBar { position: fixed; z-index: 5; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: grid; gap: 6px; padding: 8px 10px 9px; background: rgba(14,16,13,.86); border: 1px solid var(--line); border-top: 3px solid #ff7a3d; pointer-events: auto; max-width: calc(100vw - 24px); }
 #cmdBar .bb-top b { color: #ff9a6a; }
 #cmdRow .bb-card span::after { content: " points"; }
 .cmd-meter { height: 5px; background: var(--night); border: 1px solid var(--line); } .cmd-meter i { display: block; height: 100%; width: 0; background: #ff9a6a; }
 #cmdClock { position: absolute; left: 50%; top: calc(64px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); font: 600 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); background: rgba(0,0,0,.45); padding: 6px 10px; }
 body.cmdr #cross, body.cmdr #hitmark, body.cmdr .corner.br, body.cmdr #items, body.cmdr #streakBox, body.cmdr #compass, body.cmdr .corner.bl, body.cmdr #keysHint, body.cmdr #prompt, body.cmdr #dmgdir { display: none !important; }
-body.cmdr #cmdBar ~ * { cursor: default; }
+body.cmdr #cmdBar { cursor: default; }
+body.touch #cmdBar .cmd-k, body:not(.touch) #cmdBar .cmd-t { display: none; }
+/* (Robot Commander on a phone, 31 Dec audit: a drag looks round the base and a tap gives the order there, so none of the
+   soldier's buttons, the stick or their hints; the menu button stays) */
+body.touch.cmdr #touch .tbtn:not(#tMenu), body.touch.cmdr #stick, body.touch.cmdr #touchHint, body.touch.cmdr #tutRing { display: none !important; }
 /* the ready room's control board */
 .bd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
 .bd-grid b { display: block; font: 400 22px/1.1 var(--display); margin: 4px 0 2px; }
@@ -2009,7 +2013,7 @@ body.touch:has(#deathCard:not([hidden])) :is(#stick, .tbtn:not(#tTact, #tMenu, #
    font), sand and hazard orange (not amber); labels and feed lines on strips of black label tape, not see-through
    boxes with a coloured line down their left; the kit, slots, buttons and the panels that come and go olive steel.
    Sizes and places as they were (phones measure what the words cover). */
-#hud, #banner, #buildBar, #touch, #touchHint, #board, #keysHint { --mono: "Barlow", "Helvetica Neue", Arial, sans-serif; --amber: #ff8a2a; --fk-tape: rgba(24,25,20,.88); }
+#hud, #banner, #buildBar, #cmdBar, #touch, #touchHint, #board, #keysHint { --mono: "Barlow", "Helvetica Neue", Arial, sans-serif; --amber: #ff8a2a; --fk-tape: rgba(24,25,20,.88); }
 #hud .label { justify-self: start; width: max-content; padding: 1px 6px 0; font: 600 10px/1.45 var(--body); letter-spacing: .1em; color: #f2eee2; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 50%, rgba(0,0,0,.25)), var(--fk-tape); border-radius: 2px; text-shadow: 0 -1px 0 rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.14); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
 #hud .corner.tr .label, #hud .corner.br .label { justify-self: end; }
 /* (28 Dec, the user: "Y fortify and 3 more: radar sweep sit directly over bright ground ... a very faint dark gradient
@@ -2084,7 +2088,7 @@ body.touch:has(#deathCard:not([hidden])) :is(#stick, .tbtn:not(#tTact, #tMenu, #
 #buildBar .bb-card { background: rgba(38,42,27,.7); border: 1px solid rgba(20,22,14,.9); border-radius: 2px; }
 #buildBar .bb-card.on { border-color: var(--amber); background: rgba(255,138,42,.2); }
 #buildBar .bb-card span::after, #buildBar .bb-help, #buildBar .bb-card i { color: #d8cfb0; }
-#hud kbd, #buildBar kbd, #keysHint kbd, #hud #menuBtn kbd { font: 600 11px var(--body); color: #f2eee2; background: #1c1d18; border: 1px solid #000; border-bottom-width: 3px; border-radius: 2px; }
+#hud kbd, #buildBar kbd, #cmdBar kbd, #keysHint kbd, #hud #menuBtn kbd { font: 600 11px var(--body); color: #f2eee2; background: #1c1d18; border: 1px solid #000; border-bottom-width: 3px; border-radius: 2px; }
 #hud #menuBtn { font-family: var(--body); font-weight: 600; letter-spacing: .06em; color: #efe6c8; background: rgba(59,66,41,.82); border: 2px solid rgba(38,42,27,.95); border-radius: 3px; }
 /* the phone's buttons: olive discs, sand letters; FIRE hazard orange */
 #touch .tbtn { font: 600 10px var(--body); letter-spacing: .07em; color: #efe6c8; background: radial-gradient(circle at 50% 35%, rgba(80,88,56,.66), rgba(46,52,32,.6)); border-color: rgba(220,205,159,.42); text-shadow: 0 1px 1px rgba(0,0,0,.6); }
@@ -2660,7 +2664,6 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
   <div class="small" id="lockHint" hidden>Click to lock the mouse, or drag to aim</div>
   <div id="cross"><i></i><i></i><i></i><i></i><b></b></div>
   <div id="hitmark"></div>
-  <div id="cmdBar" hidden><div class="bb-top"><b>Robot Commander</b><span id="cmdTime"></span><span id="cmdCp"></span></div><div class="cmd-meter"><i id="cmdFill"></i></div><div class="bb-row" id="cmdRow"></div><div class="bb-help">WASD to look round the base · pick an order (1-6), then click the map</div></div>
   <div id="cmdClock" hidden></div>
   <div id="medal" hidden><b id="medalT"></b><span id="medalS"></span></div>
   <div id="deathCard" hidden><span class="dc-k">Killed by</span><b id="dcName"></b><span class="dc-rank" id="dcRank"></span><span id="dcGun"></span><span id="dcInfo"></span><div class="dc-bar"><i id="dcFill"></i></div><span id="dcNext"></span><span class="dc-tact" id="dcTact"></span></div>
@@ -2681,6 +2684,8 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="banner" aria-live="polite"></div>
 <!-- (the build bar: outside the HUD, over the touch layer, or on a phone no tap ever reached it) -->
 <div id="buildBar" hidden><div class="bb-top"><b>Fortify</b><em id="bbSup"></em><span id="bbWhy"></span><button type="button" id="bbMore">Build ▾</button><button type="button" id="bbGo" hidden></button><button type="button" id="bbClose" aria-label="Stop building">✕</button></div><div class="bb-intel" id="bbIntel" hidden></div><div class="bb-row" id="bbRow"></div><div class="bb-help" id="bbHelp"></div><button type="button" class="btn2" id="bbDone">Done</button></div>
+<!-- (Robot Commander's orders: outside the HUD, over the touch layer, as the build bar: inside it a phone's taps never reached them) -->
+<div id="cmdBar" hidden><div class="bb-top"><b>Robot Commander</b><span id="cmdTime"></span><span id="cmdCp"></span></div><div class="cmd-meter"><i id="cmdFill"></i></div><div class="bb-row" id="cmdRow"></div><div class="bb-help"><span class="cmd-k">WASD to look round the base · pick an order (1-6), then click the map</span><span class="cmd-t">Drag to look round the base · pick an order, then tap the map</span></div></div>
 <!-- the match intro: letterbox bars, the camera swooping down into your eyes, the operation's briefing and a countdown -->
 <div id="intro" hidden aria-live="polite"><div class="in-bar in-top"></div><div class="in-bar in-bot"></div>
   <div class="in-card"><p class="in-eyebrow"><span class="ld-blink"></span>Operation status: active</p><h2 id="inMap"></h2><p id="inMode"></p>
@@ -3290,7 +3295,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=804fe358c5"></script>
+<script src="game.js?v=4941ad1877"></script>
 
 </body>
 </html>
