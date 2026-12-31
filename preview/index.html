@@ -1627,6 +1627,11 @@ body.touch #campBoss .bs-note { font-size: 9px; }
 #bossFill { display: block; height: 100%; background: linear-gradient(90deg, #ff8a2a, #ffd27a); transform-origin: left; }
 body.touch #bossBar { top: calc(34px + env(safe-area-inset-top, 0px)); width: min(260px, 40vw); }
 body.cmdr #bossBar { display: none; }
+@media (orientation: portrait) {
+  /* (upright the Juggernaut's bar goes under the stats, left of the map, as a mission's boss's: centred at the top it sat
+     over the stats and the map. main.js underStats sets its top by the stats' height) */
+  body.touch #bossBar { top: calc(96px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); transform: none; width: min(250px, calc(100vw - 140px)); justify-items: start; }
+}
 #compassStrip { position: absolute; left: 50%; top: 0; height: 18px; white-space: nowrap; will-change: transform; }
 #compassStrip span { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; color: var(--fg); text-shadow: 0 1px 2px #000; }
 #compassStrip span.c { color: var(--amber); font-weight: 700; }
@@ -3274,7 +3279,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=132d81a8fe"></script>
+<script src="game.js?v=79b932fd7a"></script>
 
 </body>
 </html>
