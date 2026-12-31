@@ -980,7 +980,7 @@ body.touch .feed-item.kl .clan { display: none; }
 @keyframes prOld { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.6) translateY(24px); filter: grayscale(1) brightness(.5); } }
 @keyframes prSlam { 0% { opacity: 0; transform: scale(2.6) rotate(-8deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes prUp { from { opacity: 0; transform: translateY(14px); } }
-@media (prefers-reduced-motion: reduce) { .pr-rays, .pr-flash, .pr-old, .pr-new, #prRank, #stTitle, .st-flame, .mm-streak.ready, .pr-sub, .pr-gets li, #prOk, .pr-hint, .pr-eyebrow { animation: none; } .pr-old { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pr-rays, .pr-flash, .pr-old, .pr-new, #prRank, #stTitle, .st-flame, .mm-streak.ready, .mm-streak.ready::after, .pr-sub, .pr-gets li, #prOk, .pr-hint, .pr-eyebrow { animation: none; } .pr-old { opacity: 0; } }
 @media (max-height: 520px) { .pr-badges { width: 104px; height: 116px; } .pr-card { gap: 4px; padding: 8px; } }
 body.intro #hud, body.intro #touch .tbtn, body.intro #stick, body.intro #keysHint, body.intro #touchHint { opacity: 0; transition: opacity .3s; }
 @keyframes inBar { to { transform: scaleY(1); } }
@@ -1345,12 +1345,16 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 /* the login streak: the menu's button (lit while today's drop waits) and its card */
 .mm-streak { display: inline-flex; align-items: center; gap: 7px; margin: 6px 0 0; padding: 3px 10px 3px 3px; font: 600 12px var(--mono); color: #ffd9a8; background: rgba(255,140,40,.1); border: 1px solid rgba(255,160,70,.35); border-radius: 999px; cursor: pointer; justify-self: start; max-width: 100%; }
 .mm-streak:hover, .mm-streak:focus-visible { background: rgba(255,140,40,.2); }
-.mm-streak.ready { color: #1f1102; background: linear-gradient(160deg, #ffd27a, #ff9a3a); border-color: transparent; animation: stGlow 1.6s ease-in-out infinite; }
+.mm-streak.ready { position: relative; color: #1f1102; background: linear-gradient(160deg, #ffd27a, #ff9a3a); border-color: transparent; }
+/* (the glow drawn once on a layer of its own and only its opacity breathing: a box-shadow animated on the button itself
+   was restyled and repainted every frame, and nearly doubled what an idle menu cost a phone - 7-8% of the main thread
+   against 4-5%. 31 Dec audit, tests/.cache/idleprobe.js) */
+.mm-streak.ready::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 14px rgba(255,170,60,.7); opacity: 0; pointer-events: none; animation: stGlow 1.6s ease-in-out infinite; }
 .mm-streak > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-ico { flex: none; display: grid; place-items: center; width: 22px; height: 24px; margin-left: 2px; }
 .st-ico svg { display: block; filter: drop-shadow(0 0 3px rgba(255,150,50,.6)); }
 .mm-streak.ready .st-ico { width: 24px; height: 24px; margin-left: 0; background: #2a1302; border-radius: 50%; } .mm-streak.ready .st-ico svg { width: 15px; height: 18px; }
-@keyframes stGlow { 50% { box-shadow: 0 0 14px rgba(255,170,60,.7); } }
+@keyframes stGlow { 50% { opacity: 1; } }
 .st-flame { margin: 4px 0 0; filter: drop-shadow(0 0 24px rgba(255,160,60,.6)); animation: prSlam .6s .2s cubic-bezier(.2,1.6,.4,1) backwards; }
 .st-days { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: min(520px, calc(100vw - 40px)); }
 .st-day { position: relative; display: grid; gap: 3px; justify-items: center; padding: 8px 2px 7px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 4px; font: 600 11px var(--mono); color: var(--muted); }
