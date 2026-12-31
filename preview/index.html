@@ -2554,6 +2554,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 .ld-fail-h { margin: 0 0 6px; font: 400 22px/1.1 var(--display); color: #ffb070; letter-spacing: .02em; }
 .ld-fail p { margin: 0 0 8px; } .ld-fail ul { margin: 0 0 12px; padding-left: 18px; } .ld-fail li { margin: 3px 0; }
 .ld-fail .btn { min-width: 160px; }
+.ld-fail-code { font: 500 12px/1.35 var(--mono); color: #d8cfb4; opacity: .85; overflow-wrap: anywhere; } /* (a start that failed: its error, to quote) */
 @media (max-height: 500px) { #loading.failed .ld-logo { display: none; } .ld-fail { margin-top: 0; padding: 10px 12px 12px; font-size: 13px; line-height: 1.35; } .ld-fail-h { font-size: 19px; } .ld-fail ul { margin-bottom: 8px; } }
 /* ---- words big enough to read on a phone (30 Dec audit, tests/smalltext.js): words in capitals on tape or a button at
    least 9.5 px as drawn, the rest at least 10.75. On its side the top-left block is drawn at 80% (`.tl` scale(.8)), so its
@@ -3288,7 +3289,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=df64521cf0"></script>
+<script src="game.js?v=76ad542d84"></script>
 
 </body>
 </html>
