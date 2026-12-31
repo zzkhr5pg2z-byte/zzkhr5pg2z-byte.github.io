@@ -273,7 +273,7 @@ body.touch #buildBar.open .bb-card span { font-size: 13px; }
 body.touch #buildBar.open :is(.bb-intel, .bb-help) { font-size: 12px; }
 body.touch #buildBar.open #bbDone { display: block; justify-self: center; min-width: min(240px, 70%); padding-block: 11px; margin-top: 4px; }
 body.touch.bb-open :is(#hud, #banner, #touch .tbtn, #stick, #touchHint) { visibility: hidden; }
-body.touch #cmdClock { top: calc(100px + env(safe-area-inset-top, 0px)); }
+body.touch #cmdClock { top: calc(100px + env(safe-area-inset-top, 0px)); font-size: 12px; padding: 4px 9px; } /* (its top set under what's above it: main.js `cmdClockPlace`) */
 body.touch .bb-card { min-width: 0; padding: 5px 6px; }
 body.touch .bb-card span::after { content: ""; }
 @media (max-width: 700px) { .bb-row { flex-wrap: wrap; } .bb-card { min-width: 0; flex: 1 1 30%; } }
@@ -3295,7 +3295,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=4941ad1877"></script>
+<script src="game.js?v=9f22869237"></script>
 
 </body>
 </html>
