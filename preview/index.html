@@ -1601,6 +1601,7 @@ body.touch .dd-opt { padding-top: 12px; padding-bottom: 12px; }
 .btn2:hover:not(:disabled) { background: rgba(240,168,48,.14); }
 .btn2:disabled { opacity: .45; cursor: default; }
 .field { font: 600 14px var(--mono); color: var(--fg); background: var(--night); border: 1px solid var(--line); border-radius: 3px; padding: 9px 10px; width: 150px; text-transform: none; }
+.field.inv-url { flex: 1 1 100%; width: 100%; box-sizing: border-box; font-size: 13px; margin-top: 6px; }
 .field.code { width: 90px; text-transform: uppercase; letter-spacing: .2em; }
 #gameList { display: grid; gap: 6px; }
 .game-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 10px; background: rgba(0,0,0,.25); border: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
@@ -3289,7 +3290,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=1ff81df5fb"></script>
+<script src="game.js?v=6b99cfa13d"></script>
 
 </body>
 </html>
