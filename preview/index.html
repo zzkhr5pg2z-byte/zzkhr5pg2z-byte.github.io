@@ -2570,6 +2570,37 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
    the block does: on an iPhone on its side its 47 px put a long goal line into them) */
 @media (orientation: landscape) { body.touch #hud .tl .label { font-size: 12px; } body.touch #hud .tl .small, body.touch #hud #streakNext { font-size: 13.5px; } body.touch #hud .tl { max-width: min(26vw, calc(27.5vw - 25px)); } }
 @media (orientation: portrait) and (max-width: 360px) { body.touch #hud #gunName { font-size: 13.5px; } }
+
+/* Less shake and flashing: the setting, or the system's reduced motion (main.js puts body.calm on for either). The
+   system's own rules above apply only with the system's; these do the same for the setting: what slams, zooms or slides
+   in only fades in, and what loops is still. 31 Dec audit, tests/calmcss.js */
+@keyframes calmIn { from { opacity: 0; } }
+@keyframes calmBanner { 0% { opacity: 0; } 10%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes calmFlash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes calmOld { 0% { opacity: 1; } 100% { opacity: 0; filter: grayscale(1) brightness(.5); } }
+@keyframes calmTick { from { opacity: 0; } 30% { opacity: 1; } }
+body.calm #banner.show { animation-name: calmBanner; }
+body.calm .pr-flash { animation-name: calmFlash; }
+body.calm #closing .cl-card, body.calm #closing .cl-stamp, body.calm #deathCard, body.calm #gfxQ, body.calm #gfxToast, body.calm #inMap, body.calm #medal, body.calm #over.db-in #overTitle, body.calm #over.db-in .db-award, body.calm #over.db-in .db-chip, body.calm #over.db-in .db-stage, body.calm #over.db-in .db-stats > div, body.calm #prOk, body.calm #prRank, body.calm #radio, body.calm #stTitle, body.calm .fc-ico, body.calm .feed-item, body.calm .feed-item.fcard, body.calm .in-card, body.calm .in-vs, body.calm .mm-panel, body.calm .oc-s.got i, body.calm .pp-card, body.calm .pr-eyebrow, body.calm .pr-gets li, body.calm .pr-hint, body.calm .pr-new, body.calm .pr-rays, body.calm .pr-sub, body.calm .qc-line, body.calm .st-flame { animation-name: calmIn; }
+body.calm .pr-old { animation-name: calmOld; }
+body.calm .in-count.tick { animation-name: calmTick; }
+body.calm .ld-art, body.calm .ld-scan, body.calm .ld-blink, body.calm .load-bar::after, body.calm .feed-item.fcard, body.calm .feed-item.fcard::after, body.calm .fc-ico,
+body.calm .mm-smoke, body.calm .mm-panel, body.calm .mm-beams i, body.calm .gfxPlay, body.calm .pr-rays, body.calm .pr-flash, body.calm .pr-old, body.calm .pr-new, body.calm #prRank,
+body.calm #stTitle, body.calm .st-flame, body.calm .mm-streak.ready, body.calm .mm-streak.ready::after, body.calm .pr-sub, body.calm .pr-gets li, body.calm #prOk, body.calm .pr-hint,
+body.calm .pr-eyebrow, body.calm .in-bar, body.calm .in-card, body.calm #inMap, body.calm .in-count.tick, body.calm .th i, body.calm .hc-pips i.next { animation: none; }
+body.calm .ld-scan, body.calm .load-bar::after { display: none; }
+body.calm .pr-old { opacity: 0; }
+body.calm .in-bar { transform: none; }
+body.calm .fc-now, body.calm #hpFill, body.calm #loadFill, body.calm .skin:hover::after { transition: none; }
+/* (and what neither stilled: the cues that pulse or blink - the last robots' markers swelling to 1.3 times, the near
+   cue's blink, the DESTROY tag's glow, the tutorial's rings, the graphics note's diamond, the loading haze's drift - and
+   the skins' shimmer by the
+   selectors that start it: the system's rule for the legendary one was the weaker, so it never stopped) */
+body.calm .mark.last i, body.calm #nearCue i, body.calm .mark.destroy i, body.calm #tutRing i, body.calm #tutRing.swipe i, body.calm #thLook i, body.calm .gfxNote::before, body.calm .ld-haze,
+body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendary .sw.thumb::before, body.calm .skin.mythic .sw::after, body.calm .skin.mythic .sw.thumb::before { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mark.last i, #nearCue i, .mark.destroy i, #tutRing i, #tutRing.swipe i, #thLook i, .gfxNote::before, .ld-haze, .skin.legendary:not(.locked) .sw:not(.thumb) { animation: none; }
+}
 </style>
 
 <canvas id="view" aria-label="3D view of the base"></canvas>
@@ -3295,7 +3326,7 @@ body.paused :is(#perkPick, #ctrlBoard, #hubPanel, #tutEnd) { display: none !impo
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=838acdfbbb"></script>
+<script src="game.js?v=782a53b7ba"></script>
 
 </body>
 </html>
