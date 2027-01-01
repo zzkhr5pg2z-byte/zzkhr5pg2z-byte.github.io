@@ -162,6 +162,12 @@ body.uiz:not(.touch) :is(#perkPick > .pp-in, #ckCard > .ck-in, .pcard-back > .pc
    viewers draw at the size shown. 1 Jan audit, tests/bigmenu.js) */
 body.uiz:not(.touch) #over .db { zoom: var(--uz); }
 body.uiz:not(.touch) #over:not(.aar) .db-stage { height: clamp(220px, calc(40vh / var(--uz)), 420px); }
+/* (the loading screen's card, the intro's and the operation's closing card too: `--uz` and `uiz` are set by the page's own script under the loading
+   screen, so it has them before game.js has come down, and main.js `resize` keeps them after. The intro's card and its
+   skip line sit up off its bars by 9vh: a zoom scales their own offsets, so that part's divided. 1 Jan audit) */
+body.uiz:not(.touch) :is(#loading .load-in, #intro .in-card, #intro .in-skip, #closing .cl-card) { zoom: var(--uz); }
+body.uiz:not(.touch) #intro .in-card { bottom: calc(9vh / var(--uz) + 22px); }
+body.uiz:not(.touch) #intro .in-skip { bottom: calc(9vh / var(--uz) + 18px); }
 body.uiz:not(.touch) .pcard-back > .pcard { max-height: calc(100vh / var(--uz) - 32px); max-height: calc(100dvh / var(--uz) - 32px); }
 body:not(.touch) #tut { zoom: var(--mz, 1); }
 /* (the crosshair and the hit marker with it: both centred by left and top 50%, which a zoom doesn't scale; main.js divides
@@ -2701,6 +2707,12 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
   if (hm) map = hm[1]; else { try { map = localStorage.getItem('iron-perimeter-map') || 'base'; } catch (e) { /* storage blocked */ } }
   var joining = /[#&?](join|room)=/.test(q), mapLoad = joining || /[#&?]mapload=1/.test(q);
   window.__briefing(map, joining ? 'online' : 'waves');
+  // (on a big window the words grow, as main.js `resize` has them for the rest: the same zoom, set now so the loading
+  // screen has it from the start; main.js puts it right if the game finds it's a phone or tablet)
+  if (!matchMedia('(pointer: coarse)').matches) {
+    var uz = Math.min(2.4, Math.floor(Math.min(innerWidth / 1280, innerHeight / 880) * 20) / 20);
+    if (uz > 1) { document.body.classList.add('uiz'); document.body.style.setProperty('--uz', String(uz)); }
+  }
   // (opening the game: its title; a map being loaded: the map's briefing)
   el('loading').className = mapLoad ? 'is-brief' : 'is-title';
   var art = el('ldArt'); if (art) art.onerror = function () { art.remove(); };
