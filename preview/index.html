@@ -152,6 +152,12 @@ body.uiz:not(.touch) :is(#menu .mm-side, #menu .mm-home, #menu .mm-panel, #campB
 body.uiz:not(.touch) #menu .mm-home { max-height: calc(100vh / var(--uz) - 52px); max-height: calc(100dvh / var(--uz) - 52px); }
 body.uiz:not(.touch) .ob-list { max-height: calc(60vh / var(--uz)); }
 body.uiz:not(.touch) :is(#campBox .cp-card, #campBrief .cb-card) { max-height: calc(100vh / var(--uz) - 56px); max-height: calc(100dvh / var(--uz) - 56px); }
+/* (and the cards over play: the upgrade cards, the checkpoint card, a player's card and the ranks, the scoreboard;
+   percentages aren't scaled by a zoom, so their centring by left 50% and a translate stays right. Training's hint card
+   sits among the HUD, so it grows with the HUD's zoom, over 1 only) */
+body.uiz:not(.touch) :is(#perkPick > .pp-in, #ckCard > .ck-in, .pcard-back > .pcard, #board) { zoom: var(--uz); }
+body.uiz:not(.touch) .pcard-back > .pcard { max-height: calc(100vh / var(--uz) - 32px); max-height: calc(100dvh / var(--uz) - 32px); }
+body:not(.touch) #tut { zoom: var(--mz, 1); }
 body:not(.touch) #radio { top: max(46%, 350px); } /* (under the stats, which end about 337 px down: 46% of the window doesn't shrink with the zoom, the stats and these 350 px do; at 720 px tall it overlapped them by 6 px; the same as before from 761 px tall up) */
 .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .big { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
