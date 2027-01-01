@@ -3174,10 +3174,10 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
   </div></div>
 </section>
 
-<section class="overlay" id="qmBox" hidden>
+<section class="overlay" id="qmBox" role="dialog" aria-modal="true" aria-labelledby="qmT" hidden>
   <div class="card ask"><div class="card-in">
     <p class="eyebrow">Quick match · <span id="qmTime">0:00</span></p>
-    <h2>Finding a <em id="qmKind">1v1</em></h2>
+    <h2 id="qmT">Finding a <em id="qmKind">1v1</em></h2>
     <p class="lede" id="qmCount" role="status">Connecting…</p>
     <p class="note" id="qmSlow" hidden>Not many players around right now. Keep waiting, or play the robot waves instead.</p>
     <p class="note" id="qmBotNote" hidden></p>
@@ -3185,10 +3185,10 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
   </div></div>
 </section>
 
-<section class="overlay" id="tutEnd" hidden>
+<section class="overlay" id="tutEnd" role="dialog" aria-modal="true" aria-labelledby="tutEndT" hidden>
   <div class="card ask"><div class="card-in">
     <p class="eyebrow">Training complete</p>
-    <h2>Ready to <em>deploy</em></h2>
+    <h2 id="tutEndT">Ready to <em>deploy</em></h2>
     <p class="lede">Robots come in waves from the edges of the base. Clear each wave, grab green crates for ammo, and keep moving.</p>
     <div class="actions"><button class="btn" id="tutDeploy" type="button">Deploy</button><button class="btn2" id="tutStay" type="button">Stay in the range</button></div>
   </div></div>
@@ -3210,10 +3210,10 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
     <div class="actions"><button class="btn" id="gfxReload" type="button">Reload</button></div>
   </div></div>
 </section>
-<section class="overlay" id="gfxAsk" hidden>
+<section class="overlay" id="gfxAsk" role="dialog" aria-modal="true" aria-labelledby="gfxAskT" hidden>
   <div class="card ask"><div class="card-in">
     <p class="eyebrow">Machine Front</p>
-    <h2>Ready, <em>soldier</em></h2>
+    <h2 id="gfxAskT">Ready, <em>soldier</em></h2>
     <button type="button" class="gfxPlay" id="gfxPlay"><b>Play</b><span>Graphics: <i id="gfxPlayLvl">High</i>, picked for this device</span></button>
     <p class="gfxOr">Or play on</p>
     <div class="gfx" role="group" aria-label="Graphics">
@@ -3247,9 +3247,9 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
   </div></div>
 </section>
 
-<section class="overlay" id="pause" hidden>
+<section class="overlay" id="pause" role="dialog" aria-modal="true" aria-labelledby="pauseT" hidden>
   <div class="card"><div class="card-in">
-    <h2>Paused</h2>
+    <h2 id="pauseT">Paused</h2>
     <p class="lede">The robots will wait.</p>
     <p class="note fs-note" id="fsNote" hidden>This browser won't lock the mouse in full screen, so aiming there is loose and the pointer can run off the edge. Leave full screen (Esc) and the mouse locks as normal.</p>
     <p class="note lock-why" id="lockWhy" hidden></p>
@@ -3265,7 +3265,7 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
   </div></div>
 </section>
 
-<section class="overlay debrief" id="over" hidden>
+<section class="overlay debrief" id="over" role="dialog" aria-modal="true" aria-labelledby="overTitle" hidden>
   <!-- the end of a game: the title, your soldier on a podium (the winners, when there are several), the numbers counting
        up in turn and what it earned as badges; the history folded away (it's on the Record tab too) -->
   <div class="db">
@@ -3329,7 +3329,7 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=83c7886150"></script>
+<script src="game.js?v=3fe8eb7bbc"></script>
 
 </body>
 </html>
