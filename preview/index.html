@@ -1047,6 +1047,7 @@ body.intro #hud, body.intro #touch .tbtn, body.intro #stick, body.intro #keysHin
 @media (prefers-reduced-motion: reduce) { .th i { animation: none; } }
 .kh { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-family: var(--mono); font-size: 12px; color: var(--fg); }
 .kh span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.kh.pad-kh { display: none; } body.pad .kh.pad-kh { display: flex; } body.pad .kh.desk-only { display: none !important; }
 .btn { font-family: var(--display); font-size: 22px; letter-spacing: .02em; padding: 12px 30px; border: 0; border-radius: 3px; background: var(--amber); color: #1a1406; cursor: pointer; }
 .btn:disabled { opacity: .5; cursor: progress; }
 .btn:hover:not(:disabled) { background: #ffbb48; }
@@ -1736,6 +1737,7 @@ body.touch #hud.pvp #versus { left: calc(16px + env(safe-area-inset-left, 0px));
 #hud.pvp .corner.tl { display: none; }
 #tSettings { left: calc(20px + env(safe-area-inset-left, 0px)); top: calc(120px + env(safe-area-inset-top, 0px)); border-color: var(--amber); }
 body.touch .desk-only, body:not(.touch) .touch-only { display: none !important; }
+body:not(.pad-seen) .pad-only, body:not(.touch):not(.pad-seen) .touch-pad { display: none !important; }
 @media (max-width: 600px) {
   .controls { grid-template-columns: 1fr; }
   .guns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2794,6 +2796,7 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
 <div id="tut" hidden aria-live="polite"><div class="tut-top"><span id="tutStep"></span><span class="desk-only">P: pause or skip</span><button type="button" class="touch-only" id="tutSkip">Skip</button></div><b id="tutTitle"></b><div id="tutDo"></div><div class="tut-dots" id="tutDots"></div></div>
 <div id="keysHint" hidden aria-hidden="true">
   <div class="kh desk-only"><span><kbd data-k="KeyW">W</kbd><kbd data-k="KeyA">A</kbd><kbd data-k="KeyS">S</kbd><kbd data-k="KeyD">D</kbd> move</span><span><kbd>Mouse</kbd> aim</span><span><kbd>Left click</kbd> fire</span><span><kbd>Right click</kbd> sights</span><span><kbd data-k="ShiftLeft">Shift</kbd> sprint</span><span><kbd data-k="KeyR">R</kbd> reload</span><span><kbd data-k="KeyE">E</kbd> use</span><span><kbd>1</kbd>–<kbd>8</kbd> guns</span><span><kbd>P</kbd> menu</span></div>
+  <div class="kh pad-kh"><span><kbd>Left stick</kbd> move</span><span><kbd>Right stick</kbd> aim</span><span><kbd data-pad="RT">RT</kbd> fire</span><span><kbd data-pad="LT">LT</kbd> sights</span><span><kbd data-pad="L3">L3</kbd> sprint</span><span><kbd data-pad="X">X</kbd> reload · use</span><span><kbd data-pad="Y">Y</kbd> swap</span><span><kbd data-pad="START">Start</kbd> menu</span></div>
 </div>
 <div id="count" hidden></div>
 <div id="downFx" hidden></div>
@@ -3015,7 +3018,8 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
       </details>
       <label class="sens desk-only" for="invertY">Invert look <input id="invertY" type="checkbox" style="width:auto"></label>
       <label class="sens desk-only" for="aimToggle" title="Off: hold the right mouse button to aim down the sights. On: click it to aim, click again to stop">Aim with a click (toggle) <input id="aimToggle" type="checkbox" style="width:auto"></label>
-      <label class="sens touch-only" for="assistSet" title="The view slows over a robot, follows it a little and swings onto the nearest one as you tap AIM. Robots only, never other players">Aim assist <select id="assistSet"><option value="off">Off</option><option value="light">Light</option><option value="strong">Strong (−25% XP)</option></select></label>
+      <label class="sens pad-only" for="padSens" title="How fast a controller's right stick turns the view">Controller look speed <input id="padSens" type="range" min="0.3" max="2.5" step="0.1" value="1"><span id="padSensVal">1.0×</span></label>
+      <label class="sens touch-pad" for="assistSet" title="The view slows over a robot, follows it a little and swings onto the nearest one as you aim (AIM on a phone, LT on a controller). Robots only, never other players">Aim assist <select id="assistSet"><option value="off">Off</option><option value="light">Light</option><option value="strong">Strong (−25% XP)</option></select></label>
       <label class="sens touch-only" for="autoFireSet" title="Your gun fires by itself while the crosshair is on a robot. FIRE still works. Robots only, never other players">Fire by itself on a robot <input id="autoFireSet" type="checkbox" style="width:auto"></label>
       <label class="sens touch-only" for="gyroSet" title="Turn the phone to aim, as well as your thumb. While aiming: only while you're aimed down the sights">Gyro aim <select id="gyroSet"><option value="off">Off</option><option value="on">Always</option><option value="ads">While aiming</option></select></label>
       <label class="sens touch-only" for="gyroSens" id="gyroSensRow" hidden title="How far the view turns for a turn of the phone: 1x turns it as far as the phone">Gyro speed <input id="gyroSens" type="range" min="0.5" max="4" step="0.1" value="1.6"><span id="gyroSensVal">1.6×</span></label>
@@ -3107,6 +3111,18 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
       <div><dt><kbd data-k="KeyH">H</kbd><kbd data-k="KeyF">F</kbd><kbd data-k="KeyX">X</kbd></dt><dd>Medkit, armour plate, stim</dd></div>
       <div><dt><kbd data-k="KeyE">E</kbd><kbd data-k="KeyB">B</kbd></dt><dd>Hold to open a supply crate. Call an airstrike</dd></div>
       <div><dt><kbd>Tab</kbd></dt><dd>Hold for the scoreboard. In the PvP hub: match settings</dd></div>
+    </dl>
+    <h3 class="grp desk-only">Controller</h3>
+    <dl class="controls desk-only" id="padGuide">
+      <div><dt><kbd>Left stick</kbd></dt><dd>Move. Press it in (<kbd data-pad="L3">L3</kbd>) to sprint</dd></div>
+      <div><dt><kbd>Right stick</kbd></dt><dd>Look. <kbd data-pad="LT">LT</kbd> aims down the sights, <kbd data-pad="RT">RT</kbd> fires</dd></div>
+      <div><dt><kbd data-pad="A">A</kbd><kbd data-pad="B">B</kbd></dt><dd>Jump, crouch</dd></div>
+      <div><dt><kbd data-pad="X">X</kbd><kbd data-pad="Y">Y</kbd></dt><dd>Reload (held by a crate, a teammate or something to take: use it). Swap weapon</dd></div>
+      <div><dt><kbd data-pad="LB">LB</kbd><kbd data-pad="RB">RB</kbd></dt><dd>Hold to aim a frag or your tactical, let go to throw</dd></div>
+      <div><dt><kbd>D-pad</kbd></dt><dd>Up heals, down builds (<kbd data-pad="RT">RT</kbd> places, <kbd data-pad="LB">LB</kbd><kbd data-pad="RB">RB</kbd> pick, <kbd data-pad="B">B</kbd> stops), left pings, right calls the airstrike</dd></div>
+      <div><dt><kbd data-pad="R3">R3</kbd></dt><dd>Stim</dd></div>
+      <div><dt><kbd data-pad="START">Start</kbd><kbd data-pad="BACK">Back</kbd></dt><dd>Pause. Hold Back for the scoreboard</dd></div>
+      <div><dt><kbd>Menus</kbd></dt><dd>The d-pad or left stick moves, <kbd data-pad="A">A</kbd> picks, <kbd data-pad="B">B</kbd> goes back, <kbd data-pad="LB">LB</kbd><kbd data-pad="RB">RB</kbd> change tab, the right stick scrolls</dd></div>
     </dl>
     <dl class="controls touch-only">
       <div><dt><kbd>Left thumb</kbd></dt><dd>Move (push to the top to sprint)</dd></div>
@@ -3338,7 +3354,7 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=25bdf11f4c"></script>
+<script src="game.js?v=2e7736c6ec"></script>
 
 </body>
 </html>
