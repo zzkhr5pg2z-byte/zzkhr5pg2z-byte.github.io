@@ -143,6 +143,15 @@ body:not(.touch) .br { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); ri
 @media (max-height: 390px), (max-width: 750px) { body:not(.touch) { --hz: .56; } }
 body:not(.touch) :is(#hud > .corner, #feed, #items, #radio, #campBoss, #compass, #bossBar, #versus, #useBar, #medal, #prompt, #cook, #cmdBar, #cmdClock, #qcPick, #deathCard, #banner, #keysHint, #buildBar, #menuBtn) { zoom: var(--hz, 1); }
 body:not(.touch) :is(.mark, .hbar, .dnum) { zoom: var(--mz, 1); } /* (the world's tags: over 1 only, their px places divided by it in main.js) */
+/* (the menus and cards on a big window: main.js `resize` sets --uz, the window against 1280x880 in twentieths, and `uiz`
+   while it's over 1. They stayed their 720p size: at 1440p the Mission panel's settings took a sixth of the screen. Only
+   the menu's blocks, not its background, whose picture and beams are sized by the window's height: a zoom scales a
+   child's vh and vw too, so the heights set by the window's are divided by it. The widths by vw stay right: the zoomed
+   layout is 1280 px wide or more, where min(440px, 38vw) is 440. The dropdown's list divides its place by it. 1 Jan audit) */
+body.uiz:not(.touch) :is(#menu .mm-side, #menu .mm-home, #menu .mm-panel, #campBox .cp-card, #campBrief .cb-card, .overlay > .card, .dd-list) { zoom: var(--uz); }
+body.uiz:not(.touch) #menu .mm-home { max-height: calc(100vh / var(--uz) - 52px); max-height: calc(100dvh / var(--uz) - 52px); }
+body.uiz:not(.touch) .ob-list { max-height: calc(60vh / var(--uz)); }
+body.uiz:not(.touch) :is(#campBox .cp-card, #campBrief .cb-card) { max-height: calc(100vh / var(--uz) - 56px); max-height: calc(100dvh / var(--uz) - 56px); }
 body:not(.touch) #radio { top: max(46%, 350px); } /* (under the stats, which end about 337 px down: 46% of the window doesn't shrink with the zoom, the stats and these 350 px do; at 720 px tall it overlapped them by 6 px; the same as before from 761 px tall up) */
 .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .big { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -3363,7 +3372,7 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=456811ed0d"></script>
+<script src="game.js?v=df63e4477f"></script>
 
 </body>
 </html>
