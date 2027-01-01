@@ -157,6 +157,11 @@ body.uiz:not(.touch) :is(#campBox .cp-card, #campBrief .cb-card) { max-height: c
    percentages aren't scaled by a zoom, so their centring by left 50% and a translate stays right. Training's hint card
    sits among the HUD, so it grows with the HUD's zoom, over 1 only) */
 body.uiz:not(.touch) :is(#perkPick > .pp-in, #ckCard > .ck-in, .pcard-back > .pcard, #board) { zoom: var(--uz); }
+/* (the end screen's report too, the wave games' and a mission's: its sticky button bar's offsets are inside it, so they grow
+   with it; the photo's height by the window's is divided, and main.js `dbFit` works in the report's own px, the soldier
+   viewers draw at the size shown. 1 Jan audit, tests/bigmenu.js) */
+body.uiz:not(.touch) #over .db { zoom: var(--uz); }
+body.uiz:not(.touch) #over:not(.aar) .db-stage { height: clamp(220px, calc(40vh / var(--uz)), 420px); }
 body.uiz:not(.touch) .pcard-back > .pcard { max-height: calc(100vh / var(--uz) - 32px); max-height: calc(100dvh / var(--uz) - 32px); }
 body:not(.touch) #tut { zoom: var(--mz, 1); }
 /* (the crosshair and the hit marker with it: both centred by left and top 50%, which a zoom doesn't scale; main.js divides
@@ -3382,7 +3387,7 @@ body.calm .skin.legendary:not(.locked) .sw:not(.thumb), body.calm .skin.legendar
 <div id="gfxToast" role="status" hidden></div>
 <div id="gfxQ" role="alertdialog" aria-labelledby="gfxQT" hidden><p id="gfxQT"></p><div><button id="gfxQYes" class="btn" type="button"></button><button id="gfxQNo" class="btn keep" type="button"></button></div></div>
 <div id="adCover" hidden><div><b>Advertisement</b><span>The game carries on after this.</span></div></div>
-<script src="game.js?v=bf341a686b"></script>
+<script src="game.js?v=6907860d78"></script>
 
 </body>
 </html>
